@@ -1,0 +1,80 @@
+// Points de la ville de pierre. Chacun a été vérifié : sol libre, aucun mur, aucun étal.
+const lieu = (ward, ahead, side, name, more) => ({ site: 'iwa', ward, ahead, side, name, ...more })
+
+export const L = {
+  // Rue des caravanes
+  arrivee: lieu('caravan', 54, 0, 'Haut de la rue', { r: 5 }),
+  banc: lieu('caravan', 5, -9, 'Banc des caravaniers'),
+  pave: lieu('caravan', 1, 7, 'Pavé qu’on enjambe'),
+  balance: lieu('caravan', 7, 4, 'Balance de Gôra'),
+  auberge: lieu('caravan', -24, 8, 'Auberge du Bât'),
+  bassin: lieu('caravan', -42, -6, 'Bassin des bêtes'),
+  // Place du Conseil
+  conseil: lieu('center', -30, 0, 'Maison du conseil', { r: 4 }),
+  tableau: lieu('center', -30, -14, 'Grande carte murale'),
+  cartes: lieu('center', -15, 9, 'Cabinet des cartes'),
+  tsuji: lieu('center', -11, 8, 'Table du relevé'),
+  parvis: lieu('center', -81, -18, 'Parvis', { r: 5 }),
+  guichet: lieu('center', -84, 4, 'Guichet des amendes'),
+  // Fours des potiers
+  poterie: lieu('kiln', 4, -7, 'Étal de Sayo'),
+  boites: lieu('kiln', -6, 9, 'Tour de boîtes'),
+  fours: lieu('kiln', 14, 4, 'Bouche des fours'),
+  muretFours: lieu('kiln', -14, 0, 'Muret de grès'),
+  sechoir: lieu('kiln', 14, -10, 'Séchoir'),
+  // Terrasses des carriers
+  dogo: lieu('artisan', 6, -8, 'Cour de Dôgo'),
+  dalles: lieu('artisan', -6, 9, 'Rang des trente-huit', { r: 4 }),
+  etabli: lieu('artisan', 12, 8, 'Établi de pierre'),
+  ecole: lieu('artisan', 13, -9, 'Classe de Chisa'),
+  corniche: lieu('artisan', -12, -9, 'Corniche', { r: 4 }),
+  paroi: lieu('artisan', -7, -2, 'Grande paroi', { r: 5 }),
+  // Bastion
+  bastion: lieu('gate', 8, 0, 'Bastion', { r: 5 }),
+  guerite: lieu('gate', 4, 10, 'Guérite'),
+  caporal: lieu('gate', -6, -9, 'Poste du caporal'),
+  rempart: lieu('gate', 14, -12, 'Chemin de ronde'),
+  borne: lieu('gate', 6, -12, 'Borne arasée'),
+  cheminee: lieu('gate', -22, -8, 'Cheminée d’air', { r: 4 }),
+  // Pour étayer la cheminée, il faut du sol libre : 6 m à côté.
+  etai: lieu('gate', -28.5, -7.2, 'Cheminée d’air', { r: 4 }),
+  puitsMine: lieu('gate', -14, 0, 'Entrée murée de la Douce', { r: 4 }),
+  // Arène des gorges
+  arene: lieu('arena', 4, 0, 'Arène des gorges', { r: 5 }),
+  juge: lieu('arena', 5, 8, 'Siège de la présidente'),
+  accuse: lieu('arena', 4, -5, 'Banc de l’accusé'),
+  gradins: lieu('arena', 4, -11, 'Gradins du bas'),
+  loges: lieu('arena', -5, 9, 'Loges des lutteurs'),
+  gorge: lieu('arena', -13, -4, 'Bord de la gorge'),
+  // Marché de la falaise et Quartier Neuf
+  marche: lieu('bazaar', 5, 0, 'Marché de la falaise', { r: 5 }),
+  koto: lieu('bazaar', 7, -10, 'Boutique de Kinu'),
+  epices: lieu('bazaar', 12, 5, 'Étal d’épices'),
+  mokichi: lieu('bazaar', -6, 10, 'Porte de Mokichi'),
+  neuf: lieu('bazaar', -13, -7, 'Quartier Neuf', { r: 5 }),
+  penchee: lieu('bazaar', -14, 6, 'Maison penchée'),
+  fissure: lieu('bazaar', -20, 12, 'Fissure de la ruelle'),
+  // Grand fourneau
+  forge: lieu('forge', 6.8, 0.9, 'Grand fourneau', { r: 5 }),
+  crochets: lieu('forge', 12, -9, 'Mur aux crochets'),
+  wagon: lieu('forge', -6, -9, 'Wagon rouillé'),
+  ferraille: lieu('forge', -10, 9, 'Tas de ferraille'),
+  gora: lieu('forge', -12, -2, 'Maison de Gôra'),
+  chambre: lieu('forge', -14, -10, 'Chambre du fond'),
+  cloche: lieu('forge', 15, 12, 'Cheminée froide', { r: 4 }),
+  // Recoins à secrets
+  s1: lieu('caravan', -24, -6, 'Écurie vide'),
+  s2: lieu('caravan', 54, -8, 'Mur des voituriers'),
+  s3: lieu('center', -80, 8, 'Bas-côté du parvis'),
+  s4: lieu('kiln', -12, -8, 'Dépôt d’argile'),
+  s5: lieu('kiln', 16, 12, 'Four éteint'),
+  s6: lieu('artisan', -22, 8, 'Sentier des chutes'),
+  s7: lieu('artisan', 4, 12, 'Banc des apprentis'),
+  s8: lieu('gate', 14, 12, 'Meurtrière'),
+  s9: lieu('gate', -6, 6, 'Dortoir de la garde'),
+  s10: lieu('arena', -4, -13, 'Tunnel des lutteurs'),
+  s11: lieu('bazaar', 16, 12, 'Cour aux paniers'),
+  s12: lieu('bazaar', -6, -9, 'Escalier neuf'),
+  s13: lieu('forge', 15, -2, 'Fosse à scories'),
+  s14: lieu('forge', 4, 10, 'Étagère aux clés'),
+}

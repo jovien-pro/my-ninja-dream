@@ -1,0 +1,150 @@
+/* The shortcut bar counts casts. In a duel, only show confirmed hits. */
+#hud.knockout :is(#toast, #artStatus, #mobility, #skills, #unseal, #touchControls),
+#duel:not([hidden]) ~ #skills #combo,
+#hitCombo:not([hidden]) ~ #skills #combo,
+#hud.portrait #hitCombo { display: none }
+body:has(#menu:not([hidden]), dialog[open]) #hitCombo {
+  display: none;
+}
+
+#hitCombo {
+  --accent: #ffb13c;
+  --ink-wash: #ac371b;
+  position: absolute;
+  isolation: isolate;
+  left: var(--pad);
+  top: max(185px, 34%);
+  width: 12em;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  grid-template-rows: 1.25em 1.55em 1.35em 0.21em 1.65em;
+  align-items: center;
+  transform: rotate(-4deg);
+  font: 800 clamp(15px, 1.42vw, 22px)/1 system-ui, sans-serif;
+  color: #fff3da;
+  text-shadow: 0 1px 3px #100504;
+  pointer-events: none;
+}
+#hitCombo.intense {
+  --accent: #ff8043;
+  --ink-wash: #d72d14;
+}
+.comboInk {
+  position: absolute;
+  z-index: -1;
+  width: 124%;
+  height: 118%;
+  left: -9%;
+  top: -10%;
+  color: var(--ink-wash);
+  filter: drop-shadow(0 3px 2px #0f1723a6);
+}
+#comboTitle {
+  grid-column: 2;
+  width: max-content;
+  padding: 0.25em 0.88em;
+  transform: skew(-15deg);
+  font-size: 0.66em;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  background: var(--ink-wash);
+}
+#hitCombo #chainHits {
+  display: contents;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#comboCount {
+  grid-area: 1 / 1 / 4 / 2;
+  justify-self: center;
+  padding-right: 0.1em;
+  font: italic 1000 4.15em/1 system-ui, sans-serif;
+  letter-spacing: -0.07em;
+  background: linear-gradient(#fff 25%, #fff1bd 43%, var(--accent) 70%, #e96024 90%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: 0.045em #190f12;
+  filter: drop-shadow(-0.035em 0.04em #190f12);
+}
+#comboCount.double {
+  font-size: 3.2em;
+}
+#comboUnit {
+  grid-area: 2 / 2;
+  color: var(--white);
+  font: italic 1000 1.46em/1 system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+#comboDamage {
+  grid-area: 3 / 2;
+  align-self: start;
+  color: #ffe193;
+  font-size: 0.9em;
+}
+.comboTrack {
+  grid-area: 4 / 1 / 5 / -1;
+  margin: 0 9% 0 3%;
+  height: 100%;
+  transform: skew(-30deg);
+  background: #ffcf832e;
+}
+#comboTime {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #ffda7c 80%, #fff);
+  transform-origin: left;
+  box-shadow: 0 0 0.4em #ffa3358f;
+}
+#comboMove {
+  grid-area: 5 / 1 / 6 / -1;
+  margin: 0 8% 0 4%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: italic bold 0.87em/1.35 Georgia, serif;
+}
+#hitCombo.ended #comboTitle {
+  background: var(--accent);
+  color: #171214;
+  text-shadow: none;
+}
+#hitCombo.ended .comboTrack {
+  visibility: hidden;
+}
+@media (max-width: 930px), (max-height: 580px) {
+  #hitCombo {
+    font-size: 13px;
+  }
+}
+@media (max-height: 500px) {
+  #hitCombo {
+    top: 34%;
+  }
+}
+@media (max-width: 660px) and (min-height: 501px) {
+  #hitCombo {
+    top: max(236px, 33%);
+    font-size: 11px;
+  }
+}
+.touch #hitCombo {
+  left: calc(var(--safe-left) + 0.5em);
+  top: max(calc(var(--safe-top) + 106px), 31%);
+  font-size: clamp(11px, 1.6vw, 17px);
+}
+@media (orientation: landscape) and (max-height: 340px) {
+  .touch #hitCombo {
+    left: calc(var(--safe-left) + var(--stick) + 28px);
+    top: calc(var(--safe-top) + 99px);
+    font-size: 10px;
+  }
+}
+@media (orientation: portrait) {
+  .touch #hitCombo {
+    left: auto;
+    right: calc(var(--safe-right) + 0.75em);
+    top: calc(var(--safe-top) + 179px);
+    font-size: clamp(10px, 3.05vw, 15px);
+  }
+}

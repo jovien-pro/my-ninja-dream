@@ -1,0 +1,24 @@
+# Dependencies and local settings
+node_modules/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Generated game pages and web archives
+/*.html
+!/index.html
+/dist/
+/.konoha-web-*/
+*.zip
+*.patch
+
+# Local recordings
+*.mp4
+*.webm
+/*.png
+/*.jpg

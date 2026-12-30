@@ -1,0 +1,153 @@
+import { figurant } from '../../ruse/figurants.js'
+
+// Kihei, next door to the house with the low window. For Oriku.
+// Wants a signature under complaint number 412, excessive silence. Will not say
+// that he used to listen at the wall every morning, and that he took her side.
+// Numbers, times, forms. He says « vous » to everybody, his ink included.
+export default {
+  who: figurant('fantome.kihei', 'Kihei', {
+    sex: 'h', age: 58, bulk: 'rond', trade: 'lettré', tones: 'ardoise', tall: 0.96, glasses: true, hair: { cut: 'couronne', color: 'gris', beard: 'moustache' }, extras: ['pinceaux'],
+  }, { kind: 3, seed: 412, color: 0x5b6676 }),
+  token: 'roll', mark: 'au rouleau', basket: 'dans le classeur de Kihei',
+
+  open: [
+    ['her', 'Plainte numéro quatre cent douze. Silence excessif. Signez en bas.', 'colère'],
+    ['hero', 'Il n’y a personne, ici.'],
+    ['her', 'C’est bien ce que je leur reproche.', 'ruse'],
+    ['her', 'Sept heures dix : mon voisin se dispute. Sept heures onze : personne ne lui répond. J’ai des témoins. J’ai moi.', 'doute'],
+  ],
+  again: [['her', 'Vous revenez. Je le note. Deuxième passage, même air embêté.', 'calme']],
+  pieces: {
+    door: ['Une porte qu’on ouvre en pleine nuit, en courant. Plainte cent six. Auteur inconnu.', ['On ne claque plus. J’ai demandé qu’on arrête, et on a arrêté. Je n’en demandais pas tant.', 'peine']],
+    wall: ['Un clou à cette hauteur ? Vice de construction. Ou alors une épaule très basse.', 'J’ai mesuré ce clou. Je ne sais plus à quel titre.'],
+    window: ['Fenêtre ouverte en plein hiver. J’ai porté plainte contre le courant d’air.', 'Cette fenêtre a toujours tort. Enfin, une fois sur deux.'],
+    shelf: ['Ce bol est tombé quatre fois. J’ai noté le bruit, l’heure, et le fou rire.', 'Une étagère pour deux bols. Il en faudrait la moitié, administrativement.'],
+  },
+  kept: [['Je le classe à « divers ». Je n’ouvre jamais « divers ».', 'doute'], 'Sans signature, ça n’existe pas. Ça sent la soupe, mais ça n’existe pas.'],
+  lies: [
+    'J’ai compté les marches de la rue. Il en manque une. J’ai écrit.',
+    'On a replié mon parapluie sans mon accord. C’était très bien plié.',
+    'Mon encre a viré au bleu. Le bleu n’est pas une couleur de plainte.',
+    'Je rase ma moustache d’un poil par an. Personne n’a réagi.',
+  ],
+  sent: [['Ceci est à moi. Vous manipulez une pièce du dossier.', 'colère'], 'Retour à l’expéditeur. Merci. C’est bien la première fois.'],
+  fooled: [['Vous avez classé ma plainte dans sa vie. Dans la vie de personne, pardon.', 'ruse'], 'Ça, c’est mon dossier. Il se plaît chez vous, dirait-on.'],
+  insists: ['Il fait appel. C’est son droit.', 'Refusé, il revient. J’admire. Je fais pareil.', 'Troisième recours. Il a de meilleurs arguments que moi.'],
+  close: ['Reculez d’un pas. Un témoin, ça garde ses distances.', 'Moins près. Vous l’intimidez, il va se rétracter.'],
+  murmuresIdle: ['Six minutes d’immobilité. À quel guichet dois-je vous signaler ?', 'Prenez votre temps. Je le compte.', 'Moi, quand je ne sais plus, je numérote.'],
+  lapsus: {
+    say: ['Cette pièce est vacante. J’ai le formulaire.', 'Et elle avait raison, pour la fenêtre.', 'Je n’entends rien d’ici. J’ai une bonne oreille, mais elle est de l’autre côté.'], right: 1,
+    wrong: ['C’est exact. Et tamponné.', 'Vérifiable, hélas. J’ai le double.'],
+    doux: ['Vous étiez de son avis.', 'De l’avis de qui ? Oui. Tous les matins. Sans jamais le lui dire.', 'peine'],
+    franc: ['« Elle » ?', 'La fenêtre ! C’est féminin, une fenêtre. Ne souriez pas, je le note.', 'colère'],
+    tait: ['[Signer la plainte sans la lire]', 'Vous signez ? On ne signe jamais. Voilà que je fais un pâté.', 'doute'],
+  },
+  murmuresEnd: ['Correction au dossier : la pièce est vacante, mais mal.'],
+
+  placeOpen: ['Quatre objets sans propriétaire. J’ai mis une affiche. J’ai répondu moi-même.'],
+  recall: {
+    doux: ['Je peux vous faciliter une démarche. Une seule. Je ne suis pas de son parti.', 'joie'],
+    franc: ['Et cessez de m’écouter comme si j’avouais.', 'colère'],
+    tait: ['Vous avez signé. Je vous dois une distraction. Je regarderai le plafond.', 'ruse'],
+  },
+  placeAgain: ['Tout est ressorti du dossier. Reprenons à la première page.'],
+  cough: ['Le plafond est très bien. Je n’ai rien vu. Essayez une autre place.', 'ruse'],
+  hands: ['Mes mains sont sur mes genoux. Constatez. Je ne range pas, je proteste.', 'colère'],
+  take: ['Soulevez par en dessous. Article un.', 'Doucement. J’ai déjà entendu tomber ça.', ['Jamais vu. C’est plus léger que dans mon souvenir.', 'ruse'], 'Vous portez bien ça. Je n’ai rien dit.'],
+  wrong: ['Refusé. Il manque la bonne place.', 'Là ? J’aurais entendu un autre bruit.', ['Non. Ne me demandez pas mes sources.', 'doute'], 'Objection.'],
+  placed: [['Accordé. Je ne sais pas à qui.', 'joie'], 'Voilà un bruit que je n’avais plus au registre.', ['C’est exactement là que ça dérangeait.', 'peine'], 'Conforme. C’est agaçant.'],
+  slipping: [['Derrière vous ! La pièce se vide, et sans préavis.', 'peur'], 'Surveillez le lot. Il s’efface dès qu’on ne le surveille plus.'],
+  lost: ['« {o} » a changé de dossier. Le mien.', 'J’ai « {o} » dans ma manche. Je m’étonne moi-même.'],
+  decoy: [['« {o} » dans mon classeur ? Affaire classée. Quel soulagement.', 'joie'], 'Très sage. On ne se plaint pas de ce qu’on a oublié.'],
+  habitFound: [['Ce geste. Tous les matins, à travers le mur. Allez-y, je tourne la page.', 'doute']],
+  fixed: [['Sept heures douze ! C’est le bruit de sept heures douze !', 'joie'], ['Plainte quatre-vingt-huit. Je la retire. Je ne sais pas à qui le dire.', 'peine'], 'Même bruit, même mur. Il manque quelqu’un qui rit après.', ['Recommencez. Non. C’est contre mes principes.', 'peine']],
+  fumbled: ['Trop brusque. Je porterais plainte.', 'Plus lentement. On n’était pas pressé, le matin.', 'Ce n’est pas un tampon.'],
+  claims: {
+    bag: 'À moi. Je transporte mes griefs.', blanket: 'À moi. J’ai une épaule qui se plaint aussi.', plant: 'À moi. Témoin végétal, dossier trente.', bowl: 'À moi. Il est recollé, je n’aime que ce qui a un passé.',
+    bundle: 'À moi. J’ai le reçu. Il est quelque part.',
+  },
+  prove: '« {o} » ? {c} Produisez une pièce contraire.',
+  proofWrong: ['Hors sujet. Suivant.', 'Pièce irrecevable. Jolie, mais irrecevable.', 'Cela concerne un autre dossier, que je nie également.'],
+  proofRight: [['La pièce est recevable. Reprenez votre bien. Enfin, le sien.', 'doute'], ['Je m’incline. Je n’ai pas l’habitude, ça craque.', 'colère'], ['Emportez ça. Cette nuit, j’ai tout épousseté, sans mandat.', 'peine']],
+  strike: 'Kihei barre une ligne, l’air de rien.',
+  tidy: ['« {o} » n’a pas d’autorisation. Je saisis.', 'Je procède au classement de « {o} ». Ne me poussez pas.'],
+  foiled: ['C’est fixé. Aucun recours, donc.', 'Bien. Je note que ça tient. Je note que ça m’arrange.'],
+  last: {
+    ask: '« {o} » : je m’en charge. J’ai toujours su où ça allait. Officieusement.',
+    elle: ['Je vous laisse faire.', 'Vous me laissez faire ? Il faudrait un témoin. Bon. Vous.', 'ruse'],
+    moi: ['Donnez. Vous tremblez.', 'C’est le poids du papier. Prenez. Prenez vite.', 'peine'],
+    deux: ['On porte ça à deux.', 'Une demande conjointe ? Je n’en ai jamais déposé. Passez devant.', 'joie'],
+  },
+  helped: ['Voilà. Classé. Vous pouvez contresigner.'],
+  shown: [['Ici. Mon oreille dit : ici.', 'doute']],
+  placeIdle: ['Le dossier n’avance pas. J’en connais qui se plaindraient.', 'Vous hésitez depuis tout à l’heure. J’ai la minute exacte.', 'La pièce attend. Elle a l’habitude, notez.'],
+  placeEnd: [['On dirait que la dispute va reprendre. Je rapproche ma chaise.', 'peine']],
+  cups: ['Deux tasses, à sept heures dix. Une pour moi. L’autre, contre le mur, pour écouter.'],
+
+  also: ['Une Nihai ? Autre rue, autre dossier. Donnez-moi son adresse. Pour une fois, ce serait pour dire merci.', 'doute'],
+
+  heureOpen: [['On ouvre, là. Sans formulaire. Qui a une clé ?', 'peur']],
+  heureAgain: ['L’écho reprend depuis le début. Pour une fois que quelqu’un respecte la procédure.'],
+  near: ['Vous l’étouffez. Reculez, c’est un écho.', 'Deux pas entre vous. J’ai mesuré.'],
+  far: [['Il tourne ! Courez, je garde votre place !', 'peur'], 'Vous le perdez. Moi, je l’ai perdu il y a dix ans.'],
+  copied: ['Copie conforme.', ['Bien imité. J’ai failli me lever pour protester.', 'joie']],
+  miscopied: ['Copie non conforme.', 'L’autre main. Article deux.', 'Il refait le geste. Quelle patience, je la signale.'],
+  points: [['Le deuxième pas traîne : c’est celui-là. Dix ans que je l’écoute.', 'peur']],
+  refuses: [['Vous vouliez le faire sans moi. Je respecte. Je boude, mais je respecte.', 'ruse']],
+  forkRight: ['Reconnu à l’oreille. Je le jurerais, si on me le demandait.', 'Exact. C’est le pas de quelqu’un qui a trois choses en main.'],
+  forkWrong: ['Usurpation. Celui-là ne faisait jamais craquer la marche.', 'Non. Trop silencieux pour être honnête.'],
+  caught: [['On vous regarde ! Faites la chaise !', 'peur'], 'Vous avez bougé. À trois reprises. Bon, une.', 'Vous n’êtes pas une armoire crédible.'],
+  still: ['Parfaite immobilité. J’embauche.', 'Rien à signaler. C’est rare, je le signale.'],
+  mirrored: [['On vous salue. Répondez, voyons ! Moi, je n’ai jamais répondu que par écrit.', 'peine']],
+  heureStill: ['Un geste ! N’importe lequel, je ne vérifierai pas.', 'On attend votre réponse. Par le bras, pas par courrier.'],
+  heureIdle: ['Il avance. Vous, non. L’écart se creuse, je tiens les comptes.', 'Suivez-le. C’est le contraire d’une réclamation.'],
+  heureEnd: [['La fenêtre est restée ouverte. Je ne vais pas la fermer. Pas aujourd’hui.', 'peine']],
+
+  nomOpen: {
+    reste: ['Vous avez demandé qu’on reste. C’est ma plainte, ça. Les flammes faiblissent, elles ont trop écouté.', 'peine'],
+    va: ['Vous l’avez laissée partir sans rien réclamer. Les flammes en sont toutes droites.', 'doute'],
+    ouvre: ['Vous avez tenu la porte. C’est de la courtoisie, ça désarme. Voyez, elles font la queue.', 'joie'],
+  },
+  nomFirst: [['Des lettres sans enveloppe. C’est très irrégulier. Attrapez-les, je prépare la chemise.', 'doute']],
+  nomAgain: ['Tout s’est éteint. J’ai rallumé par ordre alphabétique, ça n’a pas suffi.'],
+  caughtLetter: ['Celle-là figure sur cent six plaintes. En petit.', 'Elle vous suit. Je l’enregistre comme pièce jointe.', 'Belle écriture. On penchait vers la fenêtre.'],
+  hers: [['Objection, c’est la mienne ! Je signe avec !', 'colère'], 'Celle-ci est à moi. Elle a le coin plié, comme moi.'],
+  unhooked: ['Ma lettre conteste la vôtre.', 'Mes lettres ne savent pas attendre leur tour. Évitez-les.'],
+  guesses: [['« {j} ». C’est enregistré. Comment ça, non ?', 'joie'], ['J’avais noté « {j} ». Mon encre était émue.', 'peine']],
+  nomIdle: ['Elles tournent en rond. On dirait une administration.', 'Attrapez-en une. La procédure, c’est vous.'],
+  shuffle: ['On mélange les pièces ? C’est du sabotage. Je regarde attentivement.'],
+  misplaced: ['Faute de frappe.', 'Ça ne se prononce pas, même la bouche pleine.', 'Non. J’ai crié sur ce nom en silence, je le reconnaîtrais.'],
+  voice: {
+    ask: 'Il suffit de lire à voix haute. Je n’ai jamais rien fait à voix haute.',
+    ensemble: ['On le dit en même temps.', 'Une déclaration commune. Je bats la mesure. Pardon, je bats trop vite.', 'peur'],
+    elle: ['Vous d’abord. Tout bas.', 'Tout bas, je sais faire. C’est même mon seul talent.', 'peur'],
+    moi: ['Je commence. Vous finirez.', 'Finir ? J’ai quatre cent douze dossiers ouverts. Va pour finir.', 'ruse'],
+  },
+  whispered: [['{N}.', 'peur'], ['Le mur n’a pas répondu. À vous. Il m’a trop entendu, moi.', 'peine']],
+  said: [['Plus fort. Je veux une plainte des voisins. C’est moi, les voisins.', 'peine'], ['J’ai la gorge en désordre. Encore. Encore une fois, et je signe.', 'peur'], ['{N} ! Elle avait raison pour la fenêtre !', 'joie']],
+  shouted: ['{N} ! Vous aviez raison pour la fenêtre !', 'joie'],
+  hoarse: ['Trop. Vous avez dépassé la ligne réservée.', 'Vous l’avez froissé. Une respiration, et on recommence.'],
+  faint: ['Illisible.', 'On ne vous entend pas du guichet.'],
+
+  memory: [['La soupe brûlait, elle ouvrait, il fermait. Tous les matins. Et moi, derrière le mur, je votais pour elle.', 'peine'], ['Le silence, à sept heures onze : c’était sa réplique. Il lui laisse encore la place de répondre.', 'joie']],
+  tea: {
+    ask: 'Kihei verse deux tasses, et pose la rouge contre le mur.',
+    replies: [
+      ['Prendre la rouge.', 'Non ! Elle est en service.', 'colère'],
+      ['Demander pour qui est la rouge.', 'Pour {n}. Elle ne buvait jamais assise. Moi, j’entendais tout.', 'joie'],
+      ['Écouter le mur avec la rouge.', 'Plus haut. Voilà. Il renifle, à cette heure-ci. On fait comme si on n’entendait pas.', 'peine'],
+    ],
+  },
+  // The chipped cup: for a careful guest, a clumsy one, or one who mixed two lives up.
+  third: {
+    careful: 'Et une troisième, ébréchée. Je vous la confie. Sans reçu. Ne vous habituez pas.',
+    clumsy: 'La troisième est ébréchée. J’ai compté vos erreurs. Je n’en ferai pas une plainte. C’est un record.',
+    mixed: 'La troisième est ébréchée. Et ma plainte est restée chez elle, parmi ses affaires. Laissez-la-lui. Ça l’amusera.',
+  },
+  farewell: {
+    doux: ['Vous avez dit que j’étais de son avis. C’est la première plainte que je gagne.', 'joie'],
+    franc: ['Vous m’aviez pris sur le fait. « Elle ». Je retire la fenêtre. Je maintiens le mot.', 'joie'],
+    tait: ['Vous avez signé sans lire. Lisez, maintenant. J’ai changé le motif : « On s’ennuie de vous. »', 'peine'],
+  },
+  end: ['Je ne dirai rien à Tomekichi. Ce n’est pas à moi de l’écrire. Plainte quatre cent douze, retirée. Motif : il y avait quelqu’un.', 'joie'],
+}

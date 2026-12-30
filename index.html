@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#182327" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="My Ninja Dream" />
+    <meta name="apple-mobile-web-app-title" content="My Ninja Dream" />
+    <meta name="motion-capture" content="Adapted motion from CMU Graphics Lab, mocap.cs.cmu.edu (NSF EIA-0196217) and HOLD by RAI Institute and Boston Dynamics, https://github.com/rai-opensource/hold, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/" />
+    <meta name="parkour-motion-capture" content="Adapted PARC captures, M. Xu et al. https://huggingface.co/datasets/mxucg/PARC (MIT) and YaojieShen/hhtools_parkour_mocap (Apache 2.0)" />
+    <title>My Ninja Dream · Liberté</title>
+    <link rel="icon" href="data:," />
+    <link href="/src/hud.css" rel="stylesheet" />
+    <link href="/src/atlas.css" rel="stylesheet" />
+    <link href="/src/adventure.css" rel="stylesheet" />
+    <link href="/src/adventureHUD.css" rel="stylesheet" />
+    <link href="/src/squad.css" rel="stylesheet" />
+    <link href="/src/adventurePuzzles.css" rel="stylesheet" />
+    <link href="/src/touch.css" rel="stylesheet" />
+    <link href="/src/comboHud.css" rel="stylesheet" />
+    <link href="/src/interiors.css" rel="stylesheet" />
+    <link href="/src/home.css" rel="stylesheet" />
+    <link href="/src/saga/combat/sacoche.css" rel="stylesheet" />
+    <link href="/src/saga.css" rel="stylesheet" />
+    <link href="/src/saga/carte/visages.css" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Monde ninja en trois dimensions"></canvas>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="brush" x="-14%" y="-14%" width="128%" height="128%">
+          <feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" seed="3" result="noise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="4"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <path
+          id="leaf"
+          d="M75 26Q71 36 59 36C44 34 36 39 29 54L21 72L47 69C63 72 75 61 71 50C68 40 56 39 51 46C46 53 53 60 59 55M29 54L47 69"
+          stroke="currentColor"
+          stroke-width="5.6"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g id="sun">
+          <circle cx="50" cy="50" r="44" fill="#bb321d" filter="url(#brush)" />
+          <path
+            d="M8 50C6 3 81 -11 94 46M16 77C36 112 99 97 96 48"
+            stroke="#fd6837"
+            stroke-width="2.4"
+            fill="none"
+          />
+          <use href="#leaf" />
+        </g>
+        <g id="battleMask" fill="currentColor">
+          <path d="M5 8Q6 2 12 2T19 8L12 6ZM3 12l1-3 8-2 8 2 1 3-9-2Z"/>
+          <path d="m1 4 4 2 3 2-2 1Zm22 0-5 5-2-1 3-2ZM4 13l2-.5 1 5-5 2Zm16 0 2 7-5-2 1-5.5Z"/>
+          <path fill-rule="evenodd" d="M7 12l5-1 5 1-1 7-4 3-4-3Zm1.4 1.1.6 2 2.7.5Zm7.2 0-3.3 2.5 2.7-.5ZM10 18l2 1.6 2-1.6-2-.3Z"/>
+        </g>
+        <g id="person">
+          <path
+            d="M7 10a5.25 5.25 0 1 1 10.5 0c-.2 3.2-2.9 5.4-5.3 5.4S7.3 13.2 7 10Zm-4 12c.5-3.1 3.1-5.8 6.3-6.3l2.9 3.2 2.8-3.2c3.4.5 5.8 3.1 6.3 6.3H3Z"
+            fill="currentColor"
+          />
+          <path
+            d="M7 8.5 1 6.2l3.9 4.3L1 14.4l6.4-3.5M7 9h10"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"
+          />
+        </g>
+        <g id="disc">
+          <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="#15191bbf"
+            stroke="#241c17"
+            stroke-width="5"
+            filter="url(#brush)"
+          />
+          <circle cx="50" cy="50" r="43" fill="none" stroke="#f6dfaa" stroke-width="1.6" />
+          <path
+            d="M8 47A42 42 0 0 1 77 17M89 63Q81 85 61 89"
+            fill="none"
+            stroke="#ffe8b5"
+            stroke-width="3.3"
+            filter="url(#brush)"
+          />
+        </g>
+      </defs>
+    </svg>
+    <div id="hud" hidden>
+      <button id="enterRoom" type="button" aria-keyshortcuts="Enter" hidden>
+        <kbd>Entrée</kbd><b>Entrer</b><span></span>
+      </button>
+      <div id="roomHud">
+        <div id="roomLocation" role="status"><small id="roomTown"></small><strong id="roomTitle"></strong></div>
+        <button id="roomPlan" type="button" aria-label="Plan de l’étage" aria-expanded="false" aria-keyshortcuts="M">
+          <svg aria-hidden="true" viewBox="-15 -7 26 20"></svg>
+          <div><kbd>M</kbd><span>Plan</span></div>
+        </button>
+        <div id="roomActions">
+          <button id="roomView" aria-keyshortcuts="P"><kbd>P</kbd><span>Vue subjective</span></button>
+          <button id="roomHour" aria-keyshortcuts="T" title="Changer de moment"><kbd>T</kbd><span>Jour</span></button>
+          <button id="exitRoom" aria-keyshortcuts="Enter Escape"><kbd>Entrée</kbd><span>Sortir</span></button>
+        </div>
+        <div id="roomPrompts">
+          <div id="roomNotice" role="status" hidden>
+            <strong></strong><span></span><div hidden><i></i></div>
+          </div>
+          <div id="roomChoices">
+            <div id="roomUse" hidden>
+              <button id="roomDo" type="button" aria-keyshortcuts="E"><kbd>E</kbd><span></span></button>
+              <button id="roomMeal" type="button" aria-keyshortcuts="F" hidden><kbd>F</kbd><span></span></button>
+              <button id="roomNext" type="button" aria-keyshortcuts="V" aria-label="Objet suivant" hidden><kbd>V</kbd><span></span></button>
+            </div>
+            <button id="roomTalk" type="button" aria-live="polite" aria-keyshortcuts="C" hidden>
+              <strong></strong><span></span><kbd>C</kbd><b>Parler</b>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="touchControls">
+        <div id="stick" aria-label="Déplacement tactile"><i></i></div>
+        <button id="hit" data-action="KeyU">Frappe</button>
+        <button id="jump" data-action="Space">Saut</button>
+        <button id="launch" data-action="KeyY">Lourd</button>
+        <button id="guard" data-action="KeyC">Garde</button>
+        <button id="aim" data-action="KeyR" hidden>Cible</button>
+        <button id="train" data-action="KeyH">Duel</button>
+        <button id="centerView" data-action="KeyR" aria-label="Recentrer la caméra">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/>
+          </svg>
+        </button>
+      </div>
+      <div id="practiceBanner">
+        <b>Entraînement sans sauvegarde · Kôri</b>
+        <span>Maintiens X sur Xbox ou □ sur PlayStation pour commencer</span>
+      </div>
+      <div id="location" class="opening">
+        <div class="gameLogo"><span>My Ninja Dream</span></div>
+        <svg viewBox="0 0 100 100"><use href="#sun" /></svg>
+        <div>
+          <h1>Konoha</h1>
+          <span id="district">Sentier de la forêt</span>
+        </div>
+      </div>
+      <div id="mobility" role="group" aria-label="Déplacements">
+        <button data-power="1" aria-keyshortcuts="X" aria-label="Dash">
+          <svg viewBox="0 0 100 100">
+            <use href="#disc" />
+            <path d="M18 61L49 39L43 50L83 29L53 64L58 52Z" fill="#478ecf" />
+            <path
+              d="M68 14L31 54L47 54L34 85L72 42L56 43Z"
+              fill="#72dbff"
+              stroke="#bef6ff"
+              stroke-width="2"
+            />
+            <path d="M63 24L41 49L55 49L43 73L65 46L51 48Z" fill="white" /></svg
+          ><span class="cool"></span><kbd>X</kbd>
+        </button>
+        <button data-power="2" aria-keyshortcuts="F" aria-label="Super saut">
+          <svg viewBox="0 0 100 100">
+            <use href="#disc" />
+            <path
+              fill="#66dbbd"
+              d="M20 53C15 34 38 18 62 23C29 32 19 52 44 51C74 49 76 34 58 36C88 23 94 52 56 60Q27 65 20 53M33 63Q51 72 76 57Q45 84 33 63M47 73L61 71L51 80Z"
+            />
+            <path fill="#fff9cd" d="M16 38Q30 49 58 34Q37 58 16 38M27 58Q49 70 81 47Q66 71 27 58" /></svg
+          ><span class="cool"></span><kbd>F</kbd>
+        </button>
+      </div>
+      <div id="padField" hidden>
+        <span><kbd data-key="U">X</kbd><b>Frapper</b></span>
+        <span><kbd data-key="X">B</kbd><b>Sauter</b></span>
+      </div>
+      <div id="actions">
+        <span id="padHold" hidden><span>Maintenir</span><kbd data-key="U">X</kbd><strong>Menu</strong></span>
+        <button id="togglePortrait" aria-pressed="false" aria-keyshortcuts="P"><kbd>P</kbd> <span id="portraitLabel">Portrait</span></button>
+        <button id="outfit" aria-keyshortcuts="N" hidden><kbd>N</kbd> Tenue</button>
+        <button id="openAtlas" aria-keyshortcuts="G"><kbd>G</kbd> Monde</button>
+        <button id="openMap"><kbd>M</kbd> <span id="mapLabel">Carte</span></button><button id="help"><kbd>Échap</kbd> <span id="menuLabel">Menu</span></button>
+      </div>
+      <button id="unseal" type="button" aria-keyshortcuts="O" title="Libérer le démon ou reprendre forme humaine" hidden><kbd>O</kbd><svg viewBox="0 0 32 32" width="21" height="21" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M17 16c-1-3-5-.8-4 2s8 3 9-2-4-8-9-6-8 9-3 15M16 2v3M2 16h3M27 16h3M16 27v3"/></svg><span></span></button>
+      <button id="pickFighter" aria-keyshortcuts="J" title="Ouvrir le carnet des combattants"><kbd>J</kbd> <span>Naruto Uzumaki</span> <span aria-hidden="true">⌄</span></button>
+      <div id="chakra">
+        <svg viewBox="0 0 100 100">
+          <use href="#disc" />
+          <text x="50" y="71" font-size="61" fill="currentColor" font-weight="800" text-anchor="middle">
+            忍
+          </text>
+        </svg>
+        <div class="gauge">
+          <div class="label">Chakra <strong id="charge">100</strong></div>
+          <div class="track"><div id="level"></div></div>
+        </div>
+      </div>
+      <div id="sight" aria-hidden="true"></div>
+      <div id="artStatus" hidden></div>
+      <div id="bladeKeys" hidden><span id="attackHint"></span> <button id="drawWeapon" aria-keyshortcuts="L"><kbd>L</kbd> <span></span></button> <kbd>H</kbd> Duel</div>
+      <div id="duel" role="group" aria-label="Duel" hidden>
+        <div class="duelScore">
+          <div class="duelSide">
+            <div class="duelFace" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#person"/></svg>
+              <img id="duelPlayerFace" alt="" hidden />
+            </div>
+            <div class="duelBars">
+              <div class="duelName"><span id="duelPlayerName">Vous</span><strong id="lifePlayer">100</strong></div>
+              <div class="duelLife">
+                <i id="lossPlayer" aria-hidden="true"></i>
+                <progress id="hpPlayer" value="100" max="100" aria-label="Votre vie"></progress>
+              </div>
+              <div class="duelDetails">
+                <progress id="playerChakra" value="100" max="100" aria-label="Votre chakra"></progress>
+                <span id="duelCharge">100</span>
+                <span id="duelState"></span>
+              </div>
+            </div>
+          </div>
+          <div class="duelVS" id="duelVS" aria-hidden="true">VS</div>
+          <div class="duelSide opponent">
+            <div class="duelBars">
+              <div class="duelName"><strong id="lifeEnemy">100</strong><span id="duelName">Ombre</span></div>
+              <div class="duelLife">
+                <i id="lossEnemy" aria-hidden="true"></i>
+                <progress id="hpEnemy" value="100" max="100" aria-label="Vie adverse"></progress>
+              </div>
+              <div class="duelDetails">
+                <span id="duelWeapon"></span>
+                <progress id="enemyChakra" value="100" max="100" aria-label="Chakra adverse" title="Chakra adverse"></progress>
+              </div>
+            </div>
+            <div class="duelFace" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#person"/></svg>
+              <img id="duelEnemyFace" alt="" hidden />
+            </div>
+          </div>
+        </div>
+        <div id="simplePadHUD">
+          <span><kbd data-key="U">U</kbd><b>Maintenir pour frapper</b></span>
+          <span><kbd data-key="X">X</kbd><b>Esquiver</b></span>
+          <span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 1 15 4V8Q15 13 8 17Q1 13 1 8V4Z"/></svg><b>Garde au repos</b></span>
+        </div>
+        <button id="leaveDuel" aria-keyshortcuts="H" aria-label="Quitter le duel"><kbd>H</kbd> <span>Quitter</span></button>
+        <div id="duelResult" role="status" hidden></div>
+        <div id="duelChain" hidden>
+          <span id="chainStrike"><kbd>U</kbd> Enchaîner</span>
+          <span id="chainLaunch"><kbd>Y</kbd> Projeter</span>
+          <span id="chainFollow"><kbd>Espace</kbd> Poursuivre</span>
+          <span id="chainDrop"><kbd>Y</kbd> Écraser</span>
+          <em id="chainFinish">Impact au sol</em>
+          <i id="chainTimer"></i>
+        </div>
+        <div id="duelTell" hidden>
+          <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+            <defs>
+              <g id="duelKunai" stroke="currentColor" stroke-width="1.7" fill="none">
+                <path d="M4.6 23.4 11 17M6.5 13.7 14 21.3"/>
+                <path fill="currentColor" stroke="none" d="M9 15 18.5 5.5 26 2 22.5 9.5 13 19Z"/>
+                <circle cx="4.3" cy="23.7" r="2.4"/>
+              </g>
+            </defs>
+            <use href="#duelKunai"/><use href="#duelKunai" transform="translate(28 0) scale(-1 1)"/>
+          </svg>
+          <span id="duelAction" aria-live="polite"></span>
+          <b id="duelCue">Esquive <kbd>X</kbd></b>
+          <i id="duelWindup"></i>
+        </div>
+      </div>
+      <div id="hitCombo" role="group" aria-label="Combo du duel" hidden>
+        <svg class="comboInk" viewBox="0 0 250 120" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M5 61 48 32 8 49 80 10 54 28 133 6 101 24 233 16 191 25 245 23 207 37 215 39 170 57 4 99 24 80 0 89 29 62Z"/>
+          <path fill="#101821" d="M17 51Q96 29 227 24L192 31 246 28 201 37 219 38 205 44 235 43 202 51 214 55 189 60 229 59 213 68 244 71 215 75 225 82 198 88 250 88 207 95 226 98Q104 96 10 111L39 102 5 103 20 95 10 94 28 88 8 90 21 78 9 77 25 69 14 66 40 56 6 62 61 44Z"/>
+          <path fill="currentColor" d="M20 111 99 100 48 111 3 117ZM168 15 213 6 195 12ZM9 35 33 24 17 34Z"/>
+        </svg>
+        <span id="comboTitle"></span>
+        <strong id="chainHits"><span id="comboCount"></span> <span id="comboUnit"></span></strong>
+        <span id="comboDamage"></span>
+        <div class="comboTrack" aria-hidden="true"><i id="comboTime"></i></div>
+        <span id="comboMove"></span>
+      </div>
+      <div id="skills">
+        <div id="combo" hidden><span>Combo</span> <strong></strong><i></i></div>
+        <div class="skillBar">
+          <button id="openArts" aria-keyshortcuts="K"><b>K</b> Techniques</button>
+          <button id="repeatArt" aria-keyshortcuts="E"><b>E</b> <span id="activeArt"></span></button>
+        </div>
+        <div id="hotbar" role="group" aria-label="Lancer une technique"></div>
+      </div>
+      <div id="meetStrip">
+        <button id="encounter" aria-keyshortcuts="C" aria-live="polite" aria-atomic="true" hidden>
+          <span class="speakerLine">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#person" /></svg>
+            <span id="speaker"></span>
+            <span id="speakerRole"></span>
+            <span id="padTalkBack"><kbd data-key="X">B</kbd> Retour</span>
+            <span class="talkKey"><kbd>C</kbd> <span id="talkAction"></span></span>
+          </span>
+          <span id="speech"></span>
+        </button>
+        <button id="challenge" aria-keyshortcuts="H" hidden><kbd>H</kbd> Défier</button>
+      </div>
+      <button id="course" hidden title="Ouvrir l’atlas"><span>➤</span><strong></strong><b></b></button>
+      <button id="adventureButton" aria-keyshortcuts="Tab"><span><b>Aventure</b><small></small></span><kbd>Tab</kbd></button>
+      <button id="advTrail" hidden><span>↑</span><strong></strong><span></span></button>
+      <button id="supportCall" aria-keyshortcuts="N" hidden></button>
+      <div id="advClock" hidden></div>
+      <div id="advHonors"><small>Le village te reconnaît</small><span id="advHero" translate="no"></span>Hokage de Konoha</div>
+      <div id="toast" hidden></div>
+    </div>
+    <dialog id="adventure" aria-labelledby="advTitle"></dialog>
+    <section id="quickMenu" role="dialog" aria-modal="true" aria-labelledby="quickHeading" hidden>
+      <div>
+        <h2 id="quickHeading">Menu</h2>
+        <nav></nav>
+        <footer><span><kbd>X</kbd> Valider</span><button type="button"><kbd>B</kbd> Retour</button></footer>
+      </div>
+    </section>
+    <dialog id="scroll" aria-labelledby="scrollTitle">
+      <div class="scrollBar">
+        <div><small id="scrollOwner">Naruto Uzumaki</small><h2 id="scrollTitle">Techniques</h2></div>
+        <input id="artSearch" type="search" placeholder="Rechercher une technique…" aria-label="Rechercher une technique" autocomplete="off">
+        <button id="exitArts" aria-label="Fermer sans équiper">Fermer <kbd>Échap</kbd></button>
+      </div>
+      <div class="padTip" id="padArts"></div>
+      <nav id="schools" aria-label="Familles de techniques"></nav>
+      <div class="scrollBody">
+        <div><div id="artList" role="group" aria-label="Choisir une technique"></div><p id="noArts" hidden>Aucune technique trouvée pour ce personnage.</p></div>
+        <div class="previewArt">
+          <div class="artStage">
+            <canvas id="artCanvas" role="img" aria-label="Aperçu de la technique"></canvas>
+            <span id="previewResult" aria-hidden="true" hidden></span>
+            <div class="stageTools">
+              <button id="pausePreview" aria-label="Mettre l’aperçu en pause">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l14 9-14 9z"/></svg>
+              </button>
+              <button id="replayPreview" aria-label="Rejouer l’aperçu" title="Rejouer l’aperçu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V3l3 3a9 9 0 1 1-2.8 9h3A6.2 6.2 0 1 0 8 8l3 3z"/></svg>
+              </button>
+            </div>
+            <div id="previewProgress"></div>
+          </div>
+          <div id="artInfo" aria-live="polite">
+            <div class="artHeading"><div id="artSeal"></div><div><h3></h3><span class="otherName"></span></div></div><dl id="artStats"></dl><p></p><small></small>
+          </div>
+          <button id="equipArt">Équiper et reprendre <kbd>↵</kbd></button>
+        </div>
+      </div>
+      <div class="belt"><div><strong>Barre 1–5 · Réserve 6–9</strong><span class="keyboardTip">Clique sur un numéro pour y placer la technique</span><span id="padSlots" class="padTip"></span></div><div id="slots"></div></div>
+      <details id="movesList"><summary id="weaponSummary"></summary><div id="moveText"></div>
+        <button id="tryBlades" hidden>Essayer les combos de lame</button>
+      </details>
+      <div class="practice">
+        <label><input id="freeCast" type="checkbox">Chakra infini</label><label><input id="damage" type="checkbox" checked>Destruction</label>
+        <button id="rebuild">Restaurer le monde</button>
+      </div>
+    </dialog>
+    <dialog id="portraitSheet" aria-labelledby="portraitName">
+      <div class="portraitFrame">
+        <img id="portraitImage" alt="" draggable="false" />
+        <span id="portraitIndex"></span>
+        <button id="portraitClose" aria-label="Retour au carnet" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="portraitTitle">
+        <button id="portraitPrev" aria-label="Portrait précédent">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>
+        </button>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="portraitName"></h2>
+          <span id="portraitRole"></span>
+        </div>
+        <button id="portraitNext" aria-label="Portrait suivant">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+        </button>
+      </div>
+      <div id="portraitGear"></div>
+      <div id="portraitStyle"><b></b><span></span></div>
+      <div id="portraitSpot"></div>
+      <div class="portraitActions">
+        <button id="portraitMeet">Rejoindre</button>
+        <button id="portraitPlay">Incarner</button>
+        <button id="portraitDuel">Défier</button>
+        <button id="portraitUlt"><span>Essayer l’ultime</span><strong id="portraitUltName" translate="no"></strong></button>
+      </div>
+      <div class="padTip" id="padPortrait"></div>
+    </dialog>
+    <section id="menu" hidden aria-label="Menu de jeu">
+      <article>
+        <header>
+          <h2 class="gameLogo"><span>My Ninja Dream</span></h2>
+          <nav><button id="tabAtlas">Monde</button><button id="tabWards">Quartiers</button><button id="tabMap">Konoha</button><button id="tabPeople" aria-controls="peoplePane" aria-keyshortcuts="J">Rencontres</button><button id="tabHelp">Commandes</button></nav>
+          <button id="resume" aria-label="Reprendre">×</button>
+        </header>
+        <div class="padTip" id="padNav"></div>
+        <main id="wardPane" aria-label="Atlas local" hidden>
+          <div id="wardSheet">
+            <canvas id="boroughChart" width="1300" height="1300" aria-label="Plan du village"></canvas>
+            <em>▲ Vous</em><div id="wardPins"></div>
+          </div>
+          <div id="wardInfo">
+            <h3 id="wardTitle"></h3><div id="wardScale"></div>
+            <div id="wardList"></div>
+            <div id="wardActions"><button id="markWard">Repère</button><button id="visitWard">Voyager</button></div>
+            <p class="keyboardTip"><kbd>B</kbd> Vue aérienne en jeu · <kbd>V</kbd> Quartiers</p>
+          </div>
+        </main>
+        <main id="mapPane">
+          <div id="map">
+            <canvas id="paper" width="1200" height="1120"></canvas>
+            <div id="residents"></div>
+            <div id="pins"></div>
+          </div>
+          <div id="locations">
+            <h3>Voyage rapide</h3>
+            <div id="places"></div>
+            <p class="mapHint keyboardTip">
+              Près d’une maison dorée, appuyez sur <kbd>Entrée</kbd> pour visiter le bâtiment. Essayez le n° 3, Ramen Ichiraku. <kbd>C</kbd> pour parler aux habitants. À l’intérieur, <kbd>E</kbd> permet d’utiliser un objet et <kbd>F</kbd> de manger ou boire. <kbd>M</kbd> agrandit le plan. Montez les marches à droite de l’entrée pour explorer l’étage.
+            </p>
+            <p id="score"></p>
+          </div>
+        </main>
+        <main id="peoplePane" hidden aria-labelledby="peopleTitle">
+          <div class="peopleTop">
+            <h3 id="peopleTitle">Carnet des shinobis</h3>
+            <a id="openSilhouettes" href="Silhouettes.html" target="_blank" rel="noopener">Silhouettes ↗</a>
+            <button id="peopleHour" title="Changer de moment">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path class="dayIcon" d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"/>
+                <path class="duskIcon" d="M2 16h20M5 19h14M9 22h6M6 16a6 6 0 0 1 12 0M12 4v2M4 8l1.5 1.5M20 8l-1.5 1.5"/>
+                <path class="nightIcon" d="M10 3a9 9 0 1 0 11 11A8 8 0 0 1 10 3Zm7 0v5m-2.5-2.5h5"/>
+              </svg>
+              <strong id="peopleTime"></strong><span>Changer</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></svg>
+            </button>
+          </div>
+          <div id="peopleFilters">
+            <input id="peopleSearch" type="search" aria-label="Rechercher un personnage, une arme, un rôle ou un lieu" placeholder="Nom, arme, rôle ou quartier…" autocomplete="off">
+            <select id="peopleSite" aria-label="Filtrer par lieu ou par hôte"><option value="">Tous les lieux</option><option value="@biju">Jinchûriki</option></select>
+            <button type="button" id="v4Only" aria-pressed="false" title="Afficher les personnages ajoutés avec la V4">Nouveaux</button>
+            <output id="peopleTotal" aria-live="polite"></output>
+          </div>
+          <div id="peopleList"></div>
+          <p id="noPeople" hidden>Aucune rencontre pour cette recherche.</p>
+          <template id="peopleCard">
+            <section class="shinobiCard">
+              <button type="button" class="shinobiArt" aria-haspopup="dialog">
+                <img alt="" loading="lazy" decoding="async" draggable="false" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+                </svg>
+              </button>
+              <div class="shinobiBio">
+                <h4></h4>
+                <span class="shinobiRole"></span>
+                <div class="shinobiSpot">
+                  <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M10 22C7 17 2 14 2 10a8 8 0 1 1 16 0c0 4-5 7-8 12Z"/><circle cx="10" cy="10" r="2.7"/>
+                  </svg>
+                  <span></span>
+                </div>
+              </div>
+              <div class="fighterActions"><button>Rejoindre<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21M15 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button class="playAs">Incarner</button></div>
+            </section>
+          </template>
+          <p class="keyboardTip">Clique sur un portrait pour l’agrandir. <kbd>←</kbd> <kbd>→</kbd> pour parcourir ta sélection. <kbd>Échap</kbd> pour revenir au carnet.</p>
+          <div class="padTip" id="padPeople"></div>
+        </main>
+        <main id="helpPane" hidden>
+          <div class="touchGuide">
+            <h3>Explorer</h3>
+            <p>Déplace le disque de gauche. Pousse-le jusqu’au bord pour sprinter et gravir les murs. Glisse sur le décor pour tourner la caméra, pince avec deux doigts pour zoomer ou touche le viseur pour recentrer.</p>
+            <p>Touche <b>Saut</b> deux fois pour un double saut. Maintiens-le en descente pour planer. L’éclair bleu déclenche une esquive et le tourbillon vert un super saut.</p>
+            <p>Touche ton nom pour changer de personnage ou rejoindre un adversaire. Touche son nom dans le monde pour lui parler.</p>
+            <p>Repère les maisons dorées au-dessus des portes. Approche et touche <b>Entrer</b>. Touche le plan pour l’agrandir. Emprunte l’escalier à droite de l’entrée pour monter. Touche <b>Sortir</b> pour revenir dans la rue.</p>
+          </div>
+          <div class="touchGuide">
+            <h3>Combattre</h3>
+            <p>Touche <b>Duel</b> pour t’entraîner ou <b>Défier</b> près d’un personnage. En mêlée, touche <b>Cible</b> pour changer d’adversaire.</p>
+            <p>Le bouton <b>Lourd</b> change selon ton enchaînement. Touche deux fois <b>Frappe</b>, puis <b>Envol</b> pour projeter ta cible. Touche <b>Suis</b> pour la poursuivre en l’air, puis <b>Écraser</b> pour la rabattre au sol.</p>
+            <p>Après trois frappes, touche <b>Vrille</b> pour repousser le groupe. Après un gros choc, quand <b>Frappe</b> devient <b>Relance</b>, touche de nouveau le bouton pour rattraper ta cible.</p>
+            <p><b>Garde</b> te protège tant que tu la maintiens. Appuie juste avant le coup pour le parer, puis touche <b>Frappe</b> pour riposter.</p>
+            <p>Touche une icône ou le nom de la technique pour la lancer. Dans <b>Techniques</b>, choisis une attaque, puis une case pour la mémoriser. Pour te transformer, touche le sceau sous ton nom.</p>
+            <button id="overhead" data-action="KeyB">Vue aérienne ou retour</button>
+          </div>
+          <div id="simplePadSetting" hidden>
+            <button type="button" id="padSimpleToggle" aria-pressed="false">Manette simplifiée</button>
+            <span>Deux boutons et le stick. Maintiens le bouton indiqué pour ouvrir le menu.</span>
+          </div>
+          <div class="padGuide"><h3>Exploration</h3><dl></dl></div>
+          <div class="padGuide"><h3>Combat et techniques</h3><dl></dl></div>
+          <div class="keyboardTip">
+            <h3>Exploration</h3>
+            <dl>
+              <dt>Se déplacer</dt>
+              <dd>ZQSD / WASD</dd>
+              <dt>Courir · gravir un mur</dt>
+              <dd>Maj + direction</dd>
+              <dt>Sauter · double saut</dt>
+              <dd>Espace · 2 fois</dd>
+              <dt>Planer en descente</dt>
+              <dd>Maintenir Espace</dd>
+              <dt>Tourner la caméra</dt>
+              <dd>Glisser / Flèches</dd>
+              <dt>Zoom · recentrer</dt>
+              <dd>Molette · R</dd>
+              <dt>Portrait · changer de tenue</dt>
+              <dd>P · N</dd>
+              <dt>Parler · poursuivre · fermer</dt>
+              <dd>C</dd>
+              <dt>Entrer dans un bâtiment · sortir</dt>
+              <dd>Entrée</dd>
+              <dt>Utiliser un objet · changer de cible</dt><dd>E · V</dd>
+              <dt>Manger · boire</dt><dd>F</dd>
+              <dt>Rencontres · changer de moment</dt><dd>J · T</dd>
+              <dt>Masquer l’interface</dt>
+              <dd>I</dd>
+              <dt>Quartiers · vue aérienne</dt><dd>V · B</dd><dt>Monde · carte · menu</dt>
+              <dd>G · M · Échap</dd>
+            </dl>
+            <p>Pour jouer à la manette, connectez-la puis appuyez sur un bouton pour afficher ses commandes.</p>
+          </div>
+          <div class="keyboardTip">
+            <h3>Techniques</h3>
+            <dl>
+              <dt>Lancer une technique</dt><dd>1 à 5</dd>
+              <dt>Répertoire · réserve</dt><dd>K · 6 à 9</dd>
+              <dt>Technique équipée</dt>
+              <dd>E / clic droit</dd>
+              <dt>Personnages jouables</dt><dd>J</dd>
+              <dt>Sortir ou ranger l’arme</dt><dd>L</dd>
+              <dt>Enchaîner les frappes</dt><dd>Clic gauche ou U</dd>
+              <dt>Jinchûriki · transformation ou retour</dt><dd>O</dd>
+              <dt>Défier · quitter le duel</dt><dd>H</dd>
+              <dt>Frappe lourde · charger</dt><dd>Y · maintenir Y</dd>
+              <dt>Garde en duel</dt><dd>Maintenir C</dd>
+              <dt>Parade · riposte</dt><dd>C juste avant le coup, puis U</dd>
+              <dt>Projeter · poursuivre</dt><dd>U U Y puis Espace</dd>
+              <dt>Tourbillon de zone</dt><dd>U U U Y</dd>
+              <dt>Relance après un gros choc</dt><dd>Rappuyer sur U</dd>
+              <dt>Permutation · changer d’adversaire</dt><dd>C en encaissant · R</dd>
+              <dt>Écraser en plein vol</dt><dd>Y</dd>
+              <dt>Pas éclair · dash</dt>
+              <dd>X</dd>
+              <dt>Ascension · super saut</dt>
+              <dd>F</dd>
+            </dl>
+            <p>
+              Cliquez plusieurs fois ou maintenez U au sol, en sprint ou après un saut. Ouvrez K pour consulter les enchaînements du personnage et équiper ses techniques. Maintenez le clic et glissez pour tourner la caméra.
+            </p>
+            <p>H défie un personnage proche ou lance un entraînement contre l’ombre. Enchaînez U U Y pour projeter votre adversaire, puis appuyez sur Espace pour le poursuivre dans les airs. Appuyez sur Y pour l’écraser au sol.</p>
+            <p>En mode Bataille, repoussez les adversaires autour de vous avec U U U Y. Quand Relance s’affiche, relâchez U puis appuyez de nouveau pour rattraper votre cible.</p>
+          </div>
+        </main>
+        <footer>
+          <button id="toHome">Accueil</button>
+          <button id="advMenu">Mode Aventure</button>
+          <button id="hour"><span>Jour</span><span class="keyboardTip"> · T</span></button>
+          <button id="sound">Son · Activé</button><button id="full">Plein écran</button
+          ><button id="back">Reprendre</button>
+        </footer>
+      </article>
+    </section>
+    <dialog id="home" aria-labelledby="homeTitle">
+      <div class="homeArt" aria-hidden="true"></div>
+      <div class="homeColumn">
+        <h1 class="gameLogo" id="homeTitle"><span>My Ninja Dream</span></h1>
+        <div class="homeList" id="homeModes">
+          <button id="homeFree">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6M10 22l4-8 8-4-4 8z"/><path d="M14 14l4 4" /></svg>
+            <span>Mode libre</span>
+          </button>
+          <button id="homeAdventure">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5q14 3 28 0l-2 4H4zM4 14h24M16 10v4M10 9 8 28m14-19 2 19M5 28h6m10 0h6M11 9l-1 18m11-18 1 18"/></svg>
+            <span>Aventure</span>
+          </button>
+          <button id="homeContinue" disabled>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11a12 12 0 1 1-1 9M4 4v8h8"/><path fill="currentColor" d="M14 12v10l8-5z"/></svg>
+            <span>Continuer</span><small id="homeSave" translate="no"></small>
+          </button>
+          <button id="homeBattle">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 3 6 2 17 18-3 3L5 9zM3 29l8-8m10-10 6-6 2-2-2 6-6 6M14 18l-5 5M6 17l9 9m2 0 9-9m-2 7 5 5"/></svg>
+            <span>Bataille</span><small>3 vagues</small>
+          </button>
+          <button id="homeSettings" aria-controls="homeOptions">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 2h6l1 4 2 1 4-1 3 5-3 3v4l3 3-3 5-4-1-2 1-1 4h-6l-1-4-2-1-4 1-3-5 3-3v-4l-3-3 3-5 4 1 2-1z"/><circle cx="16" cy="16" r="5"/></svg>
+            <span>Paramètres</span>
+          </button>
+        </div>
+        <div class="homeList" id="homeOptions" role="group" aria-labelledby="optionsTitle" hidden>
+          <h2 id="optionsTitle">Paramètres</h2>
+          <button id="homeLanguage"><span>Langue</span><b translate="no"></b></button>
+          <button id="homeSound"><span>Son</span><b></b></button>
+          <button id="homeFull"><span>Plein écran</span><b></b></button>
+          <button id="homeBack"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7 3 16l10 9M3 16h26"/></svg>Retour</button>
+        </div>
+      </div>
+      <button id="quickLanguage" translate="no">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26"/></svg>
+        <span></span>
+      </button>
+    </dialog>
+    <div id="loading">
+      <div class="gameLogo"><span>My Ninja Dream</span></div>
+      <small>Création du village…</small>
+    </div>
+    <dialog id="turnPhone" aria-labelledby="turnTitle" aria-describedby="turnAdvice">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="67" fill="#ad361e" filter="url(#brush)" />
+        <g fill="none" stroke="#f8ce85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M96 12A88 88 0 0 1 184 73l-16-9m16 9 7-17" />
+          <path d="M104 188A88 88 0 0 1 16 127l16 9m-16-9-7 17" />
+        </g>
+        <g class="handset" stroke="#fff1d2" stroke-width="5">
+          <rect x="34" y="65" width="132" height="70" rx="12" fill="#13252c" />
+          <path d="M154 92v16" stroke-linecap="round" />
+        </g>
+        <use href="#leaf" transform="translate(57 57) scale(.86)" />
+      </svg>
+      <form method="dialog">
+        <div class="gameLogo"><span>My Ninja Dream</span></div>
+        <h2 id="turnTitle">Tourne ton téléphone</h2>
+        <p id="turnAdvice">À l’horizontale, tu verras mieux le terrain et les commandes.</p>
+        <button>Jouer en portrait</button>
+      </form>
+    </dialog>
+    <div id="trouble" role="alert" hidden>
+      <div class="gameLogo"><span>My Ninja Dream</span></div>
+      <h2></h2>
+      <p></p>
+      <p class="outside"></p>
+      <div><button class="retry"></button><button class="copy"></button></div>
+      <small></small>
+    </div>
+    <script>
+      // Everything a player needs before the game itself: the invitation to turn the phone, and a clear
+      // message when the village cannot open. build.mjs hands the whole game to depart.run.
+      const depart = (window.depart = (() => {
+        const $ = (id) => document.getElementById(id)
+        const box = $('trouble'), prompt = $('turnPhone')
+        if (!CSS.supports('height', '1dvh')) {
+          const fit = () => document.documentElement.style.setProperty('--game-vh', innerHeight / 100 + 'px')
+          fit()
+          addEventListener('resize', fit)
+        }
+        const store = (place, action, key, value) => { try { return window[place][action]('my-ninja-dream.' + key, value) } catch { return null } }
+        const english = store('localStorage', 'getItem', 'language') === 'en'
+        const t = (fr, en) => (english ? en : fr)
+        const agent = navigator.userAgent
+        const touch = matchMedia('(pointer: coarse)').matches
+        const apple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)
+        const app = [
+          [/Instagram/, 'Instagram'], [/Barcelona/, 'Threads'], [/FBAN|FBAV|FB_IAB/, 'Facebook'],
+          [/musical_ly|Bytedance|TikTok/i, 'TikTok'], [/Snapchat/, 'Snapchat'], [/Twitter/, 'X'],
+          [/LinkedInApp/, 'LinkedIn'], [/Pinterest/, 'Pinterest'], [/\bLine\//, 'LINE'],
+        ].find(([mark]) => mark.test(agent))?.[1]
+        const browser = apple ? 'Safari' : 'Chrome'
+        const messages = {
+          old: [
+            t('Ton navigateur est trop ancien', 'Your browser is too old'),
+            apple
+              ? t('Le jeu demande iOS 15.4 ou plus récent. Va dans Réglages, Général, Mise à jour logicielle.',
+                  'The game needs iOS 15.4 or later. Go to Settings, General, Software Update.')
+              : t('Mets-le à jour, ou ouvre le jeu dans une version récente de Chrome, Firefox ou Safari.',
+                  'Update it, or open the game in a recent version of Chrome, Firefox or Safari.'),
+          ],
+          webgl: [
+            t('La 3D ne démarre pas ici', 'The 3D view won’t start here'),
+            t('Ferme complètement ' + (app || 'ton navigateur') + ', puis rouvre le jeu. Si rien ne change, essaie un autre navigateur ou un autre appareil.',
+              'Close ' + (app || 'your browser') + ' completely, then open the game again. If nothing changes, try another browser or device.') +
+              (apple ? t(' Si le mode Isolement est activé, désactive-le pour ce site.', ' If Lockdown Mode is on, turn it off for this site.') : ''),
+          ],
+          memory: [
+            t('Le jeu s’est arrêté', 'The game stopped'),
+            t('Ton appareil a sans doute manqué de mémoire. Ferme les autres applis et les autres onglets, puis réessaie.',
+              'Your device probably ran out of memory. Close your other apps and tabs, then try again.'),
+          ],
+          error: [
+            t('Le village n’a pas pu s’ouvrir', 'The village couldn’t open'),
+            t('Réessaie. Si le message revient, envoie-nous une capture de cet écran.',
+              'Try again. If this message comes back, send us a screenshot of it.'),
+          ],
+        }
+        // called: the game has arrived. playing: it has started. built: its first image can come.
+        let stopped = '', waiting = null, called = false, playing = false, built = false, closed = []
+        function stop(kind, detail = '') {
+          if (stopped) return
+          stopped = kind
+          closed = [...document.querySelectorAll('dialog[open]')]
+          for (const open of closed) open.close?.()
+          const [title, advice] = messages[kind]
+          box.querySelector('h2').textContent = title
+          box.querySelector('p').textContent = advice
+          box.querySelector('.outside').textContent = !app || kind === 'old' ? '' : t(
+            'Tu es dans le navigateur ' + (/^[AEIOU]/.test(app) ? 'd’' : 'de ') + app + '. Si ça ne suffit pas, passe par ' + browser + ' : ouvre le menu ••• en haut de l’écran et choisis d’ouvrir la page dans ton navigateur, ou copie le lien.',
+            'You are in ' + app + '’s own browser. If that isn’t enough, use ' + browser + ': open the ••• menu at the top of the screen and choose to open the page in your browser, or copy the link.',
+          )
+          const system = /OS (\d+[_\d]*) like Mac/.exec(agent)?.[1].replace(/_/g, '.') || /Android [\d.]+/.exec(agent)?.[0] || ''
+          box.querySelector('small').textContent = [kind, apple && system ? 'iOS ' + system : system, app, String(detail).slice(0, 140)].filter(Boolean).join(' · ')
+          box.querySelector('.retry').hidden = kind === 'old'
+          box.hidden = false
+        }
+        box.querySelector('.retry').textContent = t('Réessayer', 'Try again')
+        box.querySelector('.copy').textContent = t('Copier le lien', 'Copy the link')
+        function resume() {
+          stopped = ''
+          box.hidden = true
+        }
+        box.querySelector('.retry').onclick = () => {
+          const game = waiting
+          waiting = null
+          if (game) {
+            resume()
+            run(game)
+          } else if (stopped === 'memory' && !called && document.readyState === 'loading') {
+            // The game is still on its way: it starts by itself when it arrives.
+            resume()
+          } else {
+            playing = false
+            calm()
+            location.reload()
+          }
+        }
+        box.querySelector('.copy').onclick = async (e) => {
+          const link = location.href.split('#')[0], button = e.target
+          try { await navigator.clipboard.writeText(link) } catch {
+            const field = document.body.appendChild(Object.assign(document.createElement('textarea'), { value: link }))
+            field.select()
+            document.execCommand('copy')
+            field.remove()
+          }
+          button.textContent = t('Lien copié', 'Link copied')
+        }
+
+        // A phone short of memory kills the page without a word, then reloads it in the same tab. While the
+        // game runs, a pulse in the tab's own storage tells the next page that this one was cut. It starts
+        // with the game: a page left while it is still downloading never gets the chance to erase it.
+        const age = Date.now() - Number(store('sessionStorage', 'getItem', 'depart') || NaN)
+        const cut = touch && age >= 0 && age < 60000
+        const calm = () => store('sessionStorage', 'removeItem', 'depart')
+        const pulse = () => { if (playing && !document.hidden) store('sessionStorage', 'setItem', 'depart', Date.now()) }
+        calm()
+        setInterval(pulse, 3000)
+        addEventListener('pagehide', calm)
+        addEventListener('pageshow', pulse)
+        document.addEventListener('visibilitychange', () => (document.hidden ? calm() : pulse()))
+
+        // Apps add their own scripts to the page, and their errors are not ours to report. The game is
+        // only in trouble when it never shows its first image, long after it had the time to draw it.
+        let failure = '', turns = 0
+        addEventListener('error', (e) => {
+          if (e.filename?.split('#')[0] === location.href.split('#')[0]) failure = e.message || 'script'
+        })
+        const watch = setInterval(() => {
+          if ($('loading').hidden) {
+            clearInterval(watch)
+            if (stopped === 'error') resume()
+          } else if (failure && !document.hidden && (built || (!called && document.readyState === 'complete')) && ++turns > 5) stop('error', failure)
+        }, 500)
+        // The picture may come back by itself, for instance after a phone call.
+        let lost = 0
+        addEventListener('webglcontextlost', (e) => {
+          if (e.target.id !== 'view') return
+          clearInterval(lost)
+          let seen = 0
+          lost = setInterval(() => {
+            if (document.hidden || ++seen < 4) return
+            clearInterval(lost)
+            stop('memory', 'image')
+          }, 1000)
+        }, true)
+        addEventListener('webglcontextrestored', () => {
+          clearInterval(lost)
+          if (stopped !== 'memory' || !playing) return
+          resume()
+          for (const dialog of closed) if (dialog !== prompt) dialog.showModal()
+        }, true)
+
+        // The game keeps the phone busy for several seconds: answer the invitation and paint the
+        // loading screen first, otherwise the button looks dead.
+        function run(game) {
+          called = true
+          if (stopped) return void (waiting = game)
+          if (prompt.open) return prompt.addEventListener('close', () => run(game), { once: true })
+          requestAnimationFrame(() => setTimeout(() => {
+            playing = true
+            pulse()
+            try { game() } catch (e) {
+              stop(/webgl/i.test(e?.message) ? 'webgl' : 'error', e?.message)
+              throw e
+            }
+            requestAnimationFrame(() => (built = true))
+          }, 30))
+        }
+
+        if (english) $('loading').querySelector('small').textContent = 'Building the village…'
+        if (!String.prototype.replaceAll || !prompt.showModal) stop('old')
+        else if (!window.WebGL2RenderingContext) stop('webgl')
+        else if (cut) stop('memory')
+        else {
+          const landscape = matchMedia('(orientation: landscape)')
+          const compact = innerWidth <= 570 || innerHeight <= 260
+          const suggestTurn = landscape.matches ? compact : innerWidth <= 600 && innerHeight > 570
+          if (touch && suggestTurn) {
+            const [title, advice, button] = landscape.matches
+              ? [t('Tourne ton téléphone', 'Rotate your phone'),
+                 t('À la verticale, tu auras plus de place pour le joystick et les boutons.', 'In portrait, there’s more room for the joystick and buttons.'),
+                 t('Jouer en paysage', 'Play in landscape')]
+              : [t('Tourne ton téléphone', 'Rotate your phone'),
+                 t('À l’horizontale, tu verras mieux le terrain et les commandes. Si l’écran ne tourne pas, joue comme ça.', 'Landscape gives you a better view of the world and controls. If the screen doesn’t rotate, just play like this.'),
+                 t('Jouer en portrait', 'Play in portrait')]
+            prompt.classList.toggle('vertical', landscape.matches)
+            $('turnTitle').textContent = title
+            $('turnAdvice').textContent = advice
+            prompt.querySelector('button').textContent = button
+            prompt.showModal()
+            landscape.addEventListener('change', () => prompt.close(), { once: true })
+          }
+        }
+        return { run, stop }
+      })())
+    </script>
+    <script>
+      // A phone too old to read the script above gets this one, written for it.
+      if (!window.depart) {
+        var tooOld = document.body.appendChild(document.createElement('p'))
+        tooOld.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;margin:0;padding:35% 24px 0;background:#101c21;color:#fff5da;font:18px/1.5 sans-serif;text-align:center'
+        tooOld.textContent = 'Ce téléphone est trop ancien pour le jeu. Mets-le à jour, ou essaie sur un autre appareil. / This phone is too old for the game. Update it, or try another device.'
+      }
+    </script>
+    <script type="module" src="/src/game.js"></script>
+  </body>
+</html>

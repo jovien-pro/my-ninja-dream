@@ -1,0 +1,152 @@
+import { figurant } from '../../ruse/figurants.js'
+
+// Bunji, two beds away in the dormitory. For Genta.
+// Wants the empty bed pushed against his, for medical reasons. Will not say that he
+// was well until that bed emptied, nor that he has had the beginning of a joke in
+// his throat ever since, without its end. Takes the hero for a doctor. Symptoms,
+// doses, doors that let the air in. The lump in his throat was somebody.
+export default {
+  who: figurant('fantome.bunji', 'Bunji', {
+    sex: 'h', age: 36, bulk: 'mince', trade: 'passant', tones: 'iris', tall: 1.02, hair: { cut: 'epis', color: 'roux' }, extras: ['écharpe'],
+  }, { kind: 6, seed: 36, color: 0x7d6ba8 }),
+  token: 'flask', mark: 'à la fiole', basket: 'dans la pharmacie de Bunji',
+
+  open: [
+    ['her', 'Ah, docteur. Il me faut deux lits. J’ai les jambes qui poussent.', 'peine'],
+    ['hero', 'Je ne suis pas médecin.'],
+    ['her', 'C’est ce que disent les bons. Celui-là est libre depuis toujours, on n’a qu’à le coller au mien.', 'ruse'],
+    ['her', 'J’ai une boule, là. Dans la gorge. Ça ne s’avale pas et ça ne sort pas. C’est grave ?', 'peur'],
+  ],
+  again: [['her', 'Vous revenez, docteur. C’est donc si grave.', 'peur']],
+  pieces: {
+    bed: ['Un lit vide, ça aspire l’air chaud. J’ai lu ça. Je l’ai dit, en tout cas.', ['Le matelas est creusé au milieu. Quelqu’un de lourd. Un courant d’air de lourd.', 'doute'], 'Il est mieux rembourré que le mien. Je l’ai essayé avec le doigt.', 'Personne ne ronfle, là-dedans. C’est mauvais pour mes oreilles, elles s’inquiètent.'],
+    wall: ['Des traits par cinq. C’est ma température ? J’ai eu beaucoup de fièvre.', 'De la craie. J’y suis allergique. Je crois. Ça me fait pleurer.'],
+  },
+  kept: [['Ça me lance, quand vous dites ça. Là. Non, plus à gauche.', 'peine'], 'Aucun effet. Une petite sueur, à la rigueur.'],
+  lies: [
+    'J’ai soigné mon rhume avec une fiole pour chevaux. J’ai très bien couru.',
+    'J’ai compté mes côtes hier soir. J’en ai une de trop, ou un doigt en moins.',
+    'On m’a trouvé en parfaite santé. J’ai demandé un autre infirmier.',
+    'J’ai demandé une troisième écharpe. On m’a répondu d’ouvrir la fenêtre.',
+  ],
+  sent: [['C’est mon dossier médical ! Ça ne se lit pas à voix haute !', 'colère'], 'Merci. J’avais perdu ce symptôme.'],
+  fooled: [['Vous venez de lui coller mon rhume. Enfin, à personne.', 'ruse'], 'C’est à moi, ça. Dites, c’est contagieux, vos papillons ?'],
+  insists: ['Il revient. Rechute.', 'Vous l’avez mal ausculté, il insiste.', 'Ça récidive. Il faut écouter le malade jusqu’au bout.'],
+  close: ['Pas sous le nez ! Un pas, docteur. Hygiène.', 'Reculez. Vous lui soufflez dessus.'],
+  murmuresIdle: ['Vous ne bougez plus. Montrez votre langue.', 'Prenez votre temps. Moi, je décline doucement.', 'Le repos complet, c’est pour les malades. C’est pour moi.'],
+  lapsus: {
+    say: ['Ce lit n’a jamais servi. Il est tout neuf.', 'J’ai mal dormi. Le silence me donne des vertiges.', 'Et rendez-moi mes trois marmites, il triche.'], right: 2,
+    wrong: ['Quoi, ça ? C’est ma santé. On ne ment pas sur sa santé.', 'C’est vrai. Il y a même l’étiquette. Bon, elle est très vieille, l’étiquette.'],
+    doux: ['Vous perdiez de bon cœur.', 'Tous les soirs. Avec cinq as contre moi. J’en redemandais.', 'peine'],
+    franc: ['Qui triche ?', 'Mon foie ! Mon foie triche ! Ne m’embrouillez pas, je suis fragile.', 'colère'],
+    tait: ['[Lui prendre le pouls]', 'C’est rapide, non ? Dites que c’est rapide. Merci. Gardez la main une minute.', 'peine'],
+  },
+  murmuresEnd: ['Bon. Ce lit a eu quelqu’un. Je ne veux pas savoir de quoi il est parti.'],
+
+  placeOpen: ['Ça traîne entre les lits. On se casse un orteil, et après ça monte au cœur.'],
+  recall: {
+    doux: ['Perdre de bon cœur. Ça ne s’attrape pas, ça ? Je vous souffle une carte. Une.', 'joie'],
+    franc: ['Je ne vous parle plus. Le stress me tombe sur les genoux.', 'colère'],
+    tait: ['Vous m’avez tenu le poignet une minute entière. Si vous faites une bêtise, je tousse.', 'ruse'],
+  },
+  placeAgain: ['Tout est retombé, docteur. C’est une épidémie.'],
+  cough: ['Kof. Voyez, je tousse. Personne n’a rien vu. Ailleurs, docteur.', 'ruse'],
+  hands: ['Mes mains sont sous la couverture. Elles sont froides. Et honnêtes.', 'colère'],
+  take: ['Pliez les genoux. Pensez à votre dos. Moi, je pense au mien.', 'Lavez-vous les mains après.', ['Jamais touché. Ça sent la craie et le chou, c’est tout.', 'ruse'], 'Attention, j’ai déjà trébuché dessus. Deux cents fois.'],
+  wrong: ['Aïe. Non. C’est moi que ça lance.', 'Contre-indiqué.', ['Pas là. J’ai le petit orteil qui s’en souvient.', 'doute'], 'Mauvaise dose.'],
+  placed: [['Oh. Je respire mieux. C’est louche.', 'joie'], 'Là. Ça soulage le voisin. Quel voisin ?', ['La boule a bougé. Je vous jure, elle a bougé.', 'doute'], 'Bonne pose.'],
+  slipping: [['Derrière vous ! Ça pâlit !', 'peur'], 'Le lot baisse, docteur. On les perd !'],
+  lost: ['« {o} » est dans mon lit. Je n’ai rien fait, j’ai des fourmis dans les doigts.', 'J’ai « {o} » contre moi. Ça tenait chaud. Pardon.'],
+  decoy: [['« {o} » dans ma pharmacie ? Rangé, oublié, guéri.', 'joie'], 'Voilà. Une prise, le soir, et on n’y pense plus.'],
+  habitFound: [['Ce geste, je le connais. Je regardais ça au lieu de dormir. Faites voir.', 'doute']],
+  fixed: [['C’est lui tout craché ! Il ne crachait pas. Qui ne crachait pas ?', 'joie'], ['Refaites-moi ça tous les soirs. C’est une ordonnance.', 'peine'], 'J’ai ri. Vous avez entendu ? Ça faisait longtemps, j’ai mal aux côtes.', ['Ça pique derrière les yeux. C’est quel organe, ça ?', 'peine'], 'Oh, bien joué. Je dormais mieux quand on me réveillait comme ça.'],
+  fumbled: ['Doucement. On n’arrache pas un pansement deux fois.', 'Trop fort. Je sens l’hématome.', 'Vous avez la main d’un dentiste.'],
+  claims: {
+    peg: 'À moi. Je la mets sur mon nez, ça filtre.', blanket: 'À moi. Une couverture par frisson.', brush: 'À moi. C’est du calcium.', bowl: 'À moi. On ne sait jamais quand ça va monter.', letter: 'À moi. Je me tire les cartes. Elles sont très pessimistes.',
+    bundle: 'À moi. C’est pour ma nuque.',
+  },
+  prove: '« {o} » ? {c} Il me faut un autre avis.',
+  proofWrong: ['Diagnostic erroné.', 'Aucun rapport. Et vous jurez que vous n’êtes pas médecin ?', 'Non. Et ça m’a fait monter la tension.'],
+  proofRight: [['Prenez. Ça me grattait, de garder ça.', 'doute'], ['Bon, bon ! Pas la peine d’appuyer là où ça fait mal.', 'colère'], ['C’est vrai. Il laissait ça à portée de ma main, exprès.', 'peine']],
+  strike: 'Bunji secoue la tête, puis se plaint du cou.',
+  tidy: ['« {o} » est un nid à microbes. Je confisque.', 'Je prends « {o} ». Je marche un peu, c’est pour ma circulation.'],
+  foiled: ['C’est fixé. Tant mieux, je ne devais rien porter.', 'Ça résiste. Ça au moins, ça a de la santé.'],
+  last: {
+    ask: '« {o} ». Laissez. Je vais me lever. Je ne me suis pas levé pour quelqu’un depuis longtemps.',
+    elle: ['Levez-vous, je regarde.', 'Regardez bien. S’il m’arrive quelque chose, c’était l’orteil.', 'ruse'],
+    moi: ['Restez couché. Je m’en charge.', 'Oui. Voilà. On me dit toujours ça. Personne n’insiste.', 'peine'],
+    deux: ['On porte ça à deux.', 'Bras dessus, bras dessous ? Attention, j’ai dit que j’étais fragile. J’ai menti un peu.', 'joie'],
+  },
+  helped: ['Voilà. Debout, et vivant. Vérifiez les deux.'],
+  shown: [['Ici. J’ai le petit orteil formel.', 'doute']],
+  placeIdle: ['Vous réfléchissez ? J’ai lu que ça donnait des migraines.', 'Bougez, docteur. L’immobilité, c’est comme ça que ça commence.', 'Je compte mon pouls en attendant. J’ai triché, j’en suis à mille.'],
+  placeEnd: [['C’est idiot. J’ai envie de dire bonsoir.', 'peine']],
+  cups: ['Deux tasses pour ma tisane. Une chaude, une qui refroidit. Je ne bois jamais la deuxième.'],
+
+  also: ['Alors c’est contagieux. Tant mieux. J’avais peur d’être un cas isolé.', 'joie'],
+
+  heureOpen: [['Il y a un courant d’air. Un courant d’air qui marche.', 'peur']],
+  heureAgain: ['L’écho refait sa ronde. Lui, il se lève tôt.'],
+  near: ['Pas si près, docteur. Vous allez l’attraper.', 'Deux pas. Sinon, il éternue.'],
+  far: [['Il s’en va ! Ne le laissez pas sortir sans écharpe !', 'peur'], 'Courez pour moi. J’ai un certificat.'],
+  copied: ['Exactement. J’ai mal au même endroit.', ['C’est ça ! Et après, il faisait un clin d’œil au plafond.', 'joie']],
+  miscopied: ['Non. Là, vous avez une crampe.', 'De l’autre bras. Celui sans rhumatisme.', 'Il recommence. Il est patient. C’est moi, le patient, d’habitude.'],
+  points: [['Celui qui a l’air en trop bonne santé. C’est lui.', 'peur']],
+  refuses: [['« Restez couché », vous avez dit. Je reste couché. Je suis très vexé.', 'ruse']],
+  forkRight: ['C’est lui. L’autre avait mauvaise mine.', 'Juste. Il marche comme s’il portait deux seaux.'],
+  forkWrong: ['Erreur. Celui-là ne m’aurait jamais laissé gagner.', 'Non. Trop pâle, même pour un écho.'],
+  caught: [['Il regarde ! Faites le lit !', 'peur'], 'Vous avez tremblé. Vous voyez, ça vous prend aussi.', 'Restez raide. Moi, j’y arrive très bien, le matin.'],
+  still: ['Aucun signe de vie. Bravo.', 'J’allais prévenir la famille. Très joli.'],
+  mirrored: [['Il salue tout le dortoir. Répondez. Je faisais semblant de dormir, moi.', 'peine']],
+  heureStill: ['Un bras en l’air ! C’est aussi très bon pour l’épaule.', 'Répondez-lui. Il croit que vous boudez.'],
+  heureIdle: ['Il avance. Marchez, c’est ce qu’on me prescrit toujours.', 'Suivez-le. Je garde votre pouls.'],
+  heureEnd: [['Il a pris les seaux. Il a laissé les cartes. On n’avait pas fini la partie.', 'peine']],
+
+  nomOpen: {
+    reste: ['Vous lui avez dit de rester. J’aurais simulé une crise, moi, si j’avais su. Les flammes n’ont plus de souffle.', 'peine'],
+    va: ['Vous l’avez laissé y aller. Il détestait qu’on fasse des histoires. Voyez, ça brûle avec appétit.', 'doute'],
+    ouvre: ['Vous avez tenu la porte. Avec deux seaux, on ne peut jamais. Elles sortent toutes calmes.', 'joie'],
+  },
+  nomFirst: [['Des lettres ! Ma boule remonte. Attrapez-les, vite, je sens que ça vient.', 'peur']],
+  nomAgain: ['Tout s’est éteint. J’ai toussé. C’était une vraie, cette fois.'],
+  caughtLetter: ['Celle-là me chatouille la gorge.', 'Elle vous suit. Elle a de la fièvre.', 'Je l’avais sur la langue. À gauche.'],
+  hers: [['C’est la mienne ! Elle est sur ma fiche, en rouge !', 'colère'], 'Laissez la mienne, elle est convalescente.'],
+  unhooked: ['Ma lettre a contaminé la vôtre.', 'Évitez les miennes. Elles s’accrochent, je suis comme ça aussi.'],
+  guesses: [['« {j} » ! À vos souhaits ! Non, attendez, c’est moi qui ai dit ça ?', 'joie'], ['« {j} ». Ça ne descend toujours pas.', 'peine']],
+  nomIdle: ['Elles tournent. J’ai le mal de mer, dans un lit. À votre place, j’en attraperais une.', 'Agissez, docteur. Le malade s’agite.'],
+  shuffle: ['Je connais. Le cinquième as est toujours sous le dernier.'],
+  misplaced: ['Ça, c’est un médicament.', 'Mal remis. Ça va se ressouder de travers.', 'Non. J’ai avalé de travers rien qu’à le lire.'],
+  voice: {
+    ask: 'C’est ça, ma boule. Ce n’était pas une angine. Et si ça ne sort pas ?',
+    ensemble: ['On le dit en même temps.', 'Ensemble. Tenez-moi le poignet. À trois, et je ne compte pas, ça m’essouffle.', 'peur'],
+    elle: ['Vous d’abord. Tout bas.', 'Tout bas. Comme quand l’infirmier dort.', 'peur'],
+    moi: ['Je commence. Vous finirez.', 'Finir. Oui. J’ai un début qui attend sa fin depuis longtemps, aussi.', 'ruse'],
+  },
+  whispered: [['{N}.', 'peur'], ['Ça a bougé. Ça descend. À vous, docteur. Plus fort.', 'peine']],
+  said: [['Plus fort. Réveillez le dortoir, il est en bonne santé, lui.', 'peine'], ['La boule ! Elle fond ! Encore une dose !', 'joie'], ['{N} ! Tricheur !', 'joie']],
+  shouted: ['{N} ! Rends-moi mes trois marmites, tricheur !', 'joie'],
+  hoarse: ['Trop. Vous allez vous faire une extinction.', 'Respirez par le ventre. J’ai payé cher pour l’apprendre.'],
+  faint: ['La voix est prise. Pastille ?', 'C’est faible, docteur. Je sais reconnaître le faible.'],
+
+  memory: [['C’est deux puisatiers. Le premier descend, il crie : « Il fait jour, en haut ? » Et après, je n’ai jamais su. Il partait au travail.', 'peine'], ['Il disait : « La fin, ce soir. » C’est ça que j’ai dans la gorge. C’est la fin de la blague.', 'peine']],
+  tea: {
+    ask: 'Bunji sert deux tisanes. La rouge fume du côté du lit vide.',
+    replies: [
+      ['Boire la rouge.', 'Malheureux ! Elle est pour le tricheur.', 'colère'],
+      ['Demander pour qui est la rouge.', 'Pour {n}. Il la buvait d’un trait. Sans souffler. J’en étais malade pour lui.', 'joie'],
+      ['Battre les cartes à côté de la rouge.', 'Donnez-lui cinq as. Voilà. Maintenant, je peux perdre.', 'peine'],
+    ],
+  },
+  // The chipped cup: for a careful guest, a clumsy one, or one who mixed two lives up.
+  third: {
+    careful: 'Tenez, l’ébréchée. Je l’ai fait bouillir deux fois. Trois. Buvez.',
+    clumsy: 'Tenez, l’ébréchée. Vous avez la main lourde, docteur. Je change de médecin. Non, je reste.',
+    mixed: 'Tenez, l’ébréchée. Et ma fiole est restée sur son lit. S’il tousse, il est servi.',
+  },
+  farewell: {
+    doux: ['Perdre de bon cœur, c’est vrai. On ne m’avait jamais rien trouvé d’aussi juste, docteur.', 'joie'],
+    franc: ['Vous demandiez qui triche. {N}. Et je le savais. Mon foie vous présente ses excuses.', 'joie'],
+    tait: ['Vous m’avez tenu le poignet sans rien prescrire. C’était la bonne dose.', 'peine'],
+  },
+  end: ['La fin, je l’ai ! « Il fait jour, en haut ? » Et l’autre : « Remonte voir. Moi, je tiens le puits. » Laissez son lit là où il est, docteur.', 'joie'],
+}

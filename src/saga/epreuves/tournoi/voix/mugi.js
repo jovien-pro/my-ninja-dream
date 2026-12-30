@@ -1,0 +1,78 @@
+// Six years old, bets marbles on everything. Wants to be beaten, so as to be sad, so
+// as to cry at last like grown-ups do. Will not lose on purpose: it would not count.
+// Hides that being dry frightens her. Has a rule of the school yard for each fault.
+export default {
+  open: [['Je te parie une bille que tu perds. Et si tu perds, je te parie une autre bille.', 'ruse'], ['Il dort drôlement plat. Je parie une bille qu’y a rien dessous.', 'doute']],
+  talks: [
+    {
+      text: 'Faut que tu me battes pour de vrai. Tu sais battre les gens, toi ?', mood: 'doute',
+      calme: ['On va voir ça.', 'D’accord. Mais moi, je vise. Je fais pas semblant, hein.', 'calme'],
+      vexe: ['Les petites, oui.', 'J’ai six ans et deux mois ! Et j’ai deux dents neuves !', 'colère'],
+      flatte: ['Toi, tu me fais un peu peur.', 'C’est normal. J’ai fait pleurer un grand, une fois. Il avait neuf ans.', 'joie'],
+    },
+    {
+      text: 'Pourquoi t’as gagné ? T’as fait exprès, ou t’es comme ça ?', mood: 'doute',
+      calme: ['J’ai fait attention, c’est tout.', 'Ah. Moi, j’ai fait attention à une mouche.', 'calme'],
+      vexe: ['Je suis comme ça.', 'Ben moi aussi, je suis comme ça ! Et en plus petit, ça fait plus fort !', 'colère'],
+      flatte: ['J’ai eu de la chance. Tu m’as fait trembler.', 'La chance, ça se prête ? Je te la rends lundi.', 'joie'],
+    },
+    {
+      text: 'Regarde dans mon œil. Y a pas une goutte ? Cherche bien.', mood: 'doute',
+      calme: ['Rien. C’est sec.', 'Alors joue. Joue fort. Faut que je perde beaucoup.', 'calme'],
+      vexe: ['Il y a une poussière. Et un peu de triche.', 'La triche, ça se voit pas dans l’œil ! Si ? Ça se voit ?', 'peur'],
+      flatte: ['Je vois un œil qui gagne souvent.', 'C’est bien ça, le problème.', 'peine'],
+    },
+  ],
+  tone: {
+    calme: ['Tu te fâches jamais. Moi, je me fâche même contre la soupe.', 'doute'],
+    vexe: ['Tu m’as dit trois trucs méchants. J’ai pleuré zéro fois. Ça marche même pas.', 'colère'],
+    flatte: ['T’arrêtes pas de me dire des trucs bien. Comment tu veux que je pleure, moi ?', 'peine'],
+  },
+  recall: {
+    vu: ['Si tu me vois, c’est pas tricher. C’est jouer à cache-cache. C’est la règle de la cour.', 'ruse'],
+    aveugle: ['T’as rien vu ? Je te parie une bille que t’as rien vu. Alors ? Donne la bille.', 'ruse'],
+    tort: ['T’as dit que je trichais et c’était pas vrai. Ça me fait une triche gratuite.', 'colère'],
+    montre: ['T’as montré {chose} à tout le monde. Même à la maîtresse. Elle a noté.', 'peine'],
+  },
+  claim: { anneaux: 'Pourquoi eux, ils ont le droit de mentir ? Faut demander à qui ?', tambour: 'Fais-en un facile. Non, un dur. Non, un facile !', lanternes: 'On a le droit de souffler ? J’ai deux dents en moins, je souffle super bien.' },
+  tease: ['Raté ! Pourquoi t’as raté ?', 'T’as visé quoi ? Le dîner ?', 'T’as fermé les yeux ? Moi, quand je ferme les yeux, je rate.'],
+  grudge: ['Refais voir. Pas pour dire bravo. Pour voir.', 'Même mon cousin, il fait pas ça. Et il a une moustache.', 'Encore ? T’en as combien, des comme ça ?', ['Ça m’énerve. Continue !', 'colère']],
+  gloat: ['Bing ! T’as vu ? T’as pas vu ? Je refais !', 'À ce jeu, après, tout le monde a zéro bille.', ['Zut, encore un point.', 'peine']],
+  excuse: ['Y a eu du vent. Dans ma tête.', 'C’est ma manche qui a raté. Elle est trop grande.', 'J’avais une bille dans la main. On vise mal, avec une bille.', 'J’ai éternué en dedans.'],
+  slipped: ['Personne a vu. C’est comme si c’était vrai.', 'C’est pas pour gagner. C’est pour savoir si ça marche.'],
+  wrong: [['C’est pas vrai ! C’est toi qui vois des trucs !', 'colère'], ['J’ai rien fait ! Pour une fois ! Note-le, monsieur !', 'colère']],
+  slow: ['T’attends quoi ? Mardi ?', 'Je peux jouer à ta place, si tu dors.'],
+  chose: { tambour: 'mon assistant' },
+  got: {
+    anneaux: [['C’est pas une canne à pêche. C’est un bâton qui aime les anneaux.', 'ruse'], ['D’accord, c’est une canne. Mais y a pas de poisson, alors ça compte pas.', 'doute']],
+    tambour: [['C’est un petit. Il a cinq ans. Je le loue deux billes de l’heure.', 'ruse'], ['Il voulait voir le noir. Je rends service, moi.', 'doute']],
+    lanternes: [['C’est pas une ficelle. C’est son cordon. Elle vient de naître.', 'ruse'], ['Les chiens aussi, on les tient. Personne crie à la triche.', 'colère']],
+  },
+  proof: { montre: ['Pas à la maîtresse ! Pas à la maîtresse !', 'peur'], rend: ['Tu le dis pas ? Alors on est complices. C’est pour la vie, hein.', 'joie'], garde: ['C’est à moi ! Bon. Je te loue ça une bille par jour.', 'ruse'] },
+  quits: ['Pouce. J’allais tricher. Mais t’avais rendu {chose} sans rien dire, et depuis, ça me gratte.', 'peine'],
+  filch: ['C’est {chose} ! T’as triché avec ma triche !', 'colère'],
+  swap: {
+    offer: ['Je te donne mes points, tu me donnes les tiens. J’en ai plus. Enfin, j’en ai des mieux.', 'ruse'],
+    lu: [['Des mieux, j’ai dit ! Pas des plus !', 'colère'], ['Tu vois, j’en ai plus. C’est catastrophique.', 'peine']],
+    cede: [['Youpi ! Attends. Du coup, je gagne ? Mais je voulais pas gagner !', 'peur'], ['Eh, ça fait moins ! Y a un trou dans l’échange !', 'colère']],
+    bluffe: ['J’ai pas cligné. J’ai pas cligné. J’ai cligné. C’est pas juste, t’as des grands yeux.', 'peur'],
+  },
+  crow: [['J’ai gagné, j’ai gagné, j’ai… Ah mais non.', 'joie'], ['Encore gagné. Je vais jamais y arriver.', 'peine']],
+  sore: [['Attends, je vérifie mes yeux. Non. Toujours sec.', 'doute'], ['Ça pique un peu, là. C’est par là que ça sort ?', 'doute'], ['J’ai presque plus envie de jouer. C’est bon signe ?', 'peine']],
+  poli: ['« Tu veux mon goûter ? »', '« T’as de belles chaussures. »', '« Je te laisse la place. »', '« Tu joues bien, toi. »'],
+  rude: ['« Tu sens des pieds. »', '« T’as au moins cent ans. »', '« Dégage, c’est à moi. »', '« Tes cheveux sont ratés. »'],
+  jokes: [
+    { text: 'C’est une bille qui rencontre une autre bille. Elle lui dit : « Ça roule ? »', stay: 'Réciter la table de deux.', lose: ['Chercher ce que répond la bille.', 'Rouler le mot dans sa tête.'] },
+    { text: 'Toc toc. Qui est là ? C’est moi. Qui, moi ? Ben moi, tu me vois, y a même pas de porte !', stay: 'Penser à une porte. Fermée.', lose: ['Répondre « entrez ».', 'Regarder où serait la porte.'] },
+    { text: 'Pourquoi la maîtresse, elle a des cheveux gris ? Parce qu’elle m’a eue deux ans. Et elle, elle en a vingt-six.', stay: 'Fixer le bout de ses chaussures.', lose: ['Plaindre la maîtresse.', 'Compter les cheveux gris.'] },
+  ],
+  laughed: [['T’as ri ! Quand on rit, ça fait les bras tout mous !', 'joie'], ['Deux fois ! Tu sais pas pas rire !', 'joie']],
+  straight: [['Toi non plus, ça sort pas.', 'doute'], ['T’as la bouche cousue, ou quoi ?', 'peine']],
+  cracked: ['Arrête ! J’ai le hoquet ! C’est pas du jeu, hic !', 'joie'], stony: ['Je la connais. C’est moi qui l’ai inventée.', 'calme'],
+  stake: { what: 'sa bille verte', say: ['Je mets ma bille verte. Personne l’a jamais vue. Même pas moi, la nuit.', 'colère'], paid: ['Tiens, la verte. Pas dans une poche trouée, hein. Elle a peur du noir.', 'peine'] },
+  recount: ['Recompte ! Avec les doigts ! Et moi, je compte les doigts !', 'colère'],
+  foot: ['Y avait rien dessous, je l’avais dit ! Et là, y a quelque chose dessus ! Mon pied !', 'joie'],
+  gift: { garde: ['À moi ? Pour toujours ? Et il mange quoi ? Et il dort où ? Et il perd, des fois ?', 'joie'], partage: ['Un jour sur deux, d’accord. C’est moi qui commence. Et demain aussi.', 'ruse'] },
+  end: { doux: ['J’ai perdu pour de vrai. T’as pas fait semblant, hein ? Jure.', 'doute'], dur: ['T’as gagné, et t’as même pas dit pardon. À l’école, on dit pardon.', 'colère'] },
+  gagne: [['J’ai gagné ! C’est super. C’est nul. C’est super.', 'joie'], ['T’as dit « bien joué ». D’habitude, on dit que j’ai triché.', 'joie']],
+}

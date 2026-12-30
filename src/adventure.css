@@ -1,0 +1,543 @@
+@font-face {
+  font-family: LeafText; font-weight: 500; font-display: swap;
+  src: url(./adventure/barlow-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: LeafText; font-weight: 700; font-display: swap;
+  src: url(./adventure/barlow-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: LeafDisplay; font-display: swap;
+  src: url(./adventure/barlow-condensed-latin-800-italic.woff2) format('woff2');
+}
+:root {
+  --adv-display: LeafDisplay, Impact, sans-serif;
+  --adv-text: LeafText, system-ui, sans-serif;
+  --adv-brush: url(./adventure/encre.svg);
+  --adv-tower: url(./adventure/village.webp);
+  --adv-sky: url(./adventure/toits.webp);
+}
+
+/* Journal de campagne */
+#adventure {
+  --ink: #171d2d; --verm: #a52e1a; --flare: #ff9a30; --line: #85624147;
+  --ivory: #fff4d8; --paper: #ffefd2; --jade: #214f59;
+  isolation: isolate; color: var(--ink);
+  width: min(776px,calc(100vw - 42px)); max-width: 100vw; max-height: calc(100dvh - 44px);
+  border: none; padding: 0; overflow-x: hidden; overscroll-behavior: contain;
+  box-shadow: 0 0 0 2px #0e1323,0 0 0 3px #ffd9a68c,0 0 0 8px #101323,0 15px 70px 20px #0007;
+  background:
+    linear-gradient(105deg, #c7864221,transparent 11% 89%,#c7864221),
+    repeating-linear-gradient(3deg,#cf905510 0 .7px,transparent 1px 5px),
+    radial-gradient(ellipse at 42% 42%,#fff9e8,var(--paper));
+  font: 500 16px/1.35 var(--adv-text);
+  scrollbar-color: #89645299 #1e151b0a; scrollbar-width: thin;
+}
+#adventure::backdrop { background: radial-gradient(ellipse,#0c102463,#05071fde); backdrop-filter: blur(6px) saturate(.72) }
+#adventure button { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+#adventure :is(button,input):focus-visible,.usingPad #adventure :focus { outline: 3px solid #e3591d; outline-offset: -2px }
+#adventure :is(h2,h3,small,p) { margin: 0; color: inherit }
+#adventure :is(h2,h3,.advBtn,.advOption strong,.advRow strong) { font-family: var(--adv-display); font-weight: normal; text-transform: uppercase; line-height: 1.04 }
+#adventure button svg { flex: none; pointer-events: none }
+.advBtn,.advX,.advName,.advMode,.advAffinities strong,.advAward span { position: relative; isolation: isolate }
+.advBtn::before,.advX::before,.advRed::after,.advName::before,.advAffinities strong::before,.advAward span::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  mask: var(--adv-brush) center/100% 100% no-repeat; background: var(--ink)
+}
+.advX {
+  color: var(--ivory); position: absolute; z-index: 3; right: 12px; top: 12px;
+  min-width: 44px; min-height: 42px; display: flex; align-items: center; justify-content: center;
+}
+.advX svg { width: 21px }
+.advX::before { transform: skew(-9deg) rotate(3deg) }
+.advX:hover::before { background: var(--verm) }
+.advBtn {
+  font-size: 19px; min-height: 44px; padding: 10px 22px; color: var(--ivory);
+  white-space: normal; transition: transform .15s,filter .15s
+}
+.advBtn:disabled { cursor: default; opacity: .6 }
+.advBtn:not(:disabled):hover { color: #ffbd52; transform: translateY(-2px) }
+.advBtn:not(:disabled):active { transform: scale(.96) }
+.advBtn.advRed {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  font-size: 22px; padding: 12px 26px; min-height: 50px; color: #170f1c;
+  filter: drop-shadow(0 3px 0 #161224);
+}
+.advBtn.advRed::before {
+  background: linear-gradient(175deg, #ffdb72 0%, #ffab32 40%, #ff8021 75%, #ff6621);
+  transform: skew(-6deg)
+}
+.advBtn.advRed::after { background: #d03917; transform: skew(-6deg) rotate(-1.6deg) translate(-1%,4%); z-index: -2 }
+.advBtn.advRed svg { width: 1.8em; transition: transform .16s }
+.advBtn.advRed:not(:disabled):hover { filter: drop-shadow(0 3px 0 #1b1423) brightness(1.16); color: #100917 }
+.advBtn.advRed:hover svg { transform: translateX(14%) }
+
+/* Le jeu laisse le toit et la clochette visibles pendant la création du ninja. */
+#adventure:has(.advScene) {
+  --column: clamp(312px,min(36vw,57dvh),615px);
+  width: 100vw; height: 100dvh; max-height: 100dvh; max-width: 100vw;
+  margin: 0; background: #0c1123; color: var(--ivory); box-shadow: none;
+  scrollbar-width: none; font-size: calc(var(--column) / 25);
+}
+#adventure:has(.advScene)::backdrop { background: #0c1123; backdrop-filter: none }
+.advScene {
+  z-index: -1; position: absolute; inset: 0; min-height: 100%; pointer-events: none;
+  background:
+    linear-gradient(99deg,#070919a8,#0b0f20b0 27%,#0b0e1e00 53%),
+    radial-gradient(ellipse 52% 62% at 15% 76%,#090d1ff0 0%,#090d1fa6 48%,transparent 84%),
+    var(--adv-sky) 54% 37% / cover no-repeat;
+}
+.advEntry {
+  width: var(--column); margin-left: max(5.5vw,env(safe-area-inset-left)); min-height: 100%; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: max(1.4em,env(safe-area-inset-top)) 0 max(1.5em,env(safe-area-inset-bottom));
+}
+.advEntry > * { flex: none }
+.advMode,.advEntry h3 {
+  white-space: nowrap; display: flex; justify-content: center; align-items: center; gap: .62em; width: 100%;
+  text-transform: uppercase; text-shadow: 0 2px 3px #080514;
+}
+.advMode {
+  font: 1.03em/1 var(--adv-display); letter-spacing: .14em;
+}
+.advMode svg { color: var(--flare); width: 1.95em; margin-right: -.2em }
+.advMode::before,.advMode::after,.advEntry h3::before,.advEntry h3::after {
+  content: ''; width: 26%; height: 3px; background: linear-gradient(90deg,transparent,#ffac44);
+  clip-path: polygon(0 32%,100% 0,95% 100%,0 66%)
+}
+.advMode::after,.advEntry h3::after { transform: rotate(180deg) }
+#adventure .advEntry h2 {
+  width: 113%; aspect-ratio: 2.44;
+  margin: .01em 0 .14em; transform: rotate(-4deg); font-size: 3em;
+  filter: drop-shadow(0 .06em .02em #0707179e)
+}
+#adventure .advEntry p {
+  font-size: max(.98em,15px); line-height: 1.37; color: #fff6e2; text-shadow: 0 1px 4px #070914,0 0 8px #070914
+}
+#adventure .advEntry .advHook { width: 95%; max-width: 43ch; margin: .46em 0 1.05em; text-wrap: balance }
+.advHook b { color: #ffbe51 }
+.advName {
+  display: flex; width: 100%; padding: 0 9%; height: 3.25em; gap: .85em;
+  align-items: center; color: #131629; filter: drop-shadow(0 3px 1px #080b1b8c);
+}
+.advName::before { background: linear-gradient(173deg,#ffedc5,#fff9e7 56%,#efca8f); transform: rotate(-.65deg) skew(-7deg) }
+.advName label {
+  text-transform: uppercase; font: 1.11em/1.18 var(--adv-display);
+  padding-right: .9em; border-right: 1px solid #82562577; cursor: text; white-space: nowrap
+}
+.advName input {
+  flex: 1; min-width: 0; padding: .18em 0; border: 0; background: transparent;
+  color: #161924; font: 700 max(16px,1.08em)/1.2 var(--adv-text); user-select:text; -webkit-user-select:text;
+}
+.advName input::placeholder { opacity: 1; color: #725d4b }
+.advName svg { width: 1.26em; pointer-events: none }
+.advName:focus-within::before { background: #fff8e4 }
+#adventure .advName input:focus { outline: none; box-shadow: 0 2px 0 #ca4f23 }
+#adventure .advEntry h3 { font-size: 1.23em; letter-spacing: .03em; margin: 1em 0 .38em }
+.advAffinities { display: flex; justify-content: center; width: 96%; gap: .65em }
+.advAffinities button {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  flex: 1; font-size: 1em; min-height: 48px;
+}
+.advRing {
+  position: relative; display: block; width: 5.34em; aspect-ratio: 1;
+  transition: transform .2s,filter .2s; filter: drop-shadow(0 3px 3px #0a0c1a)
+}
+.advSeal {
+  display: block; aspect-ratio: 1; background: url(./adventure/affinites.webp) no-repeat center/300% auto;
+}
+.advSeal.wind { background-position: left }
+.advSeal.fire { background-position: right }
+.advRing i + i {
+  position:absolute; width:1.55em; height:1.48em; bottom:9%; right:0; transform: rotate(-7deg);
+  display:none; color: var(--ink); background: #ffbb39; border: 2px solid #151326; border-radius: 50%;
+  place-items: center; z-index: 2;
+}
+.advRing svg { width: .87em }
+.advRing::before {
+  content:''; position:absolute; inset:-3%; border: .13em solid transparent;
+  border-radius: 55% 48% 53% 46%; transform: rotate(20deg); transition: .18s border-color;
+}
+.advAffinities button:hover .advRing { transform: translateY(-.24em) scale(1.05) }
+.advAffinities strong { font: 1.2em/1.1 var(--adv-display); text-transform: uppercase; width: 90%; padding: .14em 0 .27em; margin-top: -.1em }
+.advAffinities strong::before { transform: rotate(-3deg) skew(-5deg); background: #0d1023ce }
+.advAffinities [aria-pressed=true] strong { color: #1b1424 }
+.advAffinities [aria-pressed=true] strong::before { background: #ffb436 }
+.advAffinities [aria-pressed=true] .advRing { transform: scale(1.08); filter: drop-shadow(0 0 .48em #ff9d2199) }
+.advAffinities [aria-pressed=true] .advRing i+i { display:grid }
+.advAffinities [aria-pressed=true] .advRing::before { border-color:#ffbf48; box-shadow: 0 0 0 .07em #161623 }
+#adventure .advEntry #advEffect { margin: .55em 0 .91em; font-weight: 500 }
+#adventure .advEntry .advCaution { font-weight: 700; color:#ffbf56; margin: -.1em 0 .62em }
+#adventure .advEntry .advRed {
+  margin: 0; font-size: 1.65em; letter-spacing: .018em; min-height: max(46px,2.52em);
+  padding: .4em 1em .45em; width: 105%; transform: rotate(-1.5deg); filter: drop-shadow(.04em .14em .04em #080713);
+}
+#adventure .advEntry .advRed:hover { transform: rotate(-1deg) scale(1.035); filter: drop-shadow(0 .1em .1em #190f0c) brightness(1.12) }
+#adventure .advEntry .advRed:active { transform: scale(.98) }
+#adventure .advEntry .advRed:focus-visible { outline: none }
+#adventure .advEntry .advRed:focus-visible::before { box-shadow: inset 0 0 0 .23em #ffe28c }
+.usingPad #adventure .advEntry .advRed:focus { outline: 3px solid white; outline-offset: 3px }
+#adventure .advReturn {
+  font: max(16px,1.06em)/1 var(--adv-display); text-transform: uppercase;
+  gap: .44em; padding: .6em 1.45em; min-height: 44px; right: max(2.4vw,env(safe-area-inset-right)); top: max(3.2dvh,env(safe-area-inset-top))
+}
+.advReturn svg { width: 1.15em; color: #ffab38 }
+.advReturn::before { background:#0b0f20e6; transform: skew(-9deg) rotate(-1deg) }
+.advReturn:hover { color: #ffac44 }
+
+
+/* Journal, conseils, résultats */
+.advHead {
+  overflow: clip; position: relative; display:flex; align-items:center; min-height: 123px; isolation:isolate;
+  color:var(--ivory); padding: 18px 34px 26px; background:
+    linear-gradient(98deg, #0b1128c9,#0c1024bd 35%,transparent 73%), var(--adv-tower) 75% 42% / cover;
+}
+.advHead::after {
+  content: ''; position:absolute; inset:auto -6% -7px; height:21px;
+  background: #faebcd; mask: var(--adv-brush) center/100% 100% no-repeat;
+  transform:rotate(-.47deg); pointer-events:none; z-index:-1
+}
+.advHead > div { max-width:76%; text-shadow: 0 2px 6px #060719; overflow-wrap:anywhere }
+#adventure .advHead small {
+  font:700 13px/1.26 var(--adv-text); color:#ffcb6e; letter-spacing:.09em;
+  display:flex; align-items:center; gap:9px
+}
+.advHead small:has(i) svg { display: none }
+.advHead small svg { width: 18px; flex:none }
+.advHead .advSeal { width:31px; flex:none }
+#adventure .advHead h2 {
+  font-size:clamp(34px,5vw,52px); text-shadow: 1px 3px 0 #100e20, 2px 5px 0 #090719, 0 0 18px #09071977;
+  margin-top:3px; text-wrap:balance; transform:rotate(-1.65deg); transform-origin:left
+}
+#adventure[data-view=reward] .advHead h2 { color:#ffb940 }
+.padSimple #adventure .sagaPad {
+  display: block; margin-top: 9px; color: var(--ivory);
+  font: 700 14px/1.6 var(--adv-text); text-shadow: 0 1px 5px #090719;
+}
+.padSimple #adventure .sagaPad kbd { color: #ffcb6e }
+.advHead.advCover { min-height:169px }
+#adventure[data-view=failed] .advHead { background-color:#831313; background-blend-mode:normal,luminosity }
+.advBody:not(.advEntry) { padding: 15px 34px 24px }
+#adventure .advBody:not(.advEntry) p { font-size:17px; line-height:1.42; margin-bottom:13px; text-wrap:pretty }
+#adventure .advBody:not(.advEntry) h3 { font-size:30px; margin:4px 0 9px; text-wrap:pretty; overflow-wrap:anywhere }
+#adventure .advBody>small,#adventure .advNext small { color:var(--verm); font:700 13px/1.25 var(--adv-text); letter-spacing:.08em }
+#adventure .advBody:not(.advEntry) p.advSmall { font-size:15px }
+.advCaution { font-weight:700; color:var(--verm); text-align:center; font-size:14px }
+#adventure > .advCaution { background:#ffdf9a; padding: 6px; position:sticky; bottom:0; z-index:1 }
+.advFoot,.advBottom,.advRow,.advNav,.advAward { display:flex; gap:10px; align-items:center }
+.advFoot { margin-top:17px; flex-wrap:wrap }
+.advBottom { justify-content:space-between; color:#614f42; border-top:1px solid var(--line); margin:16px 0 -12px; padding-top:5px; font-size:13px }
+.advBottom span { display:flex; gap:6px; align-items:center }
+.advBottom svg { width:16px; color:#1b6267; flex:none }
+.advBottom .advBtn { color:var(--verm); font-size:16px; padding:6px 0; min-height:36px }
+.advBottom .advBtn::before { display:none }
+.advBottom .advBtn:hover:not(:disabled) { color: #761b0d; text-decoration:underline }
+.advRow { border-top:1px solid var(--line); justify-content:space-between; padding:10px 0 }
+.advRow .advBtn { min-width:106px; font-size:17px; padding:10px 14px; white-space:nowrap; flex:none }
+.advRow strong,.advOption strong { font-size:21px }
+.advRow span,.advOption span span,.advGoal span { display:block; font-size:15px; line-height:1.34; margin-top:3px }
+.advPartner { justify-content:flex-start; margin:12px 0; border-bottom:1px solid var(--line) }
+.advPartner img { flex:none; border-radius:50%; border:2px solid var(--ink); background:var(--ink) }
+.advPartner img + img { margin-left:-22px }
+.advPartner .advBtn { margin-left:auto }
+#adventure[data-view=partners] { width:min(1040px,96vw); overflow:hidden; background:var(--paper) }
+#adventure .teamHost { height:min(745px,calc(100dvh - 48px)); display:flex; flex-direction:column; padding:16px }
+@media (max-width:560px) {
+  .advPartner { gap:6px }
+  .advPartner img { width:32px; height:32px }
+  .advPartner img + img { margin-left:-14px }
+  .advPartner .advBtn { min-width:68px; padding:7px; font-size:15px }
+  #adventure .teamHost { padding:8px }
+}
+@media (max-width:380px) {
+  #adventure .teamHost { padding-inline:0 }
+  #adventure .teamHost .teamSlot { gap:4px }
+  #adventure .teamHost .teamSlot img { width:32px }
+  #adventure .teamHost .teamSlot strong { font-size:13px; overflow-wrap:anywhere }
+  #adventure .teamHost .teamSlot svg { width:13px; margin-right:3px }
+}
+#adventure .advBody .advRow + h3 { margin-top:16px }
+.advNav { margin: 0 0 19px; gap: 0; position:relative }
+.advNav::before { content:''; position:absolute; height:2px; left:0; right:0; bottom:0; background:var(--line) }
+.advNav .advBtn { flex:1; color:#4e4240; font-size:20px; padding-inline:4px }
+.advNav .advBtn:not(.here)::before { display:none }
+.advNav .advBtn.here { color:var(--ivory) }
+.advNav .advBtn.here::before { transform:rotate(-1.5deg) skew(-7deg); background:linear-gradient(115deg,#972514,#c7431d) }
+.advNav .advBtn:hover:not(.here) { color: var(--verm) }
+.advGoal {
+  margin:12px 0; padding:11px 16px; background:linear-gradient(95deg,#dea15337,#e2954333 66%,#e09a540c);
+  border-left:3px solid #d05024; display:flex; gap:10px; align-items:flex-start
+}
+.advGoal strong { font-weight:700; font-size:17px }
+.advGoal svg { width:40px; margin-top:4px; color:var(--verm); flex:none }
+.advGoal .advHonor { font-weight:700; color:var(--verm); margin-top:6px; font-size:14px }
+.advAward { color:#ffe7a7; margin:12px 0; gap:2px; flex-wrap:wrap }
+.advAward span { padding: .5em 1.2em .6em; font:18px/1.15 var(--adv-display); text-transform:uppercase }
+.advAward span:first-child { color:#161520 }
+.advAward span:first-child::before { background:#ffb23b }
+.advAward:empty { display:none }
+.advNext { position:relative; padding-top:16px; margin-top:15px }
+.advNext::before { content:''; height:3px; position:absolute; inset:0 0 auto; background:#996c43; mask:var(--adv-brush) center/100% 100% }
+.advRanks { display:flex; margin:0 0 13px; padding:0; list-style:none; color:#796452; font:16px/1.2 var(--adv-display); text-transform:uppercase }
+.advRanks li { position:relative; text-align:center; flex:1 }
+.advRanks i { width:15px; height:15px; display:block; margin:5px auto; transform:rotate(45deg); background:#e2c89d; border:1px solid #a87b52 }
+.advRanks li:not(:last-child)::after { content:''; position:absolute; left:calc(50% + 15px); width:calc(100% - 30px); top:12px; height:2px; background:#d8b586 }
+.advRanks .earned { color:var(--ink) }
+.advRanks .earned i,.advRanks li.earned::after { background:var(--ink); border:none }
+.advRanks .current { color:var(--verm) }
+.advRanks .current i { background:#bd391e; border:2px solid #fff4dc; outline:2px solid #bd391e }
+.advOption {
+  width:100%; align-items:center; gap:14px; background:#fff7e376; border-block:1px solid var(--line);
+  display:flex; padding:12px 15px; text-align:left; margin:9px 0
+}
+.advOption svg { width:25px; color:var(--verm); transform:rotate(-16deg) }
+.advOption:not(:disabled):hover { background:#ffdea2 }
+.advOption[aria-pressed=true]:not(:disabled) { background:var(--ink); color:var(--ivory) }
+.advOption[aria-pressed=true] svg { color:var(--flare) }
+.advOption:disabled { opacity:.58; cursor:default }
+#advUnits { font-weight:700; color:var(--verm) }
+
+/* Petits écrans de jeu et téléphones tenus à l’horizontale */
+@media(max-width:650px),(max-height:605px) {
+  #adventure { width:min(694px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right))); max-height:calc(100dvh - 25px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) }
+  .advHead { padding:14px 16px 19px; min-height:86px }
+  .advHead > div { max-width:85% }
+  #adventure .advHead h2 { font-size:30px }
+  #adventure .advHead small,#adventure .advBody>small,#adventure .advNext small { font-size:11px; letter-spacing:.04em }
+  .advX { right:5px; top:5px; min-height:38px; min-width:37px }
+  .advX svg { width:17px }
+  .advBody:not(.advEntry) { padding:11px 15px 16px }
+  #adventure .advBody:not(.advEntry) h3 { font-size:24px }
+  #adventure .advBody:not(.advEntry) p { margin-bottom:9px; font-size:15px }
+  #adventure .advBody:not(.advEntry) p.advSmall,.advGoal span,.advRow span,.advOption span span,.advGoal .advHonor { font-size:14px }
+  .advHead .advSeal { width:22px }
+  .advHead.advCover { min-height:100px }
+  .advRanks { font-size:14px; margin-bottom:6px }
+  .advRanks i { width:10px; height:10px }
+  .advRanks li:not(:last-child)::after { top:9px }
+  .advFoot { margin-top:10px; gap:5px }
+  .advBtn,.advNav .advBtn,.advRow .advBtn,.advAward span { font-size:16px; padding:8px 13px }
+  .advNav .advBtn { padding:9px 2px }
+  .advRow .advBtn { min-width:85px }
+  .advBtn.advRed { font-size:18px; min-height:44px; padding:10px 16px }
+  .advGoal { padding:7px; gap:7px }
+  .advGoal strong { font-size:15px }
+  .advGoal svg { width:24px; margin-top:6px }
+  .advNav { margin-bottom:12px }
+  .advBottom { margin-top:12px; font-size:12px }
+  .advBottom .advBtn { max-width:42%; font-size:14px }
+  .advOption { gap:8px; padding:9px }
+  .advOption strong,.advRow strong { font-size:18px }
+  .advNext { margin-top:10px; padding-top:10px }
+}
+@media (max-height:480px) {
+  .advHead { padding-block:8px 12px; min-height:62px }
+  .advHead::after { height:13px }
+  #adventure .advHead h2 { font-size:25px }
+  .advBody:not(.advEntry) { padding-top:7px }
+  #adventure .advBody:not(.advEntry) p.advSmall { font-size:13px; margin-bottom:6px }
+}
+@media (min-aspect-ratio: 2/1) {
+  .advScene { background-position: center,center,54% 26% }
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1) {
+  #adventure:has(.advScene) { --column:clamp(236px,min(42vw,79dvh),385px) }
+  .advEntry { margin-left:max(4.5vw,env(safe-area-inset-left)); padding-block:max(8px,env(safe-area-inset-bottom)) }
+  .advScene { background-size: cover; background-position: center,center,45% 21% }
+  .advMode,#adventure .advEntry .advHook { display:none }
+  #adventure .advEntry h2 { width:84%; margin:0 0 .1em }
+  .advName { height: max(36px,3.2em) }
+  .advName label { font-size: max(14px,1.14em) }
+  #adventure .advEntry h3 { margin:.48em 0 .22em; font-size:max(15px,1.27em) }
+  .advRing { width: max(40px,4.7em) }
+  .advAffinities strong { font-size:max(14px,1.34em) }
+  #adventure .advEntry #advEffect { margin:.3em 0; font-size:max(13px,1.09em) }
+  #adventure .advEntry .advRed { font-size:max(18px,1.58em); min-height:40px; padding-block:.4em }
+  #adventure .advReturn { top:max(6px,env(safe-area-inset-top)); min-height:36px; font-size:14px }
+}
+@media (max-height:335px) and (min-aspect-ratio:1/1) {
+  #adventure .advEntry h2 { width:63% }
+  #adventure .advEntry h3 { display:none }
+  .advAffinities { margin-top:.4em }
+}
+@media (max-aspect-ratio:1/1),(max-width:530px) and (min-height:561px) {
+  #adventure:has(.advScene) { --column:min(84vw,44dvh,520px) }
+  .advEntry { margin:auto; padding-top:max(22dvh,env(safe-area-inset-top)); padding-bottom:max(3dvh,env(safe-area-inset-bottom)); justify-content:flex-end }
+  .advScene {
+    min-height: 100%; background:
+      linear-gradient(0deg,#080d1e 0%,#090f23f7 38%,#0a0e2166 61%,transparent 81%),
+      var(--adv-sky) 91% top / auto 60dvh no-repeat, #090d1d
+  }
+  .advMode { display:none }
+  #adventure .advEntry h2 { width:110%; margin:0 0 .07em }
+  #adventure .advEntry .advHook { font-size:max(14px,1.04em); margin:.38em 0 .88em }
+  .advName { height:max(44px,3.4em) }
+  .advName label { font-size:max(15px,1.12em) }
+  #adventure .advEntry h3 { font-size:max(17px,1.34em); margin:.83em 0 .4em }
+  .advAffinities strong { font-size:max(16px,1.3em) }
+  #adventure .advReturn { top:max(10px,env(safe-area-inset-top)); left:10px; right:auto; font-size:15px }
+  #adventure .advEntry #advEffect { margin:.6em 0 .8em; font-size:max(14px,1.08em) }
+}
+@media (max-aspect-ratio:1/1) and (max-height:680px) {
+  #adventure .advEntry .advHook { display:none }
+  #adventure .advEntry h2 { margin-bottom:.2em }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .advEntry h2 { animation: advTitleIn .44s ease-out both }
+  .advHead h2 { animation: advTitleIn .28s ease-out both }
+  .advAffinities [aria-pressed=true] .advRing i+i { animation: advCheckIn .2s ease-out both }
+  .advAward { animation: advCheckIn .26s ease-out both }
+  @keyframes advTitleIn { from { translate:-9px 5px; scale:.97; filter:brightness(1.35) } to { translate:0; scale:1 } }
+  @keyframes advCheckIn { from { opacity:.78; scale:1.09 } to { opacity:1; scale:1 } }
+}
+
+/* Chaque promotion a son affiche, conservée entre les manches. */
+#adventure:has(.advExam) { width:min(990px,calc(100vw - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))) }
+.advExam { position:relative; isolation:isolate; display:grid; grid-template-columns:58% auto; overflow:clip }
+.advExam .advBody { grid-area:1/1; padding:32px 3% 32px 6%; align-self:center }
+.advPoster {
+  position:absolute; inset:0 0 0 58%; pointer-events:none; z-index:-1;
+  background:url(./adventure/examens.webp) var(--post-x) 44% / 314% 100% no-repeat;
+  container-type:size;
+}
+.advPoster::before {
+  content:''; position:absolute; inset: -10% auto -10% -14%; width:23%;
+  background:linear-gradient(90deg, #fcf1da 23%,#fcf1da 69%,#d6421d 69% 71%,#11192d 71%);
+  clip-path:polygon(0 0,95% 0,83% 19%,91% 15%,65% 42%,76% 34%,55% 61%,61% 58%,33% 83%,43% 78%,29% 99%,0 100%);
+  transform:skew(-2deg);
+}
+.rank1 { --post-x:.75%; --ribbon:#146664 }
+.rank2 { --post-x:50%; --ribbon:#b93918 }
+.rank3 { --post-x:99.25%; --ribbon:#2b4978 }
+#adventure .advExam small { color:var(--ribbon); font:700 13px var(--adv-text); display:flex; align-items:center; gap:9px; letter-spacing:.1em }
+.advExam small svg { width:32px }
+#adventure .advExam h2 { font-size:clamp(38px,6.2vw,70px); margin:0 0 22px; transform:rotate(-3deg) }
+.advExam b { color:var(--ribbon); font-weight:normal }
+.advExam ol { padding:0; list-style:none; margin:0 0 18px; font:21px/1.3 var(--adv-display); text-transform:uppercase }
+.advExam li { display:flex; align-items:center; gap:12px; padding:4px 6%; margin:0 -4%; color:#796659; position:relative }
+.advExam li.now { color:var(--ivory) }
+.advExam li.now::before { content:''; position:absolute; inset:-3px 4% -4px 0; mask: var(--adv-brush) center/100% 100%; background:var(--ink); z-index:-1 }
+.advExam li i { font-style:normal }
+.advExam .now i { color:#ffb433 }
+.advExam .passed svg { width:19px; color:#297462 }
+.advExam .advFoot { margin-top:18px }
+.advExam .advGoal { margin-right:-2% }
+.advExam .advX { right:12px; top:12px }
+@media (min-width:701px) {
+  .advExam { min-height:min(65vw,585px); container-type:inline-size }
+  .advPoster { background-size:0 }
+  .advPoster::after {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:inherit; background-size:max(310cqw,218cqh) auto
+  }
+}
+@media (max-width:700px) {
+  .advExam { display:block }
+  .advExam .advBody { padding:0 16px 18px }
+  .advPoster { position:relative; inset:auto; height:clamp(124px,43vw,233px); background-size:305% auto; background-position-y:42% }
+  .advPoster::before { inset:auto -6% -8px; width:112%; height:24px; background:#fff0d4; mask:var(--adv-brush) center/100% 100%; clip-path:none; transform:rotate(-1.3deg) }
+  #adventure .advExam small { font-size:11px; margin-top:2px }
+  #adventure .advExam h2 { margin:2px 0 12px }
+  .advExam ol { font-size:17px; margin-bottom:10px }
+  .advExam li { padding-block:2px }
+  .advExam .advFoot { margin-top:8px }
+}
+@media (max-height:550px) and (min-aspect-ratio:3/2) {
+  .advExam { display:grid; grid-template-columns:64% auto; min-height:0 }
+  .advExam .advBody { padding:10px 12px 14px 18px }
+  .advPoster { position:absolute; inset:0 0 0 64%; height:auto; background-size:316% 100% }
+  .advPoster::before,.advPoster::after { display:none }
+  #adventure .advExam small { font-size:11px; margin:0 }
+  .advExam small svg { width:20px }
+  #adventure .advExam h2 { margin:3px 0 8px; transform:none; font-size:28px }
+  .advExam ol { font-size:16px; margin:0 0 7px }
+  .advExam li { padding-block:1px }
+  .advExam li:not(.now) { display:none }
+  #adventure .advExam .advBody p,.advExam .advGoal span { font-size:13px }
+  .advExam .advGoal { margin:5px 0 }
+  .advExam .advFoot { margin-top:4px }
+}
+
+/* Portraits peints. Les figurants de la grande carte gardent leurs propres portraits. */
+:root { --adv-faces: url(./adventure/portraits.webp) }
+.advPortrait,body[data-rival] #duel .duelFace::after {
+  background-image:var(--adv-faces); background-size:510% 204%; background-position:var(--fx,.4%) var(--fy,1%);
+}
+body[data-rival] #duel .duelFace::after { content:''; position:absolute; inset:3%; clip-path:inherit }
+body[data-rival=guard] #duel .opponent { --fx:25.2% }
+body[data-rival=master] #duel .opponent { --fx:50% }
+body:is([data-rival=nao],[data-rival=storm]) #duel .opponent { --fx:74.8% }
+body[data-rival=kuzuri] #duel .opponent { --fx:99.6% }
+body[data-rival=fist] #duel .opponent { --fy:99% }
+body[data-rival=watch] #duel .opponent { --fx:25.2%; --fy:99% }
+.advPortrait {
+  --fy:99%; width:58px; display:block; aspect-ratio:1; flex:none; transform:rotate(-3deg);
+  box-shadow:0 0 0 3px #201822, -4px 5px 0 #de5b23;
+}
+.advPortrait.ramen { --fx:50% }
+.advPortrait.fishing { --fx:74.8% }
+.advPortrait.music { --fx:99.6% }
+.advConversation { display:flex; gap:25px; padding:13px 10px 12px; align-items:start }
+.advConversation i { width:21%; margin-top:4px }
+.advResident { justify-content:flex-start; gap:18px; padding-left:9px; padding-block:14px }
+.advResident .advBtn { margin-left:auto }
+.advResident + .advSmall { padding-top:10px }
+@media (max-width:560px) {
+  .advNav .advBtn { font-size:clamp(13px,3.8vw,16px) }
+  .advResident { gap:10px; padding-left:5px }
+  .advResident .advBtn { min-width:68px; padding:7px; font-size:15px }
+  .advResident strong { font-size:16px }
+  .advResident .advPortrait { width:42px }
+  .advConversation { gap:14px; padding:4px }
+  #adventure .advConversation p { font-size:14px }
+}
+@media (max-height:430px) {
+}
+
+.advOuting { display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; gap:9px }
+#adventure .advBody .advOuting h3 { margin:0 }
+.advOuting .advBtn.advRed { font-size:18px; padding:12px 21px; min-height:44px }
+#adventure:has(.advNight) { width:min(1090px,96vw); background:#0b0d1b }
+.advNight {
+  display:flex; align-items:flex-end; min-height:min(85dvh,66vw,710px);
+  color:var(--ivory); background:
+    linear-gradient(0deg,#080b17 0%, #080b17ec 20%,#080b17aa 36%,transparent 55%),
+    url(./adventure/soir.webp) center 30% / cover no-repeat;
+}
+#adventure .advNight .advBody { width:100%; padding: 28% 5% 3% }
+#adventure .advNight small { display:flex; gap:9px; align-items:center; color:#ffb640 }
+.advNight small svg { width:20px }
+#adventure .advNight h2 { font-size:clamp(34px,4vw,47px); padding:7px 0 }
+#adventure .advNight .advBody p { font-size:clamp(16px,1.58vw,19px); text-shadow:0 2px 6px #000 }
+.advNight .advBtn:not(.advRed)::before { background:#f6e5c4 }
+.advNight .advBtn:not(.advRed) { color:var(--ink) }
+.advNight .advFoot { justify-content:flex-end }
+.advNight .advBtn[data-do^="promise"]:hover::before { background:#ffbe52 }
+.advNight .advBtn[data-do^="night-"]:not(.advRed) { margin-right:auto }
+@media(max-width:600px) {
+  .advOuting .advBtn.advRed { padding:8px 12px; min-height:39px; font-size:15px; flex:none }
+  .advOuting svg { display:none }
+  #adventure .advBody .advOuting h3 { font-size:19px }
+  .advNight { background-position:top,top; background-size:100% 100%,auto 44dvh; min-height:0 }
+  #adventure .advNight .advBody { padding:32dvh 5% 5%; background:linear-gradient(180deg,transparent 23dvh,#080b17ea 37dvh,#080b17 44dvh) }
+  .advNight .advBtn[data-do^="promise"] { width:100% }
+}
+@media(min-width:570px) and (max-height:520px) {
+  .advNight { background-position:50% 49% }
+  #adventure .advNight .advBody { padding:15dvh 4% 12px; background:linear-gradient(transparent 8%,#070a1794 40%,#070a17) }
+  #adventure .advNight .advBody p { font-size:14px }
+  #adventure .advNight h2 { font-size:26px }
+  #adventure:is([data-view=reward],[data-view=book]) .advHead { min-height:42px; padding:5px 48px 9px 16px }
+  #adventure:is([data-view=reward],[data-view=book]) .advHead>div { display:flex; gap:12px; align-items:center; flex-wrap:wrap; max-width:100% }
+  #adventure:is([data-view=reward],[data-view=book]) .advHead h2 { font-size:22px; transform:none; margin:0 }
+  #adventure:is([data-view=reward],[data-view=book]) .advX { top:0 }
+  #adventure .advNav .advBtn { min-height:34px; padding-block:6px }
+  #adventure:is([data-view=reward],[data-view=book]) .advBody:not(.advEntry) p { font-size:14px; margin-bottom:6px }
+  .advBody:has(.advNav) .advRanks { display:none }
+  #adventure .advBody:not(.advEntry) h3 { margin:3px 0 5px; font-size:21px }
+  .advNext { margin-top:5px; padding-top:7px }
+  .advNav,.advAward,.advGoal,.advFoot { margin-block:5px }
+  .advBottom { margin-top:6px }
+  .advGoal span,.advGoal .advHonor { font-size:13px }
+  .advFoot .advBtn { min-height:39px }
+}

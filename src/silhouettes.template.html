@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Ninja Dream · Les silhouettes</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb95;--line:#f6cb902f;--cream:#fff0d3;--ink:#13191c}
+body{margin:0;background:#101719;color:var(--cream);font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select{border:1px solid var(--line);border-radius:5px;padding:10px 15px;background:#1a2224}
+button:hover,a:hover,select:hover{color:#ffdc91;border-color:var(--gold)}
+:focus-visible{outline:2px solid #ffc96a;outline-offset:3px}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{color:#1b1916;background:var(--gold);border-color:#f7d8a7}
+[hidden]{display:none!important}
+main{width:min(1550px,100%);margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+header,footer,.row,#modes,.identity,.actions{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:clamp(16px,2.4vw,36px) 4%;gap:16px}
+.brand{display:flex;align-items:center;gap:15px}
+.seal{font:700 33px Georgia,serif;width:51px;height:53px;display:grid;place-items:center;transform:rotate(-5deg);background:#ae3223;border:2px solid #ffbd82;outline:1px solid #df623b;outline-offset:3px;border-radius:6px;box-shadow:inset 0 0 0 3px #8f2820}
+small,.stamp{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:var(--gold)}
+h1{font:600 clamp(28px,3vw,44px)/1.07 Georgia,serif;margin:5px 0 0}
+.actions{gap:12px}
+#challenge{background:#a83620;border-color:#e87348;color:white;display:flex;align-items:center;gap:9px}
+svg{display:block}
+#scene{position:relative;flex:1;min-height:376px;overflow:hidden;background:linear-gradient(#ffbd78,#ffecbe 51%,#e9955d 85%,#ac523c);border-block:1px solid #ffc583}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shadow{position:absolute;top:75.3%;left:25%;height:3.4%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#271914 5%,#291918bb 40%,transparent 71%)}
+.shadow+.shadow{left:75%}
+#view{cursor:grab;touch-action:pan-y}
+#view:active{cursor:grabbing}
+#view:focus-visible{outline-offset:-3px}
+#split{position:absolute;top:17%;height:61%;border-left:1px solid #4d2d2080;left:50%;pointer-events:none}
+#split b{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:9px;height:9px;background:#512f20;outline:1px solid #512f20;outline-offset:4px}
+.row{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#101719d9 49%,#101719 100%);padding:56px 0 24px;pointer-events:none}
+.identity{width:50%;justify-content:center;gap:15px;position:relative;pointer-events:auto}
+.identity>div{text-align:center;width:68%}
+.identity>button{font:30px/1 Georgia;display:grid;place-items:center;width:38px;height:38px;padding:0 0 4px;background:#121b1c88}
+.identity select,.unknown{width:100%;font:600 clamp(20px,2.3vw,34px)/1.2 Georgia,serif;background:transparent;text-align:center;padding:0 10px 2px;text-align-last:center;appearance:none;border:0;text-shadow:0 1px 5px #090c0a;overflow:hidden;text-overflow:ellipsis}
+.identity option{background:#172122;font:16px Arial;color:#ffefcd}
+.identity a,.move{display:block;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.036em;min-height:17px}
+.identity a:hover{text-decoration:underline}
+#control{padding:18px 4% 8px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+#modes{gap:5px;flex-wrap:wrap;justify-content:center}
+#playback{gap:7px;display:flex}
+#playback button,#playback select,#modes button{height:41px;padding:8px 13px;font-size:14px}
+#playback select{min-width:76px;text-align:center}
+#playback button{font-weight:650;min-width:46px}
+footer{padding:15px 4% 21px;gap:12px;flex-wrap:wrap;font-size:13px;color:#decfb9}
+footer div{display:flex;gap:19px}
+footer a{color:var(--gold)}
+#hint{margin:0;max-width:70%}
+#stamp{position:absolute;top:19px;left:3%;color:#512b1a;font-size:12px;pointer-events:none;display:flex;align-items:center;gap:10px}
+#stamp:before{content:'';width:30px;height:1px;background:currentColor}
+#viewpoint{position:absolute;top:15px;right:3%;display:flex;gap:4px}
+#viewpoint button{color:#3a261c;font-size:12px;background:#fff0d44d;border-color:#35281446;padding:6px 12px}
+#viewpoint button[aria-pressed=true]{color:#ffe8b7;background:#332b24}
+#load{position:absolute;inset:42% 0 auto;text-align:center;color:#36251e;font-family:Georgia;font-size:23px}
+@media(max-width:850px){
+header{flex-wrap:wrap;padding:16px 3.5%}
+h1{font-size:29px}
+#scene{min-height:350px}.identity{gap:4px}.identity>button{width:28px;height:30px}.identity select,.unknown{font-size:18px}
+#control{padding:12px 2% 5px;gap:9px}.row{padding-bottom:16px}
+#modes button,#playback button,#playback select{height:36px;font-size:13px;padding:6px 9px}
+.actions{gap:6px}.actions button{font-size:13px;padding:8px 11px}footer{font-size:12px}
+}
+@media(max-width:640px){
+header{gap:12px}.brand{gap:12px}.seal{width:39px;height:41px;font-size:24px}small{font-size:9px}h1{font-size:26px}
+.actions{width:100%}.actions button{flex:1;display:grid;place-items:center;white-space:nowrap}#challenge{justify-content:center}#challenge svg{display:none}
+#stamp{top:14px;font-size:10px}#stamp:before{display:none}
+#viewpoint{top:10px;right:2%;gap:2px}#viewpoint button{padding:5px 7px;font-size:11px}
+.row{padding:36px 0 10px}.identity>div{width:98%}.identity select,.unknown{font-size:clamp(13px,3.8vw,20px);padding:2px 0}.identity a,.move{font-size:11px}
+.identity>button{display:none}.identity select{border-bottom:1px solid #ffda8f4a}
+#scene{min-height:280px;max-height:96vw}#control{padding-inline:3%}#modes{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+#modes button{padding-inline:4px;font-size:12px}#playback button,#playback select{font-size:13px}#playback{gap:5px}
+footer{justify-content:center;text-align:center;padding:12px 4%}#hint{max-width:100%}
+}
+#puzzle{margin:0;padding:10px 3%;background:#542519;color:var(--cream);border-top:1px solid #ec9767;font:600 clamp(17px,2.2vw,26px) Georgia,serif;text-align:center}
+.identity .unknown{padding:9px 5px;background:#1a2224d9;border:1px solid #ffd69d96;border-radius:4px}
+.identity .unknown:hover{background:#562513;color:#ffdc91;border-color:var(--gold)}
+.identity select{padding-inline:16px;background-image:linear-gradient(45deg,transparent 50%,#ffdb95 50%),linear-gradient(135deg,#ffdb95 50%,transparent 50%);background-size:5px 5px,5px 5px;background-repeat:no-repeat;background-position:calc(100% - 6px) center,calc(100% - 1px) center}
+@media(max-width:640px){.identity select{padding-inline:3px 14px}#modes button{min-height:36px;height:auto;line-height:1.07}#stamp{max-width:25%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="seal" aria-hidden="true">忍</div><div><small>My Ninja Dream &nbsp; / &nbsp; Dōjō</small><h1>Les silhouettes</h1></div></div>
+<div class="actions">
+<button id="neutral" aria-pressed="false" title="Donner la même silhouette aux humains et masquer les armes">Gabarit commun</button>
+<button id="challenge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5h3q3 0 7 7t7 7h3m-4-4 4 4-4 4M2 19h3q3 0 5-4m4-6q2-4 5-4h3m-4-4 4 4-4 4"/></svg><span>Qui est qui ?</span></button>
+</div>
+</header>
+<p id="puzzle" hidden aria-live="polite"></p>
+<section id="scene" aria-label="Comparaison des mouvements">
+<canvas id="land" aria-hidden="true"></canvas>
+<div class="shadow"></div><div class="shadow"></div>
+<canvas id="view" tabindex="0" aria-label="Silhouettes en mouvement. Fais glisser pour tourner la caméra."></canvas>
+<div id="load">Préparation du dōjō…</div>
+<div id="stamp" class="stamp">Sprint</div>
+<div id="viewpoint" aria-label="Caméra"><button data-angle="0">Face</button><button data-angle="1.04">Trois quarts</button><button data-angle="1.57">Profil</button><button data-angle="3.14">Dos</button></div>
+<div id="split"><b></b></div>
+<div class="row"></div>
+</section>
+<div id="control">
+<div id="modes" aria-label="Mouvement">
+<button data-mode="run">Course</button><button data-mode="sprint">Sprint</button><button data-mode="jump">Saut</button><button data-mode="double">Double saut</button>
+<button data-mode="guard">Garde</button><button data-mode="combo">Combo</button><button data-mode="air">Combo aérien</button><button id="armed" aria-pressed="false">Armes</button>
+</div>
+<div id="playback">
+<button id="pause" aria-label="Pause" title="Pause (espace)">Ⅱ</button>
+<button id="step" aria-label="Image suivante" title="Image suivante (flèche droite)">▸Ⅰ</button>
+<select id="speed" aria-label="Vitesse"><option value=".25">× 0,25</option><option value=".5">× 0,5</option><option value="1" selected>× 1</option></select>
+</div>
+</div>
+<footer><p id="hint" aria-live="polite"></p><div><a href="Konoha.html">Retour au jeu ↗</a></div></footer>
+</main>
+<script type="module" src="/src/silhouettes.js"></script>
+</body></html>

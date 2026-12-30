@@ -1,0 +1,76 @@
+// kumo.moustache. Half a moustache, cut in the night.
+//   Omatsu  wants everybody to laugh, and to look at the collars. Will not say she is his wife.
+//   Kiku    wants the crime spelled right. Will not say she stopped listening when it stopped being funny.
+//   Bunzo   wants to be cleared, and second. Will not say he was jealous of a comb.
+export default {
+  id: 'moustache', piece: 'moustache',
+  testimony: [
+    '{n} est sortie en riant, les ciseaux à la main. Elle s’est assise sur la marche. Et là, elle ne riait plus.',
+    'La moitié de moustache, c’est moi qui l’ai ramassée. Elle est dans ma bourse. Je n’allais pas mettre ça avec les épluchures.',
+  ],
+  people: {
+    'kumo.omatsu': {
+      temper: 'fier', title: '« il ronfle, côté gauche »', gist: 'Que Densuke ronfle du côté gauche. C’est sa taie qui l’a dit.',
+      look: ['{n} se moque de ton col. Elle bat le linge depuis quarante ans : les petites voix, elle ne les entend plus.'],
+      hush: ['Un silence de trente-neuf, amidon fort.', 'Moi aussi, je sais sécher sur place.', 'Votre manche parle, vous savez. Elle dit « soupe ».', 'Vous avez cillé. C’est plié.'],
+      broken: ['Ah, ça dégorge enfin.'],
+      tea: { proud: ['Ça tache, le thé. C’est moi qui le dis, et c’est moi qui lave.'] },
+      slap: { hit: ['Pas mal. Un peu plus de poignet, et la tache s’en va.', 'Eh ! J’ai sursauté. Vous me devez une pince.', 'Vous tapez comme au lavoir. D’accord, on parle la même langue.'], miss: ['Je vous ai vu armer. Avec des manches pareilles, on voit tout venir.'], shut: ['Allez vous essorer ailleurs.'] },
+      gives: ['Ça, c’était dans les plis.', 'Je le tiens d’un torchon.'],
+      facts: {
+        lieu: ['« {l} », {h}. Ça dépassait. Ce qui dépasse, je le rentre, ou je le dis.'],
+        heure: ['{n} dehors à la {v} veille. Le lendemain, le bas de ses jambes était trempé. Le linge ne ment pas, il rétrécit.'],
+        ordre: ['« {i} » traînait déjà à la {v} veille. Il y avait de la rosée dessus. Enfin, dessous.'],
+        alibi: ['{n} ? J’ai lavé son tablier le matin : quatre bols, et pas une minute de sommeil. C’est écrit dans les taches.'],
+      },
+      bored: 'Quand vous aurez fini de tremper, on rincera.',
+      quote: ['Je n’ai rien ', ['entendu', 'entendu de neuf', 'entendu d’important', 'écouté'], ', cette nuit-là. Et mes ciseaux non plus.'],
+      lies: { taie: ['Cette nuit-là, je n’ai lavé ', ['que des cols', 'que des cols et un drap', 'qu’une taie', 'qu’une taie, à part'], '. Pour des clients.'] },
+      calm: [['J’ai repassé ', ['douze cols', 'onze cols', 'des cols', 'un col, en pensant'], ', et j’ai soufflé la lampe.'], ['Densuke ? Je le connais ', ['de linge', 'de col', 'de dos', 'de nuit, enfin, de vue'], '.'], ['Mes ciseaux étaient ', ['dans leur panier', 'près du panier', 'sur le panier', 'bien au chaud'], '.']],
+      second: ['À la {v} veille, ', ['j’étais au lit', 'j’étais au bord du lit', 'je cherchais le lit', 'j’étais debout, mais près du lit'], ', et je dormais.'],
+      after: [['J’ai lavé ', ['une bricole', 'une petite bricole', 'une taie', 'une taie, deux fois'], '. La nuit, l’eau est libre.'], ['J’ai ri ', ['une seconde', 'deux secondes', 'un bon coup', 'jusqu’à me moucher'], '.'], ['La lumière, chez lui, c’était ', ['la lune', 'une bougie', 'ma bougie', 'pour y voir clair'], '.']],
+      wrong: ['Ça se lave, ça. Votre idée aussi.', 'Vous étendez du mauvais côté.', 'Retournez-la : c’est la même erreur, à l’envers.'],
+      water: 'Un verre d’eau claire. J’en ai vu passer de moins claires. Hic.',
+      eaten: 'J’ai avalé pire. Un bouton, une fois.',
+      over: ['Voilà, vous avez toute la lessive. Il en reste une dans l’eau. Celle-là, je ne l’étends pas.'],
+      torn: { plier: 'En quatre, les bords rentrés. Quelqu’un vous a bien montré.', lire: 'Allez-y, étendez. Toute la rue a déjà vu mes draps.', balai: 'Ne la froissez pas, au moins. Bon. Froissez.', window: 'À la fenêtre, c’est {n}. Je le sais : j’ai fait coucou avec une taie.' },
+      confession: 'Quarante ans de lavoir, ça vous plie une hanche. Densuke me reconnaît au bruit, lui. Quand il écoute.',
+    },
+    'kumo.kiku': {
+      temper: 'bavard', title: 'un rire, puis un mouchoir', gist: 'Que quelqu’un a ri, cette nuit-là, et que quelqu’un s’est mouché. Longtemps.',
+      look: ['{n} corrige ton carnet à l’envers, depuis l’autre côté. Elle a trop de phrases, et personne pour les prendre.'],
+      hush: ['« Silence », ça prend un seul L. Comme « lavoir ».', 'Vous n’écrivez plus ? Vous ne savez plus l’écrire ?', '« Je ne sais rien ». Sans S à « rien ».', 'Il y avait une lumière. L, U, M. Vous notez ?', 'Je vais éclater ! Je dicte !'],
+      broken: ['Ah ! Une phrase ! Avec une faute, mais une phrase !'],
+      tea: { good: ['Merci. « À point », en deux mots, et sans trait d’union.'], modest: ['Vous vous servez moins. Je mets un accent sur « moins ». Il le mérite.'], low: ['Il manque la fin.'], greedy: ['Un pluriel pour vous, un singulier pour moi.'], spill: ['Une tache ! Sur le D majuscule !'] },
+      slap: { chatty: ['Ma craie ! Elle a cassé sur un accent !', 'On n’interrompt pas une subordonnée !', 'D’accord, je vais à la ligne.'], miss: ['Vous avez tapé au milieu d’un mot. Attendez la virgule.'] },
+      gives: ['Vous écrivez ? Deux points.', 'Je dicte. Lentement, vous faites des fautes.'],
+      facts: {
+        lieu: ['Regardez « {l} », {h}. « {i} ». Je vous l’épelle ?'],
+        heure: ['{n}, à la {v} veille. J’étais sur mon échelle, à remettre un accent. D’en haut, on voit très bien les gens qui rasent les murs.'],
+        ordre: ['« {i} », à la {v} veille, c’était déjà là. J’ai failli l’inscrire au Tableau. Je ne savais pas dans quelle colonne.'],
+        alibi: ['{n} a tenu ma lampe toute la nuit. De travers. J’ai mis un accent à « mur ».'],
+      },
+      interrupts: 'On ne coupe pas la parole, monsieur. Surtout avec un balai. C’est mon tour, et j’ai un plan.',
+      bored: 'J’ai relu votre titre. Il y a une faute. Je ne dis pas où.',
+    },
+    'kumo.bunzo': {
+      temper: 'craintif', title: '« c’était une image ! »', gist: 'Que la moustache dans le bouillon, c’était une image.',
+      look: ['{n} crie qu’il est innocent. Personne n’a rien demandé. Ses mains tiennent une louche qui n’est pas là.'],
+      hush: ['Ça mijote, votre silence.', 'Vous attendez que ça réduise ?', 'Je n’ai rien fait ! J’ai salé, c’est tout !', 'Bon. Goûtez ça, et ne dites pas d’où ça vient.'],
+      broken: ['Ah ! Vous voyez ! Vous non plus, vous ne tenez pas la cuisson !'],
+      tea: { good: ['De l’eau chaude avec des opinions. Je respecte.'], modest: ['Vous vous servez en dernier. Vous avez déjà tenu une marmite, vous.'], low: ['Troisième de la ville, et je sers plus que ça !'], greedy: ['Et c’est moi qui manque de mesure !'], spill: ['Ça ! C’est exactement comme ça que j’ai perdu la deuxième place !'] },
+      slap: { fear: ['C’est moi ! Non ! Ce n’est pas moi ! C’était une image !'] },
+      gives: ['Bon. Je vous sers, mais une petite louche.', 'Ça, ça vient du fond de la marmite.'],
+      facts: {
+        lieu: ['« {l} », {h}. Ça ne sentait pas la soupe, alors je n’ai pas insisté.'],
+        heure: ['{n}, à la {v} veille, sans s’arrêter pour une soupe. À cette heure-là, ça s’appelle fuir.'],
+        ordre: ['« {i} », c’était déjà là à la {v} veille. Entre le premier bouillon et l’écume. Je suis précis, moi.'],
+        alibi: ['Toute la nuit, {n} a mangé ma soupe. Quatre bols. J’ai compté les bols. Les compliments, ça allait vite.'],
+      },
+      quiz: { ask: 'Avant de me mettre à table, je goûte. {a}, ça racontait quoi ?', good: ['C’est ça. Bien réduit, rien de brûlé.'], bad: ['Elle a tourné, votre version. Je vous sers une petite part.'] },
+      bored: 'Ça refroidit. Moi aussi.',
+      hurt: 'Douze clients m’ont entendu. Douze ! Et pas un pour dire que c’était une image !',
+    },
+    'kumo.tokuji': { hurt: 'C’est, c’est la première fois qu’on pense à moi en premier. Et c’est, et c’est pour ça.' },
+  },
+}

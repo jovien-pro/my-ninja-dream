@@ -1,0 +1,85 @@
+// Points de la ville de verre. Chacun a été vérifié : sol libre, aucun mur, aucun étal.
+const lieu = (ward, ahead, side, name, more) => ({ site: 'suna', ward, ahead, side, name, ...more })
+
+export const L = {
+  // Porte du défilé
+  porte: lieu('gate', 5, -1.8, 'Porte du défilé', { r: 5 }),
+  accueil: lieu('gate', 2, -6, 'Table de l’eau offerte'),
+  octroi: lieu('gate', 2, 7, 'Bureau d’octroi'),
+  gourdes: lieu('gate', -5, -7, 'Râtelier aux gourdes'),
+  stele: lieu('gate', -10, 10, 'Stèle lisse'),
+  camp: lieu('gate', -21, 4, 'Camp des chameliers'),
+  abreuvoir: lieu('gate', -22, -6, 'Abreuvoir'),
+  defile: lieu('gate', -13.6, -0.6, 'Bouche du défilé', { r: 5 }),
+  // Maison des soins
+  soins: lieu('hospital', 7.4, 1.4, 'Maison des soins'),
+  soinsCour: lieu('hospital', -3, -7, 'Cour des convalescents'),
+  soinsBanc: lieu('hospital', -9, 8, 'Banc du mardi'),
+  dortoir: lieu('hospital', 3, 9, 'Dortoir des Vingt-Quatre'),
+  marche: lieu('hospital', -17, -6, 'Troisième marche d’Okume'),
+  perron: lieu('hospital', -17, 5, 'Perron d’Okume'),
+  // Sol plat : les marches sont trop hautes pour un adversaire.
+  ruePerrons: lieu('hospital', -13.5, 1, 'Rue des perrons'),
+  // Place des Gourdes
+  place: lieu('center', -45, 4, 'Place des Gourdes', { r: 6 }),
+  placeOuest: lieu('center', -45, -20, 'Arcades de l’ouest'),
+  placeEst: lieu('center', -50, 22, 'Arcades de l’est'),
+  fontaine: lieu('center', 15, -16, 'Fontaine du Vingtième'),
+  comptoir: lieu('center', 15, 12, 'Comptoir de l’eau'),
+  comptoirSalle: lieu('center', 15, 24, 'Salle des tarifs'),
+  comptoirCour: lieu('center', 10, -28, 'Cour des archives', { r: 5 }),
+  // Souk des étoffes
+  souk: lieu('bazaar', -1, 0, 'Souk des étoffes', { r: 5 }),
+  soupe: lieu('bazaar', -4, -7, 'Marmite de Masae'),
+  tapisFusa: lieu('bazaar', 4, -7, 'Tapis de Fusa'),
+  tapisKichi: lieu('bazaar', 4, 7, 'Tapis de Kichi'),
+  jarres: lieu('bazaar', -5, 7, 'Robinet du souk'),
+  porteBasse: lieu('bazaar', -12, 8, 'Porte basse'),
+  foire: lieu('bazaar', -20, 4, 'Tente des menteurs', { r: 4 }),
+  soukNord: lieu('bazaar', 14, 0, 'Fond du souk'),
+  // Rue des Souffleurs
+  atelier: lieu('artisan', 5, -5, 'Atelier du verre'),
+  four: lieu('artisan', 0, -8, 'Four numéro trois'),
+  etabli: lieu('artisan', 0, 7, 'Établi du maître'),
+  maison: lieu('artisan', -12, 9, 'Maison de Neri'),
+  toitTobio: lieu('artisan', 12.3, 4.3, 'Perchoir de Tobio'),
+  theatre: lieu('artisan', -18, -6, 'Petit théâtre'),
+  coulisses: lieu('artisan', -21, 5, 'Coulisses'),
+  // Orgue des vents
+  orgue: lieu('mill', 14, 0, 'Orgue des vents', { r: 4 }),
+  tuyauGrave: lieu('mill', 15, -10, 'Tuyau du fond'),
+  tuyauAigu: lieu('mill', 14, 12, 'Petits tuyaux'),
+  hamac: lieu('mill', -5, -7, 'Hamac de Shirabe'),
+  escalier: lieu('mill', 8, 4, 'Escalier du vent'),
+  cloche: lieu('mill', 22, 13, 'Derrière l’orgue', { r: 4 }),
+  // Centres de combat : à côté du lieu de la scène, là où le sol est vraiment libre.
+  duelPorteBasse: lieu('bazaar', -10.3, 5.5, 'Porte basse'),
+  duelVanne: lieu('cistern', 16, 12, 'Volant de la vanne'),
+  // Au pied de la cloche, un bac à haie cache le sol à la caméra.
+  duelCloche: lieu('mill', 18.1, 12.3, 'Derrière l’orgue', { r: 4 }),
+  // Grande citerne
+  margelle: lieu('cistern', 8, -5, 'Margelle'),
+  tasses: lieu('cistern', -4, 7, 'Muret aux tasses'),
+  loge: lieu('cistern', 4, 5, 'Loge du maître des eaux'),
+  vanne: lieu('cistern', 15, 12, 'Volant de la vanne'),
+  trappe: lieu('cistern', 15, -12, 'Trappe aux trois croix'),
+  tranchee: lieu('cistern', -21, -8, 'Tranchée de verre', { r: 4 }),
+  tranchee2: lieu('cistern', -11, -3, 'Voûte découverte'),
+  tranchee3: lieu('cistern', -11, 7, 'Regard du nord'),
+  fond: lieu('cistern', 15, 2, 'Fond de la galerie', { r: 4 }),
+  // Recoins à secrets
+  s1: lieu('gate', -20, -1, 'Ornière du défilé'),
+  s2: lieu('gate', 14, -12, 'Coin des vieux paniers'),
+  s3: lieu('hospital', -20, -1, 'Allée des béquilles'),
+  s4: lieu('hospital', 14, -14, 'Jardin d’infirmerie'),
+  s5: lieu('center', 30, 12, 'Escalier du nord'),
+  s6: lieu('center', -90, 8, 'Ruelle des tuyaux'),
+  s7: lieu('bazaar', -21, -7, 'Arrière-boutique'),
+  s8: lieu('bazaar', 15, -7, 'Pile de ballots'),
+  s9: lieu('artisan', -7, 3, 'Bac à éclats'),
+  s10: lieu('artisan', 15, -7, 'Mur aux moules'),
+  s11: lieu('mill', -15, 0, 'Terrasse du sable blanc'),
+  s12: lieu('mill', 22, -13, 'Cadran sans aiguille'),
+  s13: lieu('cistern', 2, -1, 'Dalle humide'),
+  s14: lieu('cistern', -16, -7, 'Bord de dune'),
+}

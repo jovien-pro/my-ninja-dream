@@ -1,0 +1,77 @@
+// Anybody without a voice of their own. Never given a gender.
+// Wants the grand prize, for a shelf that is already up and measured. Hides that
+// nothing has ever stood on it. Counts in centimetres.
+export default {
+  open: [['J’ai déjà posé l’étagère. Chez moi. À hauteur de visiteur.', 'ruse'], ['Rangé dans combien ? L’étagère fait soixante-deux centimètres. Si ça dépasse, je préviens, je rabote.', 'doute']],
+  talks: [
+    {
+      text: 'Tu peux encore partir. Je dirai que tu avais un rendez-vous.', mood: 'ruse',
+      calme: ['J’ai tout mon temps.', 'Moi, jusqu’à six heures. Après, la colle de l’étagère est sèche.', 'doute'],
+      vexe: ['Tu transpires déjà.', 'C’est de l’huile. Pour les gestes. Tu vas voir, les gestes.', 'colère'],
+      flatte: ['Rater ça ? On m’a parlé de ton poignet.', 'On t’a… Qui ? Non, ne me dis pas. Si. Qui ?', 'joie'],
+    },
+    {
+      text: 'L’autre stand, je te l’ai laissé. C’est l’habitude de recevoir.', mood: 'ruse',
+      calme: ['Merci. Je l’ai mis avec les autres.', 'Quels autres ? Combien ? Tu as une étagère, toi ?', 'doute'],
+      vexe: ['C’est surtout l’habitude de perdre.', 'Ça ne s’appelle pas perdre. Ça s’appelle presque. J’ai une longue pratique du presque.', 'peine'],
+      flatte: ['On ne voyait que toi.', 'Même de dos ? Je travaille beaucoup le dos.', 'joie'],
+    },
+    {
+      text: 'Tu sais ce qu’il y a sur l’étagère, pour l’instant ?', mood: 'doute',
+      calme: ['De la colle.', 'De la poussière. Rangée par taille. Allez, joue.', 'peine'],
+      vexe: ['Rien. Ça se voit à ta façon de saluer.', 'C’est petit, de dire ça. C’est exact, mais c’est petit.', 'colère'],
+      flatte: ['De la place.', 'Voilà. De la place. Tu vois, toi, tu comprends les meubles.', 'joie'],
+    },
+  ],
+  tone: {
+    calme: ['Rien ne te fait rien, à toi. J’ai essayé le charme, le mépris et la quinte de toux.', 'doute'],
+    vexe: ['Trois stands que tu me piques. J’ai la peau épaisse. Deux centimètres.', 'colère'],
+    flatte: ['Trois stands que tu me dis des gentillesses. J’ai fini par te croire, et regarde le score.', 'peine'],
+  },
+  recall: {
+    vu: ['Tu pourrais regarder le jeu, des fois. Au lieu de mes mains.', 'colère'], aveugle: ['Beau duel. Propre. Tu n’as rien remarqué ? Rien du tout ? Parfait.', 'ruse'],
+    tort: ['Tu as crié au voleur pour rien. J’ai encore le cœur qui galope.', 'peine'], montre: ['Tu as promené {chose} devant tout le monde. Un enfant m’a fait coucou.', 'peine'],
+  },
+  claim: [['J’adore cette règle. C’est la première fois que je l’entends.', 'joie'], ['Ah non. Enfin, si. Enfin, on verra.', 'doute'], ['C’est moi qui l’ai demandée. Je regrette un peu.', 'peine']],
+  tease: ['C’était voulu ? Dis oui, on gagnera du temps.', 'Joli. Il y avait presque quelque chose.', 'Je raconterai une version plus gentille.'],
+  grudge: ['De la chance. Bien habillée, mais de la chance.', 'J’allais le faire. Exactement pareil.', 'Refais-le sans talent, pour voir.', 'Bon. D’accord. Mais avec quelle tête !'],
+  gloat: ['Encadrez-moi cet instant. Soixante-deux centimètres.', 'Notez l’heure, on me la demandera.', 'Je me surprends. Non, c’est faux.'],
+  excuse: ['Échauffement. Je m’échauffe jusqu’à la fin.', 'Mes chaussettes ont été lavées à l’eau froide.', 'Quand j’avais trois ans, une chaise m’a mordu la main. Voilà.', 'Je n’ai pas raté. J’ai réussi à côté.'],
+  slipped: ['Et voilà. La méthode. Le travail.', 'Personne n’a rien vu ? Dommage, c’était beau.'],
+  wrong: ['Moi ? Moi qui ai pleuré devant une marmotte ?', 'J’ai la conscience si propre qu’on mangerait dessus.'],
+  slow: ['Prends ton temps. La colle sèche.', 'Il y a une plante, là-bas, qui a poussé.'],
+  got: {
+    kunai: ['Ce fil était là avant moi. C’est un fil historique.', 'Une araignée. Énorme. Je ne voulais pas inquiéter les enfants.'],
+    anneaux: ['Je pêchais. On a encore le droit de pêcher, non ?', 'C’est un bâton. Avec un fil. Et un hameçon. Oui, bon.'],
+    tambour: ['C’est mon cousin. Il habite là.', 'Quel bras ? Ah, ce bras. Il est fourni avec le tambour.'],
+    lanternes: ['C’est une laisse. Sinon elle s’échappe.', 'Elle est tombée du ciel, avec la lanterne au bout. Un miracle.'],
+    bras: ['C’est ma brique. Elle me suit partout.', 'Elle avait froid. Je l’ai mise au chaud dans le mécanisme.'],
+  },
+  proof: { montre: ['Pas devant les gens. Pas devant les gens !', 'peur'], rend: ['Tu… Tu ne dis rien ? C’est louche. Merci. C’est louche.', 'doute'], garde: ['Eh. Ça se rend, ça. Eh !', 'colère'] },
+  quits: ['Là, j’allais tricher. Je le dis. Tu m’avais rendu {chose} sans le crier. On est quittes.', 'peine'],
+  filch: ['C’est {chose} ! Ça vient de servir, et pas pour moi !', 'colère'],
+  swap: {
+    offer: ['Je mène, et tu me fais de la peine. Allez, par bonté : on échange nos points ?', 'ruse'],
+    lu: [['Il y a un panneau ? Depuis quand il y a un panneau ?', 'peur'], ['C’est ce que je disais. Je mène. Je ne sais pas pourquoi j’insiste.', 'doute']],
+    cede: [['Marché conclu ! Attends. Pourquoi tu souris ?', 'doute'], ['Accordé ! Combien tu avais ? Non. Toupie ! C’était pour rire !', 'peur']],
+    bluffe: ['Je mène. Je mène ? Arrête avec tes yeux. J’ai la main qui colle.', 'peur'],
+  },
+  crow: ['Victoire ! Je savais que je savais !', 'Du bruit, la foule ! Plus que ça ! C’est pour l’étagère !'],
+  sore: [['Un stand. C’est ce qu’on laisse aux gens, pour commencer.', 'ruse'], ['J’ai perdu. Voilà. Personne n’a entendu ? Parfait.', 'peine'], ['Je demande à voir le responsable de la gravité.', 'colère']],
+  poli: ['« Après toi, je t’en prie. »', '« Tu as fait bonne route ? »', '« Merci d’être là, vraiment. »', '« Quelle belle journée. »'],
+  rude: ['« Pousse ton ombre. »', '« J’ai vu mieux chez les navets. »', '« Regarde et tais-toi. »', '« On t’a rien demandé. »'],
+  jokes: [
+    { text: 'Un bœuf entre dans un bain public. On lui dit : « Et la serviette ? » Il répond : « Non merci, j’ai déjà mangé. »', stay: 'Penser très fort à une brique.', lose: ['Imaginer le bœuf avec un petit savon.', 'Répéter « serviette » tout bas.'] },
+    { text: 'Deux navets se croisent. Le premier dit : « Tu as bonne mine. » L’autre dit : « Un navet qui parle ! »', stay: 'Regarder un point au loin.', lose: ['Se mettre à la place du navet.', 'Refaire la voix du deuxième navet.'] },
+    { text: 'J’ai acheté un niveau à bulle. La bulle est partie. Depuis, tout est droit.', stay: 'Penser à une planche.', lose: ['Chercher la bulle.', 'Se demander si elle va bien.'] },
+  ],
+  laughed: [['Ah ! Regarde tes mains, elles rient aussi.', 'joie'], ['Deux fois. Je vais me lancer. En petites salles.', 'joie']],
+  straight: [['Rien ? Même pas le coin de la bouche ?', 'doute'], ['Elle plaît beaucoup, chez les menuisiers.', 'peine']],
+  cracked: ['Non. Pas celle-là ! Pff… ah ah ah ! C’est interdit, celle-là !', 'joie'], stony: ['J’ai compris. Je n’ai pas ri, mais j’ai compris.', 'calme'],
+  stake: { what: 'une étagère, avec les vis', say: ['Tout ou rien. Je mets en jeu mon étagère.', 'colère'], paid: ['Passe la prendre. Elle tient très bien. Je ne sais pas comment on l’enlève.', 'peine'] },
+  recount: ['Recomptez. En partant de la fin. Et de mon côté.', 'colère'],
+  foot: ['Il y a quelque chose d’assis sur mon pied. Dites-moi que ce n’est pas un prix.', 'peur'],
+  gift: { garde: ['À moi ? J’ai… j’ai une poussière. Dans les deux yeux.', 'joie'], partage: ['Je prends les jours pairs. Les jours impairs, je passe dire bonjour.', 'joie'] },
+  end: { doux: ['Deuxième. D’habitude, on ne me dit même pas la place.', 'joie'], dur: ['J’ai perdu exprès, je précise. À cause du canard.', 'ruse'] },
+  gagne: [['J’ai gagné. Et rien à poser dessus. Voilà. Je mettrai le tampon.', 'peine'], ['Tu as dit que c’était bien joué. Tu peux me l’écrire ? En soixante-deux centimètres ?', 'joie']],
+}

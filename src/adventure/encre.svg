@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="106" viewBox="0 0 640 106" preserveAspectRatio="none">
+ <filter id="fibres" x="-4%" y="-8%" width="108%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".1 .56" numOctaves="3" seed="3" result="b"/>
+  <feDisplacementMap in="SourceGraphic" in2="b" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <g filter="url(#fibres)">
+  <path d="M22 14L93 9 44 8Q175 7 284 5L258 7Q363 8 446 5L422 4Q535 4 626 8L593 10 616 12 605 14 634 15 610 22 623 22 604 27 631 26 614 30 635 31 602 38 621 39 612 41 629 44 604 50 620 52 593 57 618 58 608 61 631 60 609 66 616 67 604 70 624 71 600 77 623 77 594 83 610 84 599 88 621 89 568 93 578 95Q462 93 347 98L360 96 138 101 153 99 23 98 50 96 6 94 27 90 14 89 31 86 13 83 21 81 4 80 37 74 9 73 32 70 17 70 39 64 16 62 32 57 7 57 25 51 18 48 43 43 16 43 34 39 11 38 45 30 7 33 33 25 19 24 49 18 14 19 53 14Z"/>
+  <path d="M11 12L214 3 98 9ZM462 2L629 4 611 6ZM601 51L636 46 627 50ZM7 65L56 61 13 66ZM38 102L176 100 69 104ZM447 97L612 94 568 97ZM536 89L634 82 620 86ZM4 44L38 39 22 46Z"/>
+ </g>
+</svg>

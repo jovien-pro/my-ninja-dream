@@ -1,0 +1,153 @@
+import { figurant } from '../../ruse/figurants.js'
+
+// Sakuji, baker, who works at night and sleeps by day behind Gôra's back room.
+// For Rokuta. Wants everybody to hush so that he can sleep at last. Will not say
+// that silence is what keeps him awake: for ten years nobody has whistled at dawn.
+// Whispers, yawns, loses the thread. Flour, crust, oven. In the end, he shouts.
+export default {
+  who: figurant('fantome.sakuji', 'Sakuji', {
+    sex: 'h', age: 44, bulk: 'costaud', trade: 'cuisinier', tones: 'lin', tall: 1.04, hair: { cut: 'ras', color: 'brun', beard: 'barbe' }, extras: ['bavette'],
+  }, { kind: 1, seed: 44, color: 0xcdb48f }),
+  token: 'loaf', mark: 'au petit pain', basket: 'dans la panière de Sakuji',
+
+  open: [
+    ['her', 'Chut. On dort, ici. Enfin, on essaie. Enfin, moi.', 'épuisé'],
+    ['hero', 'Vous êtes debout.'],
+    ['her', 'C’est bien ce que je me reproche. Je fais le pain la nuit, je dors quand les autres parlent. Parle comme de la farine.', 'épuisé'],
+    ['her', 'La chambre est vide. C’est pour ça que je l’aime. On n’entend rien. Rien du tout. C’est affreux.', 'doute'],
+  ],
+  again: [['her', 'Encore toi. J’allais m’endormir. Non. Mais j’allais.', 'épuisé']],
+  pieces: {
+    door: ['Personne ne passe cette porte à l’aube. J’en suis sûr, j’écoute.', ['Quand elle grinçait, je sortais ma dernière fournée. Quand quoi grinçait ?', 'doute']],
+    bed: [['Un lit qui sert à rien, à côté d’un homme qui dort pas. C’est mal réparti.', 'colère'], 'Quelqu’un ronflait, là-dedans. Le mur. Les murs ronflent.'],
+    window: ['Le soleil tape de ce côté. Mon pain de six heures le sait. Pas moi.', 'Je ferme les volets, tout le monde ouvre les siens. On se croise.'],
+    table: ['Elle boite, cette table. Ça s’entend à travers le mur. Toc. Toc. J’attends le troisième.', 'Des miettes. Les miennes, je les reconnais. Je suis jamais venu.'],
+  },
+  kept: [['Ça me réveille un peu, ton histoire. Arrête.', 'doute'], 'Pas si fort. Tu penses très fort.'],
+  lies: [
+    'J’ai salé la pâte deux fois, mardi. Tout le quartier a bu de l’eau et s’est tu.',
+    'Mon four ronfle mieux que moi. Je suis jaloux d’un four.',
+    'J’ai dormi debout contre mon sac de farine. Il s’est plaint.',
+    'J’ai raté trois fournées en chantant. Depuis, je bâille en rythme.',
+  ],
+  sent: [['C’est à moi, ça. Rends. Doucement. Tu le réveilles.', 'colère'], 'Tiens, un souvenir à moi. Il sent le brûlé. Merci.'],
+  fooled: [['Ça, c’est ma vie. Mets-la dehors, elle fait du bruit.', 'ruse'], 'Tu confonds. Chez moi, tout a de la farine dessus.'],
+  insists: ['Il revient. Même les papillons font du bruit, ici.', 'Écoute-le mieux, qu’on en finisse.', 'Encore lui. Il tourne en rond, comme moi à midi.'],
+  close: ['Pas dessus. Ça se respire, ça ne se mâche pas.', 'Recule. Un murmure, c’est comme une croûte.'],
+  murmuresIdle: ['Tu dors debout ? Apprends-moi.', 'Quand plus rien ne bouge, je compte les grains de farine. J’en suis au sac deux.', 'C’est bien, ne fais rien. Continue. Non, ça m’inquiète.'],
+  lapsus: {
+    say: ['Je sors le pain quand ça siffle dans l’escalier.', 'Il n’y a jamais eu un bruit derrière ce mur.', 'Je dors très bien. J’ai juste l’air de ça.'], right: 0,
+    wrong: ['Ben quoi. C’est vrai. Pas un bruit. J’en ai les oreilles qui pendent.', 'Je dors très bien, j’ai dit. Un quart d’heure, en deux fois.'],
+    doux: ['C’était votre réveil.', 'Le meilleur. Jamais en retard. Faux d’un bout à l’autre.', 'peine'],
+    franc: ['Qui siffle ?', 'La bouilloire. Dans l’escalier. Une bouilloire qui part au travail, voilà.', 'colère'],
+    tait: ['[Siffler trois notes, tout bas]', 'Refais. Non. Ne refais pas. Si. Non.', 'peur'],
+  },
+  murmuresEnd: ['Bon. Quelqu’un a dormi ici. Quelqu’un qui y arrivait, lui.'],
+
+  placeOpen: ['Tout ça roule par terre dès que je ferme un œil. Range. Sans bruit.'],
+  recall: {
+    doux: ['Mon réveil, tu as dit. J’y pense depuis. Je te souffle une réponse, si tu veux. Une.', 'joie'],
+    franc: ['Et ne me parle plus de bouilloire. J’étais fatigué. Je suis toujours fatigué.', 'colère'],
+    tait: ['Tes trois notes, elles me tournent dans la tête. Si tu fais tomber un truc, je dirai que c’est moi.', 'ruse'],
+  },
+  placeAgain: ['Tout est retombé. Un par un. J’ai compté, au lieu des moutons.'],
+  cough: ['C’est moi. J’ai fait tomber une cuillère. Essaie ailleurs, vite.', 'ruse'],
+  hands: ['J’ai les mains dans la pâte. Il n’y a pas de pâte. Arrête de regarder.', 'colère'],
+  take: ['Porte ça comme un soufflé.', 'Doucement, ça a une croûte.', ['Jamais vu. Si, ça tombait tous les soirs à dix heures.', 'ruse'], 'Sur la pointe des pieds. Voilà. Du vol, mais poli.'],
+  wrong: ['Non. Là, ça ne fait pas le bon bruit.', 'Pas cuit.', ['Mauvais endroit. Je le sais au son. Ne me demande pas quel son.', 'doute'], 'Chut. Et non.'],
+  placed: [['Voilà. Ce petit choc-là. Je bâille, c’est bon signe.', 'joie'], 'Bien. Moins fort, mais bien.', ['Je connais ce bruit. Il venait juste avant le silence.', 'peine'], 'À point.'],
+  slipping: [['Derrière toi. Ça s’efface. Sans bruit, c’est pire.', 'peur'], 'Retourne-toi. La chambre retombe, comme une pâte.'],
+  lost: ['« {o} » a roulé jusque chez moi. J’avais les yeux fermés, pas les mains.', 'J’ai « {o} » dans la farine. Je n’ai rien fait, je somnolais.'],
+  decoy: [['Dans ma panière ? Parfait. « {o} », c’était un rêve. J’en fais donc.', 'joie'], 'Bien. On oublie. C’est presque du sommeil.'],
+  habitFound: [['Ce geste-là. Je l’entends d’ici. Fais-le, je ferme les yeux.', 'doute']],
+  fixed: [['C’est ça ! C’est ce bruit-là ! Pardon. J’ai crié. Je ne crie jamais.', 'joie'], ['Ça, c’était mon signal pour enfourner. Je brûle tout, depuis.', 'peine'], 'Pareil. J’ai une oreille qui vient de s’asseoir.', ['Encore un comme ça, et je dors. Ou je pleure. Je suis trop fatigué pour choisir.', 'épuisé'], 'Toc. Voilà. Le troisième. Ça fait des années que je l’attends.'],
+  fumbled: ['Tu pétris trop. Laisse reposer.', 'Plus lent. À cette heure-là, on a les yeux collés.', 'Là, tu réveilles la rue.'],
+  claims: {
+    sandals: 'À moi. Je les use en dormant.', yarn: 'À moi. Je tricote des moutons, pour les compter.', cup: 'À moi. J’y couche les œufs, eux ils dorment.', lamp: 'À moi. Pour voir si j’ai les yeux ouverts.', book: 'À moi. Je note mes insomnies. Tome quatre.',
+    bundle: 'À moi. C’est un oreiller. Un oreiller bizarre.',
+  },
+  prove: '« {o} » ? {c} Va, dis le contraire. Tout bas.',
+  proofWrong: ['Ça ne colle pas. Il manque de l’eau.', 'Non. Et tu l’as dit trop fort.', 'Aucun rapport. Même en dormant, je le vois.'],
+  proofRight: [['Bon. Reprends. Je dormais mal, contre.', 'doute'], ['D’accord, d’accord. Prends, et chut.', 'colère'], ['Oui. C’est ça. Ça sifflait, en rangeant.', 'peine']],
+  strike: 'Sakuji secoue la tête en bâillant.',
+  tidy: ['Je prends « {o} » avant que ça tombe. Pour le bruit.', 'Je passe chercher « {o} ». Je somnambule.'],
+  foiled: ['Ça tient tout seul ? Bon. Je n’aurai pas à l’entendre tomber.', 'C’est accroché. Quelle paix. Je déteste ça.'],
+  last: {
+    ask: '« {o} », c’est pour moi. Je connais la place. Les yeux fermés, même.',
+    elle: ['Les yeux fermés, alors.', 'Les yeux fermés. Je sens que je vais me cogner dans quelque chose.', 'ruse'],
+    moi: ['Donnez. Vous dormez debout.', 'Si seulement. Tiens. Ça tremblait tout seul.', 'épuisé'],
+    deux: ['On porte ça à deux.', 'À deux, oui. Comme une plaque de four. Attention, c’est chaud. C’est froid. Attention quand même.', 'joie'],
+  },
+  helped: ['Voilà. Sans un bruit. C’est peut-être mauvais signe.'],
+  shown: [['Ici. J’entends la marque.', 'doute']],
+  placeIdle: ['Tu attends que ça lève ?', 'J’ai le temps de faire une fournée. Et de la rater.', 'Bouge un peu. Le silence, j’en ai plein ma chambre.'],
+  placeEnd: [['On n’entend rien, mais ce n’est plus le même rien.', 'peine']],
+  cups: ['Deux tasses. À l’aube, j’en montais une. Avec un pain. À qui ? Au mur ?'],
+
+  also: ['Elle arrive à dormir, elle ?', 'épuisé'],
+
+  heureOpen: [['La porte. À cette heure-ci. C’est la bonne heure.', 'peur']],
+  heureAgain: ['Ça recommence. Pour une fois qu’on me réveille.'],
+  near: ['Pas si près. Tu vas marcher dans son sommeil.', 'Recule. Il a les bottes neuves.'],
+  far: [['Il descend l’escalier ! Va, va !', 'peur'], 'Tu traînes. C’est moi, d’habitude, qui traîne.'],
+  copied: ['Oui. Mes épaules l’ont fait avant toi.', ['Pareil ! Pardon. Pareil.', 'joie']],
+  miscopied: ['Non. Là, tu pétris.', 'L’autre bras. Ou alors je dors.', 'Il refait. Il est du matin, celui-là.'],
+  points: [['Celui de gauche ou de droite, je m’en fiche : celui qui siffle. Là.', 'peur']],
+  refuses: [['Tu as voulu te débrouiller. Moi, je ferme les yeux. Un seul.', 'ruse']],
+  forkRight: ['C’est lui. Il marche en mesure.', 'Voilà. Le vrai fait craquer la troisième planche.'],
+  forkWrong: ['Celui-là ne siffle pas. Personne d’important ne se tait autant.', 'Faux. Pas une miette sur lui.'],
+  caught: [['Il a entendu ! Fais le sac de farine !', 'peur'], 'Tu respires comme un soufflet.', 'Raté. Moi, je reste immobile seize heures par jour, regarde.'],
+  still: ['Superbe. On aurait dit que tu dormais. Je t’envie.', 'Il n’a rien vu. Apprends-moi, vraiment.'],
+  mirrored: [['Il te fait signe. Réponds. Moi, je lui faisais signe avec la pelle à pain.', 'peine']],
+  heureStill: ['Lève un bras. Je sais, c’est lourd.', 'Il attend. Fais un geste, avant que je m’en charge.'],
+  heureIdle: ['Suis-le. Il ne va pas revenir te border.', 'Avance. C’est moi qui n’avance pas, dans cette histoire.'],
+  heureEnd: [['Tu as entendu ? Il est parti en sifflant. Et j’ai une fournée au four. Depuis dix ans.', 'peine']],
+
+  nomOpen: {
+    reste: ['Tu lui as dit de rester. Moi, je lui disais : moins fort. Regarde, les flammes baissent la voix.', 'peine'],
+    va: ['Tu l’as laissé filer. Il allait être en retard, tu as bien fait. Ça brûle clair, du coup.', 'doute'],
+    ouvre: ['Tu as tenu la porte. Il avait toujours les bras pleins. Regarde comme elles sortent, sur la pointe des pieds.', 'joie'],
+  },
+  nomFirst: [['Des lettres. Elles bourdonnent. C’est comme un mot qu’on perd juste avant de dormir.', 'doute']],
+  nomAgain: ['Tout s’est éteint. J’en ai profité pour ne pas dormir.'],
+  caughtLetter: ['Elle est tiède. Ça sort du four.', 'Celle-là, je l’ai tracée dans la farine. Un matin. Pour rire.', 'Elle te suit. Elle a faim.'],
+  hers: [['Ça, c’est à moi ! C’est sur mes pains !', 'colère'], 'Laisse. C’est ma lettre. Elle n’a jamais dormi non plus.'],
+  unhooked: ['Ma lettre a mordu la tienne. Elle est à jeun.', 'Évite les miennes. Elles collent, c’est la pâte.'],
+  guesses: [['« {j} » ? C’est ça ? J’ai rêvé, alors. J’ai dormi !', 'joie'], ['« {j} ». Je l’ai crié dans l’escalier, une fois. Pas comme ça.', 'peine']],
+  nomIdle: ['Elles tournent. Ça endort tout le monde, sauf moi.', 'Attrape. Avant que ça brûle.'],
+  shuffle: ['Moins vite. J’ai une paupière en panne.'],
+  misplaced: ['Ça fait un bruit de pain mouillé.', 'Non. On ne siffle pas un nom pareil.', 'À l’envers. Même moi, je le vois. J’ai les yeux fermés.'],
+  voice: {
+    ask: 'Il va falloir le dire fort, hein. Je n’ai pas parlé fort depuis des années.',
+    ensemble: ['On le dit en même temps.', 'D’accord. À trois. Compte, toi, moi je saute toujours des moutons.', 'peur'],
+    elle: ['Vous d’abord. Tout bas.', 'Tout bas, c’est mon métier.', 'peur'],
+    moi: ['Je commence. Vous finirez.', 'Finir une chose. Une seule. Et après, dormir.', 'ruse'],
+  },
+  whispered: [['{N}.', 'peur'], ['Ça ne l’a pas réveillé. Il faut plus fort. À toi. Moi, j’ai la voix en croûte.', 'peine']],
+  said: [['Plus fort. Oui, c’est moi qui le dis. Plus fort.', 'peine'], ['On me tape au plafond ! Tant mieux ! Encore !', 'joie'], ['{N} ! Ton pain !', 'joie']],
+  shouted: ['{N} ! Ton pain, tu oublies ton pain !', 'joie'],
+  hoarse: ['Tu as tout soufflé d’un coup. La pâte est retombée.', 'Trop fort. J’y crois pas, je dis « trop fort », et ça m’ennuie.'],
+  faint: ['Tu fais comme moi. On n’entend rien.', 'Plus haut. Laisse dormir personne.'],
+
+  memory: [['Il sifflait dans l’escalier, à l’aube. Faux. Je sortais ma fournée, je lui jetais un pain, il le rattrapait sans arrêter l’air.', 'joie'], ['Ce n’est pas le bruit qui m’empêche de dormir. J’attends qu’il passe.', 'peine']],
+  tea: {
+    ask: 'Sakuji pose deux tasses, et coupe un pain en deux.',
+    replies: [
+      ['Prendre la moitié posée devant la rouge.', 'Pas celle-là. Elle descend à la mine.', 'colère'],
+      ['Demander pour qui est la rouge.', 'Pour {n}. Dix-sept ans, et deux petits déjeuners.', 'joie'],
+      ['Poser la mie devant, la croûte de l’autre côté.', 'Il ne mangeait que la croûte. Tu l’as vu, toi aussi, alors.', 'peine'],
+    ],
+  },
+  // The chipped cup: for a careful guest, a clumsy one, or one who mixed two lives up.
+  third: {
+    careful: 'Tiens, la tasse ébréchée, elle fait moins de bruit. Elle est à toi.',
+    clumsy: 'Tiens, l’ébréchée. Tu as tout fait tomber deux fois. C’est le plus beau raffut de l’année.',
+    mixed: 'Tiens, l’ébréchée. Et mes petits pains sont restés dans sa chambre. Tant mieux. Il aura faim.',
+  },
+  farewell: {
+    doux: ['Mon réveil, tu disais. Je ne lui ai jamais dit merci. On ne dit pas merci à un réveil.', 'peine'],
+    franc: ['Qui siffle ? {N}. Il sifflait. Voilà. J’avais dit « bouilloire ». J’ai honte.', 'joie'],
+    tait: ['Tes trois notes, tout à l’heure. C’était son air. Tu le sifflais juste, c’est pour ça que je n’ai pas compris.', 'peine'],
+  },
+  end: ['Ne dis rien à Gôra par ma faute. Va manger son œuf. Demain, à l’aube, je siffle. Faux. Et après, je dors.', 'joie'],
+}

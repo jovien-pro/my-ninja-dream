@@ -1,0 +1,550 @@
+/* Feuille d’escouade */
+#adventure .advNav .advBtn {
+  font-size: clamp(15px, 2.1vw, 18px);
+  white-space: nowrap;
+  padding-inline: 6px;
+}
+.teamName,
+.formations,
+.teamLine,
+.teamCast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.teamName label {
+  color: #833313;
+  font: 20px/1 var(--adv-display);
+  text-transform: uppercase;
+}
+#teamName {
+  width: 0;
+  flex: 1;
+  padding: 6px 9px;
+  font: bold 18px var(--adv-text);
+  background: #fff4d9;
+  color: #16192a;
+  border: 0;
+  border-bottom: 2px solid #c48650;
+}
+.teamCast {
+  margin: 13px 0 17px;
+  align-items: stretch;
+  gap: 6px;
+}
+.teamCast button {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  background: #141828;
+  color: #fff1d2;
+  text-align: left;
+  font: 500 14px/1.1 var(--adv-text);
+  border: none;
+  clip-path: polygon(5% 2%, 100% 0, 95% 100%, 0 98%);
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.face {
+  display: block;
+  aspect-ratio: 1;
+  background: center/300% auto no-repeat url(./adventure/equipe.webp);
+}
+.face.kaede {
+  background-position: 0 40%;
+}
+.face.rino {
+  background-position: 50% 40%;
+}
+.face.takeru {
+  background-position: 100% 40%;
+}
+.teamCast .face {
+  width: 100%;
+  aspect-ratio: 1.55;
+}
+.teamCast span {
+  display: block;
+  padding: 6px 12px 10px 9%;
+}
+.teamCast em {
+  font: 700 14px/1.35 var(--adv-text);
+  color: #ffb947;
+}
+.teamCast b,
+.teamLine strong {
+  font: 22px/1 var(--adv-display);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.teamCast button[aria-pressed='true'] {
+  color: #19192b;
+  background: linear-gradient(145deg, #ffe790 35%, #ff8b27);
+  transform: scale(1.035) rotate(-1deg);
+  z-index: 1;
+}
+.teamCast button[aria-pressed='true'] em {
+  color: #a51d10;
+}
+.teamCast button:focus-visible,
+.teamCast button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.13);
+}
+.teamLine {
+  margin: 14px 0;
+  padding: 7px;
+  color: #151a28;
+  background: linear-gradient(105deg, #eda7406e, transparent);
+}
+.teamLine .face {
+  flex: 0 0 70px;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.teamLine strong {
+  color: #9d271c;
+}
+#adventure .formations .advBtn {
+  flex: 1;
+  padding: 9px 5px;
+  font-size: 19px;
+  min-height: 40px;
+}
+.advBody:has(.teamCast) .advFoot {
+  margin-bottom: 18px;
+}
+.advBody .journeyPages {
+  margin: 9px 0 12px;
+  justify-content: space-between;
+}
+.journeyPages .advBtn {
+  font-size: 18px;
+}
+#hud #supportCall {
+  pointer-events: auto;
+  position: absolute;
+  top: calc(var(--pad) + 127px);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 0;
+  background: #121c31e8;
+  color: #fff5da;
+  font: 17px/1 var(--adv-display);
+  text-transform: uppercase;
+  border: none;
+  box-shadow: 0 2px 0 #e09743;
+  transform: skew(-5deg);
+}
+#supportCall .face {
+  width: 39px;
+}
+#supportCall b {
+  font: bold 12px var(--adv-text);
+  color: #ffce72;
+}
+#supportCall.rest .face {
+  filter: saturate(0.25);
+}
+#hud #supportCall[hidden],
+.inauguration #hud #supportCall,
+#hud.portrait #supportCall,
+body.inWorkshop #hud {
+  display: none !important;
+}
+.touch #hud #supportCall {
+  right: calc(var(--safe-right) + 12px);
+  top: calc(var(--safe-top) + 95px);
+}
+.touch #supportCall .face {
+  width: 36px;
+}
+.touch #supportCall span {
+  display: none;
+}
+/* Caméra de proximité. Le monde et la simulation restent dans la même scène. */
+#workshop3D {
+  z-index: 55;
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #fff4da;
+  font: 500 16px/1.24 var(--adv-text);
+  background: linear-gradient(#050f2545, transparent 25%, transparent 77%, #070d217d);
+  pointer-events: auto;
+}
+#workshop3D[hidden] {
+  display: none;
+}
+.wsBrief {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: max(2%, env(safe-area-inset-top));
+  width: min(73vw, 610px);
+  text-align: center;
+  text-wrap: balance;
+  isolation: isolate;
+  padding: 12px 14px;
+  text-shadow: 0 2px 4px #0e0a1a;
+}
+.wsBrief::before {
+  content: '';
+  position: absolute;
+  inset: -4% -4%;
+  mask: var(--adv-brush) center/100% 100% no-repeat;
+  background: linear-gradient(98deg, #0d1327e9, #171c29f0 70%, #142646ce);
+  z-index: -1;
+}
+.wsBrief strong {
+  font: 24px/1 var(--adv-display);
+  color: #ffb546;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 5px;
+}
+.wsBrief small {
+  display: block;
+  letter-spacing: 0.08em;
+  color: #ffdc94;
+  font: 700 14px/1.2 var(--adv-text);
+  margin-top: 4px;
+}
+.wsBrief meter {
+  display: block;
+  vertical-align: middle;
+  width: 60%;
+  height: 12px;
+  margin: 4px auto 0;
+}
+.wsBrief meter[hidden] {
+  display: none;
+}
+.wsBrief meter::-webkit-meter-inner-element {
+  display: block;
+}
+.wsBrief meter::-webkit-meter-bar {
+  background: #151426;
+  border: 1px solid #ffdc94;
+  height: 8px;
+}
+.wsBrief meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #23dad4, #ffdf71 58%, #ff7338);
+}
+#workshop3D button {
+  border: 0;
+  font: 22px/1 var(--adv-display);
+  text-transform: uppercase;
+  color: #121c34;
+  touch-action: none;
+  cursor: pointer;
+}
+#workshop3D .wsExit {
+  position: absolute;
+  right: max(3%, env(safe-area-inset-right));
+  top: max(4%, env(safe-area-inset-top));
+  min-width: 46px;
+  height: 43px;
+  padding: 6px 12px;
+  color: #fff4da;
+  background: #10182bdc;
+  clip-path: polygon(9% 0, 100% 2%, 93% 96%, 0 100%);
+}
+.wsAct,
+.wsStick {
+  position: absolute;
+  bottom: max(6%, env(safe-area-inset-bottom));
+  width: clamp(88px, 16vmin, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.wsStick {
+  left: max(4%, env(safe-area-inset-left));
+  background: radial-gradient(circle, #fff1ce2b 39%, #0f152e99 40%, #1d224588 67%, #ffedc68f 68%, transparent 71%);
+  border: 2px solid #0e1434;
+  touch-action: none;
+}
+.wsStick i {
+  display: block;
+  background: #fff0cddd;
+  box-shadow:
+    0 3px 4px #1e0e1abe,
+    inset 0 0 0 4px #faad4d;
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+}
+.wsAct {
+  right: max(4%, env(safe-area-inset-right));
+  background: radial-gradient(circle at 30% 20%, #fff5b0, #ff9828 60%, #d94418);
+  box-shadow:
+    0 3px 0 4px #291726,
+    inset 0 0 0 4px #ffe2a7,
+    inset 0 0 0 8px #ea5815;
+}
+.wsAct.pressed {
+  scale: 0.94;
+  filter: brightness(1.18);
+}
+.wsHint {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0e142add;
+  padding: 6px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  text-wrap: balance;
+}
+.touch .wsHint,
+.wsStory .wsStick {
+  display: none;
+}
+#workshop3D.wsStory {
+  background: linear-gradient(to bottom, #0d1327 0 4%, transparent 4.1% 67%, #070d21cf 84%, #080d21);
+}
+.wsStory .wsBrief {
+  width: min(64vw, 730px);
+  left: 7%;
+  transform: none;
+  top: auto;
+  bottom: 5%;
+  text-align: left;
+  font-size: clamp(17px, 2.1vw, 24px);
+  padding: 12px;
+  text-wrap: pretty;
+}
+.wsStory .wsBrief::before {
+  display: none;
+}
+.wsStory .wsBrief strong {
+  font-size: clamp(29px, 3vw, 44px);
+  transform: rotate(-1.3deg);
+  margin-bottom: 10px;
+}
+.wsStory .wsHint {
+  left: auto;
+  right: 6%;
+  bottom: 1%;
+  transform: none;
+  padding: 2px 8px;
+}
+.wsStory .wsAct {
+  border-radius: 0;
+  height: 54px;
+  aspect-ratio: auto;
+  mask: var(--adv-brush) center/100% 100% no-repeat;
+  box-shadow: none;
+}
+@media (max-width: 680px) {
+  #adventure .advNav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #adventure .advNav .advBtn {
+    font-size: 16px;
+    padding: 7px 3px;
+  }
+  .teamCast b {
+    font-size: 18px;
+    display: block;
+  }
+  .teamCast .face {
+    aspect-ratio: 1;
+  }
+  .teamCast span {
+    font-size: 12px;
+    padding-right: 4px;
+  }
+  .teamName {
+    gap: 5px;
+  }
+  .teamName label {
+    font-size: 16px;
+    width: 55px;
+  }
+  #teamName {
+    font-size: 16px;
+  }
+  #adventure .formations .advBtn,
+  .journeyPages .advBtn {
+    font-size: 15px;
+  }
+  .journeyPages {
+    gap: 5px;
+  }
+  .wsStory .wsBrief {
+    left: 5%;
+    bottom: 11%;
+    width: 90%;
+  }
+  .wsStory .wsAct {
+    bottom: 4%;
+  }
+  #workshop3D .wsExit {
+    min-width: 36px;
+    font-size: 18px;
+    padding: 4px 8px;
+  }
+}
+@media (max-height: 520px) {
+  .wsBrief {
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 1.1;
+    width: 74vw;
+  }
+  .wsBrief strong,
+  .wsBrief small {
+    font-size: 13px;
+    margin: 2px 0;
+  }
+  .wsStory .wsBrief {
+    bottom: 3%;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.16;
+  }
+  .wsStory .wsBrief strong {
+    font-size: 23px;
+    margin-bottom: 5px;
+  }
+  .wsHint {
+    bottom: 1%;
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  #workshop3D .wsAct {
+    font-size: 18px;
+  }
+}
+
+#workshop3D.wsModel {
+  cursor: grab;
+  background: linear-gradient(110deg, #0d13276b, transparent 40%, transparent 85%, #080d2173);
+}
+#workshop3D.wsModel:active {
+  cursor: grabbing;
+}
+.wsModel .wsBrief {
+  top: 5%;
+  bottom: auto;
+  left: 4%;
+  width: min(32vw, 350px);
+  font-size: clamp(17px, 1.8vw, 24px);
+  pointer-events: none;
+}
+.wsModel .wsBrief::before {
+  display: block;
+}
+.wsModel .wsBrief strong {
+  font-size: clamp(21px, 2.25vw, 36px);
+}
+.wsModel .wsBrief small {
+  white-space: pre-wrap;
+}
+.touch .wsModel .wsStick {
+  display: block;
+}
+@media (max-aspect-ratio: 1/1) {
+  .wsModel .wsBrief {
+    top: 3%;
+    width: 65vw;
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+  .wsModel .wsBrief strong {
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+  .wsModel .wsBrief small {
+    font-size: 12px;
+  }
+}
+
+/* La boussole et le plan utilisent la même étape, y compris dans l'escalier. */
+#hud #questCompass {
+  position: absolute;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: min(65vw, 570px);
+  width: max-content;
+  padding: 12px 30px;
+  isolation: isolate;
+  color: #fff1d2;
+  text-align: left;
+  font: 700 17px/1.14 var(--adv-text);
+}
+#questCompass::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4%;
+  z-index: -1;
+  background: linear-gradient(95deg, #101728f5, #202038ee 78%, #243051ea);
+  mask: var(--adv-brush) center/100% 100% no-repeat;
+}
+#questCompass b {
+  color: #ffc05b;
+  font: 24px/1.08 var(--adv-display);
+  text-transform: uppercase;
+}
+#hud #questCompass small {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#questCompass i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #ffc766;
+  color: #ffd47e;
+  font: bold 28px/1 system-ui;
+  border-radius: 50%;
+}
+#roomHud:has(#roomTalk:not([hidden])) #questCompass {
+  bottom: 135px;
+}
+@media (max-width: 780px), (max-height: 520px) {
+  #hud #questCompass {
+    padding: 8px 14px;
+    max-width: 58vw;
+    gap: 9px;
+    left: 54%;
+  }
+  #questCompass b {
+    font-size: 18px;
+  }
+  #hud #questCompass small {
+    font-size: 12px;
+  }
+  #questCompass i {
+    width: 27px;
+    height: 27px;
+    font-size: 20px;
+  }
+  #roomHud:has(#roomTalk:not([hidden])) #questCompass {
+    bottom: 90px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #hud #questCompass {
+    left: 50%;
+    bottom: 22%;
+    max-width: 90vw;
+  }
+}

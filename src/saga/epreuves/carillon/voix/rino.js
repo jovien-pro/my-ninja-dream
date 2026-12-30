@@ -1,0 +1,37 @@
+// Rinô. Looks at hands and shoes before faces, never sorry to be right.
+// Wants to know whose the second spoon is. Will not say why it matters to her.
+export default {
+  arrive: 'Il boite, votre son.',
+  veut: 'Trois notes au loin, c’était vous ? On a suivi. Mal chaussés, mais suivi.',
+  cuilleres: 'Deux cuillères, un seul œuf. Et votre main tremble.',
+  toc: [['mate', 'Votre main est dessus depuis le début. Elle est toute rouge.', 'doute'], ['mamie', 'J’ai les mains rouges. C’est de famille.', 'peur']],
+  echange: 'Je les ai rangées par usure. C’est comme ça qu’on range des bandages.',
+  deux: 'Les deux lentes sont pour moi. Tu cries leur nom, je tire. Pas avant. Je ne devine que les fièvres.',
+  voix: 'Je me mets là, je vois tes mains. Ta voix, elle, devra marcher. Crie plus tôt.',
+  net: { flatter: 'Des mains pareilles, on devrait les assurer.', juste: 'Ça tire juste, et ça ne se plaint pas.', gronder: 'Elle regarde mes chaussures, pas les cloches.' },
+  effets: { flatter: ['Je le savais. Mais continue, je tire mieux.', 'joie'], juste: ['Je me plains après. J’ai un carnet.', 'ruse'], gronder: ['Ton lacet gauche est mort. Je préfère te le dire avant la mesure.', 'colère'] },
+  secret: {
+    avant: [['mate', 'Chez moi, ma mère met une assiette de trop.', 'calme'], ['mamie', 'Une habitude ?'], ['mate', 'C’est le mot qu’elle emploie.', 'peine']],
+    ask: 'Toi, tu lui demanderais pour qui ?',
+    net: { flatter: 'Toi, tu sauras le demander.', juste: 'Une fois. Pas deux.', gronder: 'Occupe-toi de tes cordes.' },
+    effets: { flatter: ['Je sais recoudre. Demander, j’apprends.', 'doute'], juste: ['J’ai déjà eu ma fois. Elle a cassé l’assiette.', 'peine'], gronder: ['Je m’en occupe. Regarde mes mains, elles vont très bien.', 'colère'] },
+    halte: [['mamie', 'La cuillère de trop, c’est Célestin. Il tirait les cordes.', 'peine'], ['mamie', 'On m’applaudissait, moi. Je n’ai jamais dit que c’était lui.', 'peine'], ['mate', 'Donnez votre main. Non, l’autre. Celle qui tremble.', 'calme', 'donne']],
+  },
+  suivre: 'J’ouvre la piste. Regarde ma main : ta cloche tombe avec la mienne.',
+  hop: ['Là !', 'À gauche !', 'Suis !', 'Vite !'],
+  feinte: ['J’avais une écharde. Et toi, tu tires sur tout ce qui bouge.', 'ruse'],
+  feinteBon: ['Tu as regardé ma main, pas mon visage. Tu apprends.', 'joie'],
+  fin: { bon: ['Je te suivrais dans la brume. Je l’ai déjà fait, tu me diras.', 'joie', 'rire'], froid: ['Bon. Je soigne les entorses. Pas les caractères.', 'colère', 'non'] },
+  retour: {
+    flatter: ['Avec des mains assurées, j’ai le droit d’en faire trop.', 'joie'],
+    juste: ['Je te compte les trois derniers temps, comme pour remettre une épaule. Après « un », tu tapes.', 'calme'],
+    gronder: ['Je tirerai quand j’aurai fini de regarder tes chaussures. Compte long.', 'ruse'],
+  },
+  eclos: [['mate', 'Deux pattes, un bec, rien de cassé. Il lui faut des chaussures.', 'joie']],
+  salut: ['On ne m’applaudit jamais, d’habitude. On me dit « aïe ».', 'joie'],
+  oui: ['Je l’ai !', 'Vu !', 'Je tire !', 'Ça part !', 'Tiens bon !'],
+  cri: ['Je t’ai compris !', 'Garde ton souffle !', 'Tu vas te casser la voix !'],
+  boude: ['Redis-le en me regardant.', 'Je refais mon bandage.', 'J’ai une écharde.'],
+  emballe: ['Une de plus, c’est prudent !', 'Elle était prête, celle-là !', 'Je prends de l’avance !'],
+  part: 'Rinô pose les cordes et refait tous ses bandages. Tous. On s’excuse, et on reprend.',
+}

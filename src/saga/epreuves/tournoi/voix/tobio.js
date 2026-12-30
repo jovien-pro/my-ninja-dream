@@ -1,0 +1,77 @@
+// Eleven years old, lies for sport, with very precise figures. Wants somebody of his
+// own in the front row tonight. Hides that he has never won here, not once. Something
+// true and impossible is about to sit on his foot.
+export default {
+  open: [['J’ai gagné ici quarante-trois fois et demie. La demie, c’était contre un chameau.', 'ruse'], ['C’est un lion. Je l’ai nourri ce matin. Il m’a rendu la monnaie.', 'ruse']],
+  talks: [
+    {
+      text: 'Mon record, ici, c’est mille sept cent douze. Et toi ?', mood: 'ruse',
+      calme: ['Zéro. Je commence.', 'Zéro ? T’as le droit de dire ça ? Comme ça ? Tout haut ?', 'doute'],
+      vexe: ['Mille sept cent treize.', 'Eh ! C’est moi qui mens, ici ! Chacun son métier !', 'colère'],
+      flatte: ['Mille sept cent douze ? Raconte.', 'Y avait du vent, j’avais qu’un bras, et une autruche arbitrait. Tu me crois ?', 'joie'],
+    },
+    {
+      text: 'Celui-là, je l’ai perdu exprès. Exprès à quatre-vingt-dix pour cent.', mood: 'ruse',
+      calme: ['Et les dix qui restent ?', 'Les dix, c’est le soleil. Il m’en veut depuis l’été.', 'doute'],
+      vexe: ['Ta voix monte quand tu mens.', 'Elle monte parce que j’ai onze ans ! Tout monte !', 'colère'],
+      flatte: ['Même perdu, c’était beau.', 'Beau comment ? Beau comme un champion, ou beau comme un chameau ?', 'joie'],
+    },
+    {
+      text: 'Ce soir, au concours, y aura deux mille personnes. J’en connais zéro.', mood: 'peine',
+      calme: ['Je serai devant.', 'Devant au milieu ? Faut être au milieu. Sinon je verrai pas que t’es là.', 'joie'],
+      vexe: ['Deux mille ? Tu veux dire douze.', 'Onze. Dix, si ma sœur vient pas.', 'peine'],
+      flatte: ['Elles rentreront en parlant de toi.', 'Pour dire que c’était vrai, ou pour dire que c’était bien ?', 'doute'],
+    },
+  ],
+  tone: {
+    calme: ['Tu dis que des trucs vrais. C’est bizarre. On s’habitue.', 'calme'],
+    vexe: ['Trois fois, tu m’as pas cru. T’avais raison trois fois. C’est pas une raison.', 'colère'],
+    flatte: ['Tu me crois à chaque fois. C’est dur, de mentir à quelqu’un qui croit.', 'peine'],
+  },
+  recall: {
+    vu: ['Tu m’as vu tricher. Normal. J’avais ralenti, pour les spectateurs.', 'ruse'],
+    aveugle: ['J’ai triché zéro fois. Tu remarques rien ? Quand je dis zéro ?', 'ruse'],
+    tort: ['T’as dit que je trichais, et là, c’était faux. D’habitude, quand on me croit pas, on a raison.', 'peine'],
+    montre: ['T’as montré {chose} à tout le monde. Ce soir, dans ma version, ça fera cent mètres.', 'colère'],
+  },
+  claim: { anneaux: 'La moitié ment ? C’est ma famille !', lanternes: 'Souffler ? Une fois, j’ai éteint un volcan. De face.', bras: 'Une blague ? J’en ai huit cent six. Attends, je trie.' },
+  tease: ['Raté de douze centimètres ! Et trois !', 'Mon oncle a perdu un genou, comme ça.', 'Même l’autruche a fermé les yeux.'],
+  grudge: ['Moi, je l’ai fait avec les pieds. En dormant.', 'Ça compte que la moitié. C’est la loi du mardi.', 'Pas mal. Deux sur neuf cents.', 'T’as appris où ? C’est pas pour moi. C’est pour un chameau.'],
+  gloat: ['Deux cent quatorzième fois de suite !', 'Je l’ai fait ! Pour de vrai ! Vous avez vu ?', 'Et ça, c’est vrai. C’est ça qui est fou.'],
+  excuse: ['Un moustique. Gros comme une chèvre.', 'J’ai onze kilos d’eau dans chaque bras.', 'J’ai visé hier.', 'Mon bras est resté au puits.'],
+  slipped: ['Pouf. C’est de la magie. Cherche pas.', 'Je t’expliquerai. Enfin, je t’expliquerai autre chose.'],
+  wrong: [['Là, je mentais pas ! C’est la première fois de la semaine !', 'peine'], ['J’ai rien fait ! Et c’est vrai ! Comment on prouve ça ?', 'peur']],
+  slow: ['J’ai vu un cactus plus rapide. Il allait loin.', 'Y a une caravane qui est passée. Deux fois.'],
+  got: {
+    anneaux: [['C’est pas une canne. C’est une moustache d’autruche.', 'ruse'], ['Bon, c’est une canne. À mon oncle. Il pêche. Dans le désert.', 'doute']],
+    lanternes: [['La ficelle, c’est pour pas que la lune parte.', 'ruse'], ['Elle fait neuf mille mètres. Tu vois que le bout.', 'ruse']],
+    bras: [['C’est un os de dragon. Carré.', 'ruse'], ['C’est une brique. Voilà. J’ai plus d’idées.', 'peine']],
+  },
+  proof: { montre: ['Pas tout de suite ! J’ai pas encore trouvé quoi dire !', 'peur'], rend: ['Tu racontes pas ? Tu peux, hein. Mais change les chiffres.', 'doute'], garde: ['Garde, j’en ai quatre cents. Rends-la. J’en ai une.', 'peine'] },
+  quits: ['Attends. J’allais tricher. Tu m’avais rendu {chose} sans rien dire, alors je dis un truc vrai. Ça fait bizarre.', 'peine'],
+  filch: ['C’est {chose} ! Ça, personne va le croire, et c’est vrai !', 'colère'],
+  swap: {
+    offer: ['Je mène de six cents points. Allez, on échange. J’ai bon cœur.', 'ruse'],
+    lu: [['Six cents, c’est en comptant ceux d’avant ma naissance.', 'ruse'], ['Ah ouais, je mène ! Mais alors, je disais vrai ? Depuis quand ?', 'joie']],
+    cede: [['Tu me donnes le plus gros ? Pourquoi ? Qu’est-ce que t’as cassé ?', 'doute'], ['Attends, non ! Pour une fois que c’était vrai !', 'peur']],
+    bluffe: ['Six cents. Cinq cents. Quatre cents… Arrête, je descends !', 'peur'],
+  },
+  crow: ['J’ai gagné ! Pour de vrai ! Quelqu’un l’écrit ? Moi, on me croira pas !', 'Encore ! Ça fait deux ! Deux pour de vrai !'],
+  sore: [['J’ai gagné. Non. Ça marche pas, là, hein ?', 'doute'], ['Deux à zéro. Ce soir, je dirai deux à deux.', 'ruse'], ['J’ai perdu. Tiens. Ça sonne juste, quand je le dis.', 'peine']],
+  poli: ['« Tu joues super bien. »', '« Tu veux de l’eau ? »', '« Prends mon tour. »', '« T’as un beau nez. »'],
+  rude: ['« Tu sens le chameau. »', '« Bouge, c’est mon ombre. »', '« J’ai vu des puits plus vifs. »', '« Retourne dans ton sable. »'],
+  jokes: [
+    { text: 'C’est un chameau qui vide un puits. Le puits dit : « Et moi ? » Le chameau dit : « T’étais très bon. »', stay: 'Penser à une dune. Vide.', lose: ['Plaindre le puits.', 'Faire la voix du chameau.'] },
+    { text: 'Mon cousin a menti si fort qu’il a dû déménager dans son histoire. Il écrit, des fois.', stay: 'Compter des grains de sable.', lose: ['Se demander ce qu’il écrit.', 'Imaginer le loyer.'] },
+    { text: 'Une autruche met la tête dans le sable. Une taupe lui dit : « Fermez, ça fait courant d’air ! »', stay: 'Penser à la soif.', lose: ['Se mettre à la place de la taupe.', 'Regarder par terre.'] },
+  ],
+  laughed: [['Tu ris ! Ça vaut cent points ! Dans ma tête !', 'joie'], ['Deux cents points ! Je vais devoir emprunter !', 'joie']],
+  straight: [['Rien ? Je la refais avec une autruche ?', 'doute'], ['Attends. Elle marche mieux avec du vent.', 'peine']],
+  cracked: ['Ah ah ah ! Stop ! J’ai mal à tous les côtés !', 'joie'], stony: ['Je la connais. Dans la mienne, y en avait six cents.', 'calme'],
+  stake: { what: 'son meilleur mensonge', say: ['Je mets mon meilleur mensonge. Celui de ce soir. Tu gagnes, tu l’entends en premier.', 'colère'], paid: ['Je te le dis à l’oreille. Non. Ce soir. Viens devant. Viens vraiment, hein.', 'peine'] },
+  recount: ['Recomptez ! En chameaux !', 'colère'],
+  foot: ['Y a un canard assis sur mon pied. Un vrai. Personne va me croire.', 'joie'],
+  gift: { garde: ['Je vais le raconter tel quel. Sans rien changer. Ça sera mon pire mensonge.', 'joie'], partage: ['Les jours où je l’ai pas, je dirai que j’en ai neuf.', 'ruse'] },
+  end: { doux: ['J’avais jamais fait de finale. Voilà. Ça aussi, c’est vrai.', 'joie'], dur: ['Je raconterai que t’as triché. Avec des détails.', 'colère'] },
+  gagne: [['J’ai gagné une fois. Une. C’est tout petit, comme chiffre. C’est super.', 'joie'], ['Tu leur diras, hein ? Toi, on te croit.', 'doute']],
+}

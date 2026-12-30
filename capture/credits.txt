@@ -1,0 +1,35 @@
+MOTION CAPTURE CREDITS
+
+Carnegie Mellon University, CMU Graphics Lab Motion Capture Database
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+BVH conversion by Bruce Hahne (cgspeed.com), 2010.
+Locomotion clips 35_03, 09_06, 16_03, 127_21 and 127_26.
+Combat clips 13_17, 143_23, 135_04, 135_07, 135_11 and 143_24.
+https://mocap.cs.cmu.edu/
+https://github.com/una-dinosauria/cmu-mocap/blob/master/READMEFIRST.txt
+CMU data may be used in games. Do not resell the motion data itself.
+
+HOLD — Humanoid Omniskill Loco-manipulation Dataset (2026)
+RAI Institute and Boston Dynamics. Jonathan Foster performed
+sprint_full_room_006, post-processed by the HOLD team.
+https://github.com/rai-opensource/hold
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+See HOLD-LICENSE.txt.
+
+PARC (2025) by Michael Xu, Yi Shi, KangKang Yin and Xue Bin Peng
+Initial climbing_up_down_terrain 001/002 and run_jump_gap 001/003/005.
+https://huggingface.co/datasets/mxucg/PARC
+MIT. Copyright (c) 2025 Michael Xu.
+See PARC-LICENSE.txt for the MIT and repository BSD notices.
+
+hhtools Parkour Mocap by YaojieShen, PKO015 take 08, clip 139.
+https://huggingface.co/datasets/YaojieShen/hhtools_parkour_mocap
+Joint hierarchy and rest offsets adapted from human-humanoid-tools.
+Copyright 2026 hhtools contributors
+https://github.com/Roboparty/human-humanoid-tools
+Apache License 2.0. See HHTOOLS-LICENSE.txt.
+
+Selected clips were trimmed, filtered, reoriented, retargeted and
+resampled for the game. Locomotion cycles were looped.
+Provided without warranties. No endorsement is implied.

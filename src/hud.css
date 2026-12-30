@@ -1,0 +1,3442 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #1d211e;
+  --gold: #e9cea1;
+  --white: #fff5da;
+  --red: #af341f;
+  --pad: clamp(19px, 3vw, 56px);
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+  font:
+    15px 'Avenir Next',
+    'Segoe UI',
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#view {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+}
+button {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#hud {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #06132147, transparent 15%, transparent 84%, #05090945);
+  text-shadow: 0 1px 5px #140b00;
+}
+#hud button {
+  pointer-events: auto;
+}
+#location,
+#actions,
+#chakra,
+#skills,
+#mobility {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+#location {
+  left: var(--pad);
+  top: calc(var(--pad) * 0.74);
+  gap: 12px;
+}
+#location svg {
+  width: 53px;
+  filter: drop-shadow(0 2px 4px #15120075);
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 37px/1 Georgia,
+    serif;
+  margin: 0;
+}
+h1 {
+  letter-spacing: 0.02em;
+}
+#district,
+.label,
+small {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+#district {
+  display: block;
+  margin-top: 6px;
+}
+#actions {
+  top: calc(var(--pad) * 0.94);
+  right: var(--pad);
+  gap: 24px;
+}
+#actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #000b;
+}
+kbd {
+  display: inline-block;
+  font:
+    600 12px/21px 'Avenir Next',
+    sans-serif;
+  padding: 0 6px;
+  border: 1px solid #fff3d4d1;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px #10141254;
+  background: #15273360;
+}
+#actions button:hover kbd {
+  background: var(--white);
+  color: var(--ink);
+  text-shadow: none;
+}
+#chakra {
+  left: var(--pad);
+  bottom: var(--pad);
+  filter: drop-shadow(0 2px 4px #0009);
+}
+#chakra svg {
+  width: 62px;
+  position: relative;
+  z-index: 2;
+}
+.gauge {
+  width: clamp(150px, 15vw, 285px);
+  margin-left: -7px;
+}
+.label {
+  padding: 0 6px 6px 13px;
+  font-size: 11px;
+  line-height: 1;
+}
+.label strong {
+  float: right;
+  letter-spacing: 0.05em;
+}
+.track {
+  background: #12191bec;
+  border: 1px solid #e8c994bd;
+  height: 13px;
+  padding: 2px;
+  transform: skew(-22deg);
+}
+#level {
+  height: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 1.5px), #082f3a91 calc(20% - 1.5px) 20%),
+    linear-gradient(#c9ffff, #48d2f3 44%, #237bb6);
+  box-shadow: 0 0 8px #15b4e975;
+  transform-origin: left;
+}
+#mobility {
+  left: 50%;
+  transform: translateX(-50%);
+  top: clamp(12px, 1.35vw, 25px);
+  gap: 16px;
+}
+#skills {
+  right: var(--pad);
+  bottom: max(23px, var(--pad));
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+#hotbar {
+  display: flex;
+  gap: clamp(9px, 1.05vw, 18px);
+}
+:is(#hotbar, #mobility) button {
+  width: clamp(52px, 4.65vw, 76px);
+  filter: drop-shadow(1px 2px 4px #0009);
+  position: relative;
+  transition: transform 0.16s;
+}
+#mobility button {
+  width: clamp(44px, 3.65vw, 61px);
+}
+:is(#hotbar, #mobility) button:hover {
+  transform: translateY(-3px);
+}
+:is(#hotbar, #mobility) button:active {
+  transform: scale(0.92);
+}
+:is(#hotbar, #mobility) svg {
+  display: block;
+  width: 100%;
+}
+:is(#hotbar, #mobility) .empty svg {
+  filter: saturate(0.35) brightness(0.65);
+}
+:is(#hotbar, #mobility) kbd {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -9px;
+  color: #151c20;
+  background: #fff2cf;
+  box-shadow: 0 1px 4px #120e0b;
+  line-height: 18px;
+  min-width: 21px;
+}
+#hotbar .equipped::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid #ffd47e;
+  box-shadow: 0 0 8px #ffae46cc;
+}
+#hotbar .equipped kbd {
+  background: #ffc062;
+  border-color: #ffe5aa;
+}
+.skillBar {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+  position: relative;
+  isolation: isolate;
+}
+.skillBar::before {
+  content: '';
+  position: absolute;
+  inset: 0 -16px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, #1117149e 8%, #0c171bc7 92%, transparent);
+}
+.skillBar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    bold clamp(15px, 1.3vw, 20px)/1.1 Georgia,
+    serif;
+  text-shadow: 0 1px 4px #160e0a;
+  text-align: right;
+  max-width: 15em;
+}
+.skillBar button:hover {
+  color: #ffcd74;
+}
+#openArts {
+  color: #ffe5ac;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  font: 700 10px/1.2 sans-serif;
+}
+.skillBar button b {
+  font: bold 11px/1.25 sans-serif;
+}
+#combo {
+  padding: 0 5px 6px 25px;
+  font:
+    italic bold 20px/1 Georgia,
+    serif;
+  color: #fff1cd;
+  text-shadow:
+    0 1px 2px #351609,
+    0 0 7px #130903;
+  transform-origin: right center;
+}
+#combo strong {
+  font-size: 34px;
+  color: #ffce65;
+}
+#combo i {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffc579, #fff5d5);
+  transform-origin: right;
+  margin-top: 3px;
+  box-shadow: 0 1px 3px #371604;
+}
+#toast {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 40px;
+  background: linear-gradient(90deg, transparent, #141511cb 22% 78%, transparent);
+  font: 18px Georgia;
+  white-space: nowrap;
+}
+#loading,
+#menu {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+.gameLogo {
+  display: block;
+  flex: none;
+  aspect-ratio: 2.4;
+  background: url(./adventure/my-ninja-dream.webp) center/contain no-repeat;
+  filter: drop-shadow(0 2px 2px #05081866);
+}
+.gameLogo > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}
+#location .gameLogo {
+  width: min(140px, 30vw);
+}
+#location.opening > :not(.gameLogo),
+#location:not(.opening) .gameLogo {
+  display: none;
+}
+#loading {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, #283940, #101620 80%);
+}
+#loading .gameLogo {
+  width: min(480px, 78vw, 115dvh);
+  transform: rotate(-4deg);
+  margin-bottom: 12px;
+}
+#menu header .gameLogo {
+  width: clamp(94px, 16vw, 142px);
+  margin: 0;
+}
+small {
+  display: block;
+  color: var(--gold);
+  font-family: sans-serif;
+  margin: 19px 0;
+}
+#menu {
+  background: #0f1519ae;
+  backdrop-filter: blur(11px);
+  place-items: center;
+  overflow: auto;
+  display: flex;
+  padding: 18px;
+}
+article {
+  width: min(865px, 100%);
+  margin: auto;
+  background: linear-gradient(110deg, #1e272bee, #111a1bed);
+  box-shadow: 0 25px 110px #0008;
+  outline: 1px solid #d5b68670;
+  outline-offset: -7px;
+  padding: 25px 34px;
+}
+header,
+footer,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+header svg {
+  width: 42px;
+}
+h2 {
+  font-size: 30px;
+  margin-left: -13px;
+}
+nav {
+  margin-left: auto;
+}
+#resume {
+  font: 30px Georgia;
+}
+#menu button {
+  transition: color 0.16s;
+}
+#menu button:hover,
+nav button.active {
+  color: #ffc274;
+}
+nav button.active {
+  box-shadow: 0 1px currentColor;
+}
+main {
+  border-block: 1px solid #ebc38245;
+  display: grid;
+  gap: 34px;
+  margin: 16px 0 22px;
+  padding: 22px 0;
+}
+#mapPane {
+  grid-template-columns: 1.55fr 1fr;
+}
+#map {
+  position: relative;
+  align-self: center;
+}
+#paper {
+  width: 100%;
+  display: block;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--red);
+  width: 29px;
+  height: 29px;
+  color: var(--white);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #ffefc0,
+    0 1px 5px #000;
+  font: bold 16px Georgia;
+}
+#menu .pin:hover {
+  background: #402318;
+}
+h3 {
+  font-size: 24px;
+  color: var(--gold);
+  margin: 7px 0 14px;
+}
+#places button {
+  display: flex;
+  width: 100%;
+  gap: 15px;
+  padding: 7px 0;
+  border-bottom: 1px solid #eed39b33;
+  text-align: left;
+  align-items: center;
+}
+#places b {
+  color: #f4986d;
+  font: italic 19px Georgia;
+}
+#helpPane {
+  grid-template-columns: 1fr 1fr;
+  padding-block: 28px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  line-height: 2.35;
+}
+dd {
+  text-align: right;
+  margin: 0;
+  color: #ffdd9e;
+}
+p {
+  color: #d5d4cb;
+  line-height: 1.56;
+  font-size: 14px;
+}
+#score {
+  font-weight: 600;
+  color: var(--gold);
+}
+footer button {
+  font-weight: 500;
+  font-size: 14px;
+}
+#back {
+  margin-left: auto;
+  background: #a6331e;
+  padding: 9px 18px;
+}
+@media (max-width: 850px) {
+  #location,
+  #chakra {
+    transform: scale(0.82);
+    transform-origin: left center;
+  }
+  #skills,
+  #actions {
+    transform: scale(0.84);
+    transform-origin: right center;
+  }
+  #mapPane,
+  #helpPane {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  article {
+    font-size: 13px;
+    padding: 22px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+@media (max-width: 660px) {
+  #district {
+    max-width: 145px;
+  }
+  #actions {
+    top: 14px;
+    flex-direction: column;
+    align-items: end;
+    gap: 10px;
+  }
+  #mapPane,
+  #helpPane {
+    grid-template-columns: 1fr;
+  }
+  header {
+    gap: 14px;
+  }
+}
+
+/* Keep the conversation and challenge as two independent controls. */
+#meetStrip {
+  position: absolute;
+  bottom: max(14px, var(--pad) * 0.66);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  max-width: min(568px, calc(100vw - 24px));
+  padding: 6px 12px 6px 16px;
+  border-block: 1px solid #f8d49db8;
+  background: linear-gradient(105deg, #0d191edc, #102126f5 68%, #151a1fee);
+  box-shadow: 0 3px 14px #0004;
+}
+body:has(#menu:not([hidden])) #meetStrip { display: none }
+#hud:not(.meeting) #meetStrip,
+#hud.meeting #bladeKeys {
+  display: none;
+}
+#encounter {
+  padding: 6px 0;
+  color: var(--white);
+  text-align: left;
+  text-shadow: 0 2px 4px #000b;
+  min-width: 0;
+}
+#hud.talking #meetStrip {
+  max-width: min(684px, calc(100vw - 24px));
+}
+#encounter.speaking {
+  width: 530px;
+}
+.speakerLine,
+.talkKey,
+.residentName,
+#challenge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.speakerLine svg {
+  color: #ffce8b;
+  width: 18px;
+  flex: none;
+}
+#speaker {
+  font:
+    20px/1.1 Georgia,
+    serif;
+  color: #ffda9d;
+  overflow-wrap: anywhere;
+}
+#speakerRole {
+  font-size: 12px;
+  color: #ebdcc3;
+  margin-left: 4px;
+}
+.talkKey,
+#challenge {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: auto;
+  padding-left: 10px;
+}
+#challenge {
+  background: #972e20;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid #ffbb7866;
+  border-radius: 2px;
+}
+#challenge:hover {
+  background: #bc422a;
+}
+#encounter:hover kbd,
+#challenge:hover kbd,
+#leaveDuel:hover kbd {
+  background: var(--white);
+  color: var(--ink);
+  text-shadow: none;
+}
+#speech:not(:empty) {
+  display: block;
+  margin-top: 6px;
+  font:
+    17px/1.3 Georgia,
+    serif;
+  text-wrap: pretty;
+}
+#hud.meeting #toast {
+  top: 14%;
+  height: fit-content;
+  bottom: auto;
+}
+
+/* Jade callouts identify people, vermilion numbers remain travel buttons. */
+#residents .residentName {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  padding: 4px 8px 4px 6px;
+  background: #193e3d;
+  border: 1px solid #fff0c1;
+  box-shadow: 0 2px 4px #2c130b66;
+  color: #fff3d4;
+  font:
+    14px/1 Georgia,
+    serif;
+  gap: 4px;
+}
+#residents .residentName:is(:hover, :focus-visible) {
+  background: #972e17;
+}
+.residentName svg {
+  width: 14px;
+  color: #f1ce84;
+}
+#places .residentName {
+  margin-left: auto;
+  color: var(--gold);
+  font:
+    italic 15px Georgia,
+    serif;
+}
+#places button:hover .residentName {
+  color: inherit;
+}
+#locations h3 {
+  margin: 3px 0 11px;
+}
+.mapHint,
+#score {
+  margin: 10px 0 0;
+}
+#mapPane {
+  margin-block: 14px;
+  padding-block: 16px;
+}
+#map {
+  container-type: inline-size;
+}
+.pin {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+}
+@container (max-width: 364px) {
+  #pins .pin {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    box-shadow:
+      0 0 0 1px #ffefc0,
+      0 1px 5px #000;
+  }
+}
+@media (min-width: 661px) and (max-height: 640px) {
+  #menu {
+    padding: 8px;
+  }
+  article {
+    padding: 16px 26px;
+  }
+  #mapPane,
+  #helpPane {
+    padding-block: 11px;
+    margin-block: 9px;
+  }
+  #places button {
+    padding-block: 5px;
+  }
+  #map {
+    max-width: min(100%, calc(107vh - 166px));
+    justify-self: center;
+    width: 100%;
+  }
+  #helpPane dl {
+    margin: 5px 0;
+    line-height: 2;
+  }
+}
+.mapHint kbd {
+  line-height: 17px;
+  padding-inline: 4px;
+}
+@media (max-width: 930px) {
+  #speakerRole {
+    display: none;
+  }
+  #speech:not(:empty) {
+    font-size: 15px;
+  }
+  #residents .residentName {
+    font-size: 12px;
+    padding: 4px;
+    gap: 2px;
+  }
+  #residents .residentName svg {
+    width: 11px;
+  }
+  .pin {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  #speaker {
+    font-size: 17px;
+  }
+  #places .residentName {
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #meetStrip {
+    padding: 4px 7px;
+    gap: 8px;
+  }
+  #encounter .speakerLine svg {
+    display: none;
+  }
+  .speakerLine,
+  .talkKey,
+  #challenge {
+    gap: 4px;
+  }
+  .talkKey {
+    padding-left: 0;
+  }
+  #challenge {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 420px) {
+  #residents .residentName {
+    font-size: 11px;
+  }
+  #residents .residentName svg {
+    display: none;
+  }
+  #meetStrip {
+    max-width: calc(100vw - 16px);
+  }
+  #speaker {
+    font-size: 15px;
+  }
+  #speech:not(:empty) {
+    font-size: 14px;
+  }
+}
+
+#hud.talking :is(#mobility, #toast, #chakra, #skills) {
+  display: none;
+}
+
+#hud.portrait :is(#chakra, #skills) {
+  display: none;
+}
+@media (min-width: 661px) and (max-width: 1070px) {
+  #actions {
+    gap: 14px;
+  }
+  #actions button {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+#course {
+  position: absolute;
+  top: calc(clamp(12px, 1.35vw, 25px) + clamp(44px, 3.65vw, 61px) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, transparent, #111f23de 12%, #111f23de 88%, transparent);
+  text-shadow: 0 2px 3px #010817;
+  font-size: 13px;
+}
+#course span {
+  color: #f9bc56;
+  font-size: 18px;
+}
+#course b {
+  color: #f9d088;
+  font-size: 12px;
+}
+#location h1.long {
+  max-width: 29vw;
+  font-size: clamp(16px, 2.4vw, 27px);
+  line-height: 1.04;
+}
+#hud.portrait #openAtlas {
+  display: none;
+}
+@media (max-width: 1210px) {
+  #actions {
+    gap: 12px;
+  }
+  #actions button {
+    font-size: 12px;
+  }
+  #location h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 956px) {
+  #actions button {
+    font-size: 0;
+    gap: 0;
+  }
+  #actions #openAtlas {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #location h1 {
+    font-size: 21px;
+    max-width: 26vw;
+  }
+  #location #district {
+    font-size: 8px;
+    max-width: 25vw;
+  }
+}
+@media (max-width: 648px) {
+  #actions button#togglePortrait {
+    display: none;
+  }
+  #course {
+    top: 85px;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  #location h1,
+  #location h1.long {
+    font-size: 18px;
+    max-width: 34vw;
+  }
+}
+#wardPane {
+  grid-template-columns: 1.55fr 1fr;
+}
+#wardSheet {
+  position: relative;
+  align-self: center;
+}
+#boroughChart {
+  display: block;
+  width: 100%;
+  border-radius: 1px;
+}
+#wardPins .pin {
+  background: #374444;
+  border: 1px solid #fff3c5;
+  font-size: 16px;
+  width: 25px;
+  height: 25px;
+}
+#wardPins .pin.above {
+  margin-top: -22px;
+}
+#wardPins .pin.below {
+  margin-top: 22px;
+}
+#wardPins .pin:is(.above, .below)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: inherit;
+  box-shadow: 0 0 0 1px #fff3c5;
+  border-radius: 2px;
+  pointer-events: none;
+}
+#wardPins .pin.above::after {
+  top: 100%;
+}
+#wardPins .pin.below::after {
+  bottom: 100%;
+}
+#wardPins .pin.selected {
+  z-index: 2;
+  background: #a6331e;
+  box-shadow:
+    0 0 0 2px #fff3c5,
+    0 0 0 5px #ad382892;
+}
+#wardSheet em {
+  position: absolute;
+  bottom: 2.5%;
+  right: 4%;
+  font-size: 13px;
+  font-weight: bold;
+  color: #224e53;
+}
+#wardInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+#wardTitle {
+  margin: 0 0 3px;
+  line-height: 1.04;
+  font-size: clamp(18px, 2.4vw, 27px);
+}
+#wardScale {
+  font: 12px system-ui;
+  color: #edce9f;
+  margin-bottom: 12px;
+}
+#wardList button {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 4px;
+  line-height: 1.24;
+  border-bottom: 1px solid #ead3af26;
+  text-align: left;
+  font: 600 14px system-ui;
+}
+#wardList .selected {
+  background: #ffe3a81a;
+  color: #ffdd96;
+  box-shadow: inset 2px 0 #e7af60;
+}
+#wardList b {
+  width: 18px;
+  text-align: center;
+  color: #ffbe87;
+  font: italic 600 17px Georgia;
+}
+#wardList small {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #dac6a8;
+}
+#wardActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+#wardActions button {
+  flex: 1;
+  background: #a6331e;
+  padding: 9px 5px;
+  line-height: 1.4;
+  font: bold 13px system-ui;
+}
+#wardActions #markWard {
+  border: 1px solid #e8cc9270;
+  background: transparent;
+  color: #ffe4b9;
+}
+#wardInfo p {
+  font: 12px/1.44 system-ui;
+  color: #decaaa;
+  margin: 13px 0 0;
+}
+#menu nav {
+  gap: 17px;
+}
+@media (max-width: 850px) {
+  #menu header {
+    gap: 12px;
+  }
+  #menu nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  #wardPane {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #wardList button {
+    font-size: 12px;
+    padding: 5px;
+  }
+}
+@media (max-width: 660px) {
+  #wardPane {
+    grid-template-columns: 1fr;
+  }
+  #menu nav {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+  }
+  #resume {
+    margin-left: auto;
+  }
+  #menu header {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}
+
+@media (min-width: 661px) and (max-height: 760px) {
+  #menu:has(#wardPane:not([hidden])) {
+    padding: 8px;
+  }
+  article:has(#wardPane:not([hidden])) {
+    padding: 16px 26px;
+  }
+  #wardPane {
+    padding-block: 10px;
+    margin-block: 9px;
+  }
+  #wardSheet {
+    width: min(100%, max(232px, 100vh - 173px));
+    justify-self: center;
+  }
+  #wardInfo {
+    max-height: max(288px, 100vh - 169px);
+  }
+  #wardList {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a38a65 transparent;
+  }
+  #wardList button {
+    padding-block: clamp(4px, 1.1vh, 7px);
+  }
+  #wardActions {
+    margin-top: 10px;
+  }
+  #wardInfo p {
+    margin-top: 8px;
+  }
+}
+#wardList small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* Accent colors follow the time of day. */
+#peoplePane {
+  --glow: #ffce77;
+  gap: 18px;
+  padding-block: 17px;
+  margin-block: 15px;
+}
+#peoplePane[data-hour='1'] {
+  --glow: #ff9264;
+}
+#peoplePane[data-hour='2'] {
+  --glow: #91d6f1;
+}
+#menu:has(#peoplePane:not([hidden])) #hour {
+  display: none;
+}
+.peopleTop,
+#peopleHour,
+.shinobiSpot,
+.shinobiCard .fighterActions button {
+  display: flex;
+  align-items: center;
+}
+.peopleTop {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#openSilhouettes {
+  color: #ffdb95;
+  font-size: 14px;
+  padding: 6px 9px;
+  border: 1px solid #fbe0ad47;
+  text-decoration: none;
+  background: #0c181d70;
+}
+#openSilhouettes:hover,
+#openSilhouettes:focus-visible {
+  border-color: currentColor;
+}
+#peopleTitle {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(20px, 3vw, 26px);
+}
+#peopleHour {
+  font-size: 14px;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #0c181d70;
+  border: 1px solid #fbe0ad47;
+}
+#peopleHour strong {
+  color: var(--glow);
+  font-weight: 600;
+}
+#peopleHour svg {
+  width: 15px;
+  height: 15px;
+}
+#peopleHour svg:first-child {
+  width: 20px;
+  height: 20px;
+  color: var(--glow);
+}
+#peopleHour span {
+  padding-left: 13px;
+  border-left: 1px solid #e8cf9966;
+  margin-left: 6px;
+}
+#peopleHour svg:first-child path {
+  display: none;
+}
+#peoplePane[data-hour='0'] .dayIcon,
+#peoplePane[data-hour='1'] .duskIcon,
+#peoplePane[data-hour='2'] .nightIcon {
+  display: block;
+}
+#peopleList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  gap: clamp(10px, 1.7vw, 18px);
+}
+.shinobiCard {
+  --hero: #dcb273;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: linear-gradient(180deg, #172528, #111a1c);
+  border: 1px solid #e4c28d50;
+  transition: border-color 0.2s;
+}
+.shinobiCard[data-character='sakura'] {
+  --hero: #d06076;
+}
+.shinobiCard[data-character='naruto'] {
+  --hero: #ea832f;
+}
+.shinobiCard[data-character='sasuke'] {
+  --hero: #7386bb;
+}
+.shinobiCard:is(:hover, :focus-within) {
+  border-color: var(--hero);
+}
+.shinobiArt {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: #1b2c2d;
+  border-bottom: 1px solid #e4c28d85;
+  cursor: zoom-in;
+}
+.shinobiArt:focus-visible {
+  outline: 2px solid #ffe4a8;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.shinobiArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.shinobiArt svg {
+  position: absolute;
+  width: 25px;
+  bottom: 7px;
+  right: 7px;
+  background: #0c171aaa;
+  border: 1px solid #fff4d659;
+  border-radius: 50%;
+  color: #fff7db;
+  padding: 4px;
+  opacity: 0;
+}
+.shinobiArt:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+.shinobiBio {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 13px 10px 0;
+}
+.shinobiBio h4 {
+  font:
+    normal clamp(17px, 2.4vw, 23px)/1.2 Georgia,
+    serif;
+  margin: 0;
+}
+.shinobiRole {
+  display: block;
+  font:
+    italic 15px Georgia,
+    serif;
+  color: var(--gold);
+  margin-block: 4px 11px;
+}
+.shinobiSpot {
+  border-top: 1px solid #dfbf8a35;
+  gap: 6px;
+  justify-content: center;
+  min-height: 51px;
+  flex: 1;
+  padding: 6px 0;
+  color: #e5e6db;
+  font-size: 14px;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.shinobiSpot svg {
+  width: 14px;
+  flex-shrink: 0;
+  color: var(--glow);
+}
+.shinobiCard .fighterActions button {
+  justify-content: center;
+  gap: 12px;
+  margin: 0 12px 12px;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #9e321f;
+  box-shadow: inset 0 0 0 1px #ffae5238;
+}
+.shinobiCard .fighterActions button svg {
+  width: 18px;
+  transition: transform 0.2s;
+}
+#menu .shinobiCard .fighterActions button:is(:hover, :focus-visible) {
+  background: #b74024;
+  color: #fff4db;
+}
+#peoplePane p {
+  margin: 0;
+  color: #d5d4cb;
+  text-align: center;
+}
+#peoplePane kbd {
+  line-height: 18px;
+  padding-inline: 4px;
+  color: var(--white);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shinobiArt img {
+    transition: transform 0.35s ease-out;
+  }
+  .shinobiArt svg {
+    transition: opacity 0.2s;
+  }
+  .shinobiArt:is(:hover, :focus-visible) img {
+    transform: scale(1.055);
+  }
+  .shinobiCard .fighterActions button:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+}
+@media (min-width: 661px) and (max-height: 620px) {
+  #peoplePane {
+    margin-block: 9px;
+    padding-block: 10px;
+    gap: 11px;
+  }
+  .shinobiBio {
+    padding-top: 8px;
+  }
+  .shinobiRole {
+    margin-block: 3px 6px;
+  }
+  .shinobiSpot {
+    min-height: 37px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #menu nav {
+    flex-wrap: wrap;
+    row-gap: 7px;
+    column-gap: 13px;
+  }
+  .shinobiRole {
+    margin-block: 2px 6px;
+    font-size: 13px;
+  }
+  .shinobiSpot {
+    min-height: 32px;
+    font-size: 13px;
+  }
+  .shinobiBio {
+    padding: 8px 7px 0;
+  }
+  .shinobiCard .fighterActions button {
+    margin: 0 7px 7px;
+    padding-block: 7px;
+    font-size: 13px;
+  }
+  #peoplePane {
+    gap: 12px;
+    margin-block: 11px;
+    padding-block: 12px;
+  }
+  #peoplePane p {
+    font-size: 12px;
+  }
+  #peopleHour {
+    font-size: 13px;
+  }
+}
+@media (max-width: 475px) {
+  #menu {
+    padding: 7px;
+  }
+  #menu article {
+    padding: 17px;
+  }
+  #menu header {
+    align-items: flex-start;
+  }
+  .peopleTop {
+    justify-content: center;
+    gap: 10px;
+  }
+  #peopleTitle {
+    display: none;
+  }
+}
+
+.skillBar button b,
+#slots b {
+  background: #121b1ecd;
+  color: #ffecbe;
+  border: 1px solid #e8cf93b3;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+#bladeKeys,
+#artStatus {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(var(--pad) + 60px);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: pre-line;
+  line-height: 1.5;
+  pointer-events: none;
+  color: #ffe1a0;
+}
+#sight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #fff9e185;
+  box-shadow: 0 0 3px #1621225c;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+#sight:before {
+  content: '';
+  border-radius: 50%;
+  background: #fffae7;
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 2px #421;
+}
+#scroll {
+  padding: clamp(16px, 2.2vw, 29px);
+  border: 1px solid #ccac705e;
+  box-shadow:
+    0 32px 90px #060e15a6,
+    inset 0 0 0 5px #0e1a1b,
+    inset 0 0 0 6px #ccac7026;
+  width: min(1070px, 96vw);
+  max-height: 96dvh;
+  background:
+    radial-gradient(ellipse at 75% 51%, #233d41, transparent 58%),
+    linear-gradient(115deg, #182829, #0f191c 75%);
+  color: var(--white);
+  overflow: auto;
+  scrollbar-color: #d4ad74 #122125;
+}
+#scroll::backdrop {
+  background: linear-gradient(120deg, #051117b3, #1b14119e);
+  backdrop-filter: blur(6px);
+}
+.scrollBar,
+.practice,
+.belt,
+#slots,
+#schools,
+#artList button {
+  display: flex;
+  align-items: center;
+}
+.scrollBar {
+  justify-content: space-between;
+}
+#scrollOwner {
+  margin: 0;
+}
+#scrollTitle {
+  display: block;
+  margin: 5px 0 0;
+  font-size: clamp(28px, 4vw, 36px);
+}
+#scroll small,
+.belt span {
+  color: #e2bf81;
+}
+#scroll button:focus-visible {
+  outline-offset: -2px;
+}
+#scroll kbd {
+  margin-left: 8px;
+}
+#schools {
+  gap: 4px;
+  border-bottom: 1px solid #e9c5804d;
+  margin: 12px 0 0;
+  flex-wrap: wrap;
+}
+#schools button {
+  font-weight: 600;
+  padding: 11px 12px;
+  color: #dacbab;
+  font-size: 14px;
+  border-bottom: 3px solid transparent;
+}
+#schools button:hover,
+#artList button:hover,
+#rebuild:hover,
+#exitArts:hover {
+  color: white;
+  background: #ffd79c13;
+}
+#schools button[aria-pressed='true'] {
+  color: #ffdc91;
+  border-color: #ffc361;
+  background: linear-gradient(transparent, #f6973824);
+}
+.scrollBody {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 26px);
+  padding: 16px 0;
+  --panel-height: clamp(390px, 96dvh - 378px, 536px);
+}
+#artList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: var(--panel-height);
+  scrollbar-width: thin;
+  padding-right: 7px;
+}
+#artList button {
+  gap: 12px;
+  padding: 8px 11px;
+  width: 100%;
+  min-height: 55px;
+  text-align: left;
+  border-bottom: 1px solid #e6d3b11c;
+  font-weight: 600;
+  line-height: 1.19;
+  font-size: 15px;
+}
+#artList span {
+  overflow-wrap: anywhere;
+}
+#artList em {
+  display: block;
+  font: 500 12px/1.26 'Avenir Next','Segoe UI',sans-serif;
+  color: var(--technique);
+  margin-top: 3px;
+}
+#artList b {
+  margin-left: auto;
+  color: #8ce4ff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#artList svg {
+  width: 42px;
+  flex-shrink: 0;
+}
+#artList button[aria-pressed='true'] em {
+  color: #ffe3c2;
+}
+#artList button[aria-pressed='true'] {
+  background: linear-gradient(98deg, #9b3625, #9b41253d);
+  box-shadow: inset 3px 0 #ffcc78;
+  color: white;
+}
+.previewArt {
+  display: grid;
+  min-height: var(--panel-height);
+  gap: 12px;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+.artStage {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d5b8885c;
+  border-radius: 5px;
+  background: #101c2a;
+  box-shadow: 0 7px 17px #09151b73;
+}
+#artCanvas {
+  width: 100%;
+  height: clamp(169px, var(--panel-height) - 229px, 264px);
+  display: block;
+}
+#previewResult {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff6d8;
+  text-shadow: 0 1px 3px #000;
+  background: #0c1525d6;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: clamp(12px, 1vw, 15px);
+  pointer-events: none;
+}
+.stageTools {
+  display: flex;
+  gap: 5px;
+  position: absolute;
+  right: 9px;
+  top: 9px;
+}
+.stageTools button {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  color: #fff4dc;
+  background: #091525ca;
+  border: 1px solid #ffedc754;
+}
+.stageTools button:hover {
+  background: #354354;
+}
+.stageTools svg {
+  width: 17px;
+  fill: currentColor;
+}
+#pausePreview.paused path:first-child,
+#pausePreview:not(.paused) path:last-child {
+  display: none;
+}
+#previewProgress {
+  height: 3px;
+  background: var(--technique);
+  box-shadow: 0 0 7px var(--technique);
+  position: absolute;
+  inset: auto 0 0;
+  transform-origin: left;
+}
+.artHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#artSeal {
+  width: 49px;
+  flex: none;
+}
+#artSeal svg, #slots svg {
+  width: 100%;
+  display: block;
+}
+#artInfo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#artInfo h3 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 25px);
+  font-family: Georgia,serif;
+  line-height: 1.1;
+  font-weight: 500;
+  color: #fff3d4;
+}
+#artStats {
+  line-height: 1.24;
+  margin: 10px 0;
+  display: flex;
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+#artStats div {
+  padding: 0 clamp(9px, 1.38vw, 19px);
+  border-left: 1px solid #edcd9236;
+}
+#artStats div:first-child {
+  padding-left: 0;
+  border: none;
+}
+#artStats dt {
+  color: #c9c7b9;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .45px;
+  text-transform: uppercase;
+}
+#artStats dd {
+  text-align: left;
+  color: #fff1d8;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 2px 0 0;
+  white-space: nowrap;
+}
+#artStats div:first-child dd {
+  color: #8ce4ff;
+}
+#artInfo p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #f2ecdd;
+  line-height: 1.38;
+}
+#equipArt {
+  padding: 10px 24px;
+  background: linear-gradient(110deg, #bf4225, #9d2c19);
+  border: 1px solid #db794d;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px #0610125e;
+  font-weight: 600;
+}
+#equipArt:hover {
+  filter: brightness(1.2);
+}
+.belt {
+  border-block: 1px solid #e9c5804d;
+  padding: 11px 4px 15px;
+  justify-content: space-between;
+  gap: 14px;
+}
+.belt span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+#slots {
+  gap: clamp(5px, 1.3vw, 17px);
+}
+#slots button {
+  position: relative;
+  width: clamp(28px, 5vw, 47px);
+  filter: drop-shadow(0 4px 6px #090f14);
+}
+#slots button:hover {
+  transform: translateY(-3px);
+}
+#slots button[aria-pressed='true'] svg {
+  filter: drop-shadow(0 0 5px #ffcf69);
+}
+#slots b {
+  font-size: 11px;
+  position: absolute;
+  bottom: -6px;
+  right: -2px;
+}
+#slots button[aria-pressed='true'] b {
+  color: #1d211e;
+  background: #ffdd8e;
+}
+.practice {
+  padding-top: 9px;
+  gap: 22px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.practice label {
+  cursor: pointer;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.practice input {
+  width: 16px;
+  height: 16px;
+  accent-color: #b54126;
+}
+#rebuild {
+  margin-left: auto;
+  color: #f8cc8d;
+  padding: 4px 5px;
+  border-bottom: 1px solid #e6bc785c;
+}
+@media (max-height: 700px) {
+  #artList button {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 4px 10px;
+  }
+  #artList svg {
+    width: 31px;
+  }
+}
+@media (max-width: 720px) {
+  #schools button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .belt {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+  .belt span {
+    display: inline;
+    margin-left: 10px;
+  }
+  #slots {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .practice {
+    gap: 7px;
+    font-size: 12px;
+  }
+  #equipArt {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  #bladeKeys,
+  #artStatus {
+    bottom: 155px;
+  }
+}
+@media (max-width: 490px) {
+  .scrollBar small {
+    display: none;
+  }
+  #artList button {
+    min-height: 37px;
+  }
+}
+.cool {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+.cool:not(:empty) {
+  border-radius: 50%;
+  background: conic-gradient(#09131ad6 var(--wait), #09131a5c 0);
+  box-shadow: inset 0 0 0 1px #ffedc75e;
+}
+#scroll #equipArt:focus-visible {
+  outline: 1px solid #ffc172;
+  outline-offset: 3px;
+}
+#hud.talking #artStatus,
+#hud.portrait #artStatus {
+  display: none;
+}
+
+#slots button:nth-child(6) {
+  margin-left: clamp(4px, 1.4vw, 16px);
+}
+#slots button:nth-child(n + 6):not(:hover, [aria-pressed='true']) {
+  opacity: 0.72;
+}
+#hud:has(#combo:not([hidden])) #toast {
+  bottom: max(23%, 180px);
+}
+@media (max-width: 1210px) {
+  #hud:not(.talking) #meetStrip {
+    bottom: 139px;
+  }
+  #toast {
+    bottom: 134px;
+  }
+  #hud.meeting #toast {
+    top: auto;
+    bottom: 207px;
+  }
+}
+@media (max-width: 660px) {
+  #mobility {
+    gap: 8px;
+  }
+  #mobility button {
+    width: 40px;
+  }
+  #location svg {
+    width: 38px;
+  }
+  #location {
+    gap: 5px;
+  }
+  #location h1,
+  #location h1.long,
+  #location #district {
+    max-width: max(73px, calc(56vw - 130px));
+    overflow-wrap: anywhere;
+  }
+  #hud:not(.talking) #meetStrip {
+    bottom: 182px;
+  }
+  #hud.meeting #toast {
+    top: auto;
+    bottom: 248px;
+  }
+  #toast {
+    bottom: 180px;
+    font-size: 15px;
+  }
+  #slots {
+    gap: 3px;
+  }
+  #bladeKeys,
+  #artStatus {
+    bottom: 180px;
+  }
+  #skills {
+    bottom: 74px;
+  }
+}
+
+/* Keep the portrait actionable, with duel controls just below the gauges. */
+#hud.fighting {
+  --arena-x: max(var(--pad), (100% - 1340px) / 2);
+  --arena-y: clamp(8px, 2.4vh, 26px);
+  --face: clamp(64px, min(7vw, 11vh), 96px);
+  --row: calc(var(--arena-y) + var(--face) + 10px);
+  --hints: 44vw;
+  background: linear-gradient(180deg, #0c111eb3, transparent 22%, transparent 84%, #05090955);
+}
+#hud.fighting :is(#location, #course, #chakra, #sight),
+#hud.fighting #actions button:not(#help) {
+  display: none;
+}
+#hud.fighting #actions {
+  transform: none;
+  top: var(--row);
+  right: var(--arena-x);
+}
+#hud.fighting #pickFighter {
+  top: var(--arena-y);
+  left: var(--arena-x);
+  width: var(--face);
+  height: var(--face);
+  padding: 0;
+  background: none;
+  border: 0;
+  z-index: 1;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+#hud.fighting #pickFighter span:first-of-type {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#hud.fighting #pickFighter span:last-of-type {
+  margin-left: auto;
+  font: 900 14px/15px system-ui;
+  color: white;
+  background: #10191e;
+  padding: 0 3px 4px;
+}
+#hud.fighting #unseal {
+  top: var(--row);
+  left: var(--arena-x);
+  max-width: 24vw;
+}
+body:not(.touch) #hud.fighting #mobility {
+  left: var(--pad);
+  transform: none;
+  top: auto;
+  bottom: max(23px, var(--pad));
+}
+#hud.fighting #help,
+#leaveDuel {
+  display: flex;
+  align-items: center;
+  font: 600 12px system-ui;
+  background: #0e1925bf;
+  padding: 5px 9px;
+  min-height: 34px;
+  gap: 6px;
+  border-radius: 4px;
+}
+#leaveDuel {
+  position: absolute;
+  top: calc(var(--row) - var(--arena-y));
+  right: 116px;
+}
+#duel {
+  position: absolute;
+  inset: var(--arena-y) var(--arena-x) auto;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.duelScore {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) calc(var(--face) * 1.1) minmax(0, 1fr);
+  filter: drop-shadow(0 2px 3px #10101b88);
+}
+.duelSide {
+  --rim: #ffd58a;
+  --life: linear-gradient(#fffad0, #ffdc65 22%, #ffb02e 52%, #ff9a19 54%, #ffba37 90%, #d06518);
+  display: flex;
+  align-items: center;
+}
+.duelSide.opponent {
+  --rim: #e7bcff;
+  --life: linear-gradient(#fff2ff, #e5b3ff 22%, #c483fe 52%, #b161f3 54%, #b16aff 90%, #7340ba);
+}
+.duelFace {
+  position: relative;
+  flex: 0 0 var(--face);
+  height: var(--face);
+  background: var(--rim);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+.duelFace :is(img, svg) {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  clip-path: inherit;
+  background: #1d2732;
+  color: var(--rim);
+}
+.opponent .duelFace {
+  clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+}
+#duelEnemyFace.shadow {
+  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(210deg) brightness(0.82);
+}
+.duelBars {
+  flex: 1;
+  min-width: 0;
+  margin-inline: -0.5em;
+  padding: 0.15em 1.5em 0.3em 1.2em;
+  background: linear-gradient(110deg, #0b1521ef, #101924bf);
+  clip-path: polygon(1.5% 0, 100% 0, 97.5% 100%, 0 100%);
+  border-top: 1px solid var(--rim);
+}
+.opponent .duelBars {
+  padding-inline: 1.5em 1.2em;
+  background: linear-gradient(70deg, #101924bf, #1d152bef);
+  clip-path: polygon(0 0, 98.5% 0, 100% 100%, 2.5% 100%);
+}
+.duelName, .duelDetails, #duelTell {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.duelName {
+  justify-content: space-between;
+  font: italic 900 calc(var(--face) * 0.255)/1.28 system-ui, sans-serif;
+  color: #fff8e4;
+}
+.duelName strong {
+  color: var(--rim);
+  font-variant-numeric: tabular-nums;
+}
+.duelName span, .duelDetails span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duelLife {
+  position: relative;
+  background: #1d1117;
+  margin: 0.2em 0;
+  height: calc(var(--face) * 0.25);
+  border: 1px solid var(--rim);
+  transform: skew(-15deg);
+  box-shadow: 0 0 0 2px #0e0e16;
+}
+.duelLife i, .duelLife::after {
+  position: absolute;
+  inset: 0;
+}
+.duelLife i {
+  background: linear-gradient(#ffab93, #fc5c3c 24%, #b62124);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duelLife i {
+    transition: transform 0.38s ease-out 0.22s;
+  }
+}
+.duelLife::after {
+  content: '';
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #15112055 calc(10% - 1px) 10%);
+}
+.opponent .duelLife {
+  transform: scaleX(-1) skew(-15deg);
+}
+#duel progress {
+  position: relative;
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  --bar: var(--life);
+}
+#duel progress::-webkit-progress-bar {
+  background: transparent;
+}
+#duel progress::-webkit-progress-value {
+  background: var(--bar);
+}
+#duel progress::-moz-progress-bar {
+  background: var(--bar);
+}
+.duelDetails {
+  height: calc(var(--face) * 0.22);
+  font-size: clamp(11px, calc(var(--face) * 0.16), 14px);
+  font-weight: 600;
+  color: #ffe2af;
+}
+#duel .duelDetails progress {
+  flex: 0 1 43%;
+  height: 56%;
+  min-width: 12px;
+  border: 1px solid #9de3ffa1;
+  background: #060c13;
+  --bar: linear-gradient(#c9ffff, #48d2f3 44%, #237bb6);
+  transform: skew(-15deg);
+}
+#duelCharge {
+  color: #a4efff;
+  flex-shrink: 0;
+}
+#duelState {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#duelWeapon {
+  margin-right: auto;
+}
+#duel #enemyChakra {
+  transform: scaleX(-1) skew(-15deg);
+}
+#duel.rooted #duelState {
+  color: #ff977e;
+}
+#duel.counter #duelState {
+  color: #89ffdd;
+}
+.duelVS {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  transform: rotate(-8deg) skew(-9deg);
+  font: italic 1000 calc(var(--face) * 0.6)/1 system-ui;
+  letter-spacing: -0.12em;
+  padding-right: 0.12em;
+  color: #ffedc5;
+  -webkit-text-stroke: 0.04em #171423;
+  text-shadow: -2px 3px #150f16;
+}
+.duelVS::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -42% -6%;
+  background: linear-gradient(125deg, #9f231d, #d33f1a 52%, #ffac42);
+  clip-path: polygon(86% 0, 65% 35%, 84% 17%, 35% 83%, 51% 58%, 12% 100%, 31% 62%, 17% 72%, 66% 11%, 50% 39%);
+}
+#duel.knockout .duelVS {
+  font-size: calc(var(--face) * 0.41);
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+}
+#hud.knockout :is(#launch, #bladeKeys) {
+  display: none;
+}
+#duelResult {
+  --wash: #9c2c14;
+  position: relative;
+  width: max-content;
+  margin: 0.18em auto;
+  padding: 0.23em 1.15em;
+  isolation: isolate;
+  text-transform: uppercase;
+  color: #ffebbc;
+  font: italic 1000 calc(var(--face) * 0.41)/1 system-ui;
+  letter-spacing: 0.025em;
+  transform: rotate(-3deg);
+  text-shadow: -0.05em 0.07em #230e17;
+  filter: drop-shadow(0 3px 4px #0f17238c);
+}
+#duelResult.loss {
+  --wash: #572a69;
+}
+#duelResult::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -10% -5%;
+  background: linear-gradient(110deg, #0d1119 6%, var(--wash) 34% 72%, #13161e);
+  clip-path: polygon(1% 25%, 24% 14%, 11% 9%, 100% 0, 88% 18%, 95% 16%, 89% 31%, 97% 54%, 85% 72%, 98% 75%, 57% 92%, 74% 95%, 0 100%, 12% 80%, 5% 78%, 10% 62%, 3% 57%, 15% 28%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #duelResult {
+    animation: resultStamp 240ms ease-out;
+  }
+  @keyframes resultStamp {
+    0% { scale: 1.35; opacity: 0 }
+    65% { scale: 0.93; opacity: 1 }
+  }
+}
+#duelTell {
+  position: relative;
+  width: fit-content;
+  max-width: var(--hints);
+  margin: 6px auto;
+  color: #ffddaa;
+  background: #10191ee8;
+  padding: 6px 12px;
+  border-bottom: 1px solid #eab5726b;
+  overflow: hidden;
+}
+#duelTell svg,
+#duelCue {
+  flex: none;
+}
+#duelCue {
+  margin-left: 6px;
+}
+#duelAction {
+  font: 600 14px/1.18 system-ui;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#duel.danger #duelTell {
+  background: #7e2114f0;
+  color: #fff3da;
+}
+#duelWindup {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f8a554, #fff4ad);
+  box-shadow: 0 -2px 9px #ffbd5866;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+#duel.counter #duelTell {
+  background: #0c5848ec;
+  color: #effff7;
+}
+@media (max-width: 960px), (max-height: 580px) {
+  #hud.fighting {
+    --arena-x: 12px;
+    --face: 56px;
+    --hints: 38vw;
+  }
+  #duelAction {
+    font-size: 12px;
+  }
+  #duelTell {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 700px) {
+  #hud.fighting {
+    --face: 48px;
+    --hints: 34vw;
+  }
+  .duelBars, .opponent .duelBars {
+    padding-inline: 9px;
+  }
+  .duelName, .duelDetails {
+    gap: 4px;
+  }
+  #duelTell svg {
+    display: none;
+  }
+  #duel {
+    font-size: 11px;
+  }
+  #duel .duelDetails progress {
+    flex-basis: 30%;
+    min-width: 0;
+  }
+}
+@media (max-width: 740px) {
+  #hud.fighting #help kbd, #leaveDuel kbd {
+    display: none;
+  }
+  #leaveDuel {
+    right: 68px;
+  }
+}
+@media (max-width: 570px) {
+  #hud.fighting {
+    --hints: min(72vw, calc(100vw - 112px));
+    --arena-x: 7px;
+  }
+  .duelScore {
+    grid-template-columns: minmax(0, 1fr) 39px minmax(0, 1fr);
+    margin-bottom: 49px;
+  }
+  #duel.knockout .duelScore {
+    margin-bottom: 61px;
+  }
+  #duel.knockout .duelVS {
+    font-size: 15px;
+  }
+  #duelCharge {
+    display: none;
+  }
+  #duelState {
+    flex-shrink: 1;
+  }
+  #hud.fighting #unseal {
+    max-width: 41vw;
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .duelName {
+    font-size: 11px;
+  }
+  .duelDetails {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .duelBars, .opponent .duelBars {
+    padding-inline: 7px;
+  }
+  .duelDetails {
+    gap: 2px;
+  }
+  #duel .duelDetails progress {
+    flex-basis: 21%;
+  }
+}
+
+@media (min-width: 641px) {
+  #artStatus:has(+ #bladeKeys:not([hidden])) {
+    margin-bottom: 36px;
+  }
+}
+#bladeKeys {
+  color: #fff1d2;
+  font-size: 12px;
+}
+#bladeKeys kbd {
+  font-size: 11px;
+}
+@media (max-width: 640px) {
+  #bladeKeys {
+    display: none;
+  }
+}
+
+/* The register stays open at the same row after a visit. */
+#peoplePane {
+  gap: 12px;
+  padding-block: 12px;
+  margin-block: 12px;
+}
+#peopleFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr) auto auto;
+  align-items: center;
+  gap: 10px;
+}
+#peopleFilters :is(input, select) {
+  min-width: 0;
+  padding: 9px 10px;
+  color: #fff4dc;
+  background: #10191c;
+  border: 1px solid #e4c28d50;
+  border-radius: 2px;
+  font: inherit;
+  color-scheme: dark;
+}
+#peopleSearch::placeholder {
+  color: #d3ccbd;
+}
+#peopleFilters :focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 1px;
+}
+#peopleTotal {
+  font-size: 14px;
+  color: var(--glow);
+  font-variant-numeric: tabular-nums;
+}
+#peopleList {
+  max-height: clamp(245px, calc(100dvh - 345px), 61dvh);
+  overflow-y: auto;
+  scrollbar-color: #b7854d #192325;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-right: 5px;
+  gap: 10px;
+}
+.shinobiCard h4 {
+  font-size: 18px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.shinobiRole {
+  font-size: 14px;
+  margin-block: 4px 6px;
+}
+.shinobiSpot {
+  font-size: 13px;
+  min-height: 47px;
+}
+#peoplePane p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (max-width: 850px) {
+  #peopleList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 670px) {
+  #peopleList {
+    grid-template-columns: 1fr;
+    max-height: 48dvh;
+  }
+  .shinobiSpot {
+    min-height: 30px;
+  }
+  #peopleFilters {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #peopleFilters :is(input, select) {
+    padding: 8px 4px;
+  }
+}
+
+#pickFighter {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--pad) + 61px);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 12px 6px 7px;
+  background: linear-gradient(100deg, #101d24e0, #18212696);
+  border-left: 2px solid #ffc071;
+  font:
+    600 14px Georgia,
+    serif;
+  text-shadow: 0 1px 3px #0008;
+}
+#pickFighter kbd,
+#drawWeapon kbd {
+  font: 600 11px system-ui;
+}
+#pickFighter:hover,
+#drawWeapon:hover {
+  color: #ffd070;
+}
+#hud.talking #pickFighter,
+#hud.portrait #pickFighter {
+  display: none;
+}
+#drawWeapon {
+  pointer-events: auto;
+  font: inherit;
+  color: #ffe49e;
+  text-shadow: inherit;
+}
+#attackHint,
+#drawWeapon {
+  margin-right: 7px;
+}
+#bladeKeys {
+  background: #0b171b99;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+#artStatus {
+  max-width: min(38vw, 460px);
+}
+#activeArt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+#pickFighter span:last-child {
+  color: #ffcb78;
+}
+.shinobiCard .fighterActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  margin: 6px 8px 9px;
+}
+.shinobiCard .fighterActions button {
+  margin: 0;
+  gap: 3px;
+  flex: 1;
+  font-size: 13px;
+  padding: 9px 3px;
+}
+.shinobiCard .fighterActions .challengeHere {
+  grid-column: 1 / -1;
+  background: #3a2a19;
+  color: #ffd498;
+  box-shadow: inset 0 0 0 1px #cb915f96;
+}
+.shinobiCard .fighterActions button:first-child {
+  background: #26363a;
+  color: #ffddac;
+}
+.shinobiCard .fighterActions svg {
+  display: none;
+}
+.shinobiCard .loadout {
+  font: 12px/1.2 system-ui;
+  color: #b5d7dc;
+  display: block;
+  padding-bottom: 7px;
+  text-wrap: balance;
+}
+.shinobiCard.chosen {
+  border-color: var(--glow);
+}
+.shinobiCard.chosen .playAs {
+  background: #305e50;
+}
+#artSearch {
+  font: 14px system-ui;
+  min-width: 0;
+  width: min(34%, 305px);
+  padding: 9px 11px;
+  background: #0c1a21;
+  color: #ffefcf;
+  border: 1px solid #986d4099;
+  border-radius: 4px;
+  color-scheme: dark;
+}
+#artSearch::placeholder {
+  color: #b4c5c6;
+}
+#artInfo small {
+  display: block;
+  color: #a5bcbc;
+  font-size: 12px;
+  margin: 5px 0 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#scroll .scrollBar {
+  gap: 12px;
+}
+#movesList {
+  font-size: 14px;
+  margin-top: 12px;
+}
+#weaponSummary {
+  cursor: pointer;
+  color: var(--gold);
+  padding: 6px 0;
+}
+#moveText {
+  white-space: pre-line;
+  line-height: 1.75;
+  color: #ffefd9;
+}
+#equipArt:disabled {
+  opacity: 0.55;
+}
+#hotbar button.blank,
+#slots button.blank {
+  border: 1px dashed #deb9877a;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #07111966;
+  color: #dbc299;
+}
+#hotbar button.blank {
+  opacity: 0.6;
+}
+@media (max-width: 670px) {
+  .shinobiCard .fighterActions {
+    margin: 5px;
+    gap: 4px;
+  }
+  .shinobiCard .fighterActions button {
+    font-size: 12px;
+    padding-block: 7px;
+  }
+  #pickFighter {
+    top: 73px;
+    max-width: 46%;
+    font-size: 12px;
+    padding: 4px 5px;
+  }
+  #artStatus {
+    max-width: 60vw;
+  }
+}
+
+#artInfo .otherName {
+  display: block;
+  font:
+    italic 13px/1.35 Georgia,
+    serif;
+  color: #d5dddb;
+  margin: 4px auto;
+  text-wrap: balance;
+}
+@media (max-width: 490px) {
+  #menu nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #menu nav button {
+    grid-column: span 2;
+    justify-self: center;
+  }
+  #menu nav :is(#tabPeople, #tabHelp),
+  #menu nav:has(#tabWards[hidden]) button {
+    grid-column: span 3;
+  }
+  #location svg {
+    display: none;
+  }
+  #location h1,
+  #location h1.long,
+  #location #district {
+    max-width: calc(50vw - 72px);
+  }
+  #location h1,
+  #location h1.long {
+    font-size: 15px;
+  }
+}
+@media (min-width: 671px) and (max-height: 784px) {
+  #peopleList .shinobiArt {
+    aspect-ratio: 1.12;
+  }
+  #peopleList .shinobiSpot {
+    min-height: 30px;
+  }
+  #peopleList .shinobiBio {
+    padding-top: 5px;
+  }
+  #peopleList .fighterActions button {
+    padding-block: 6px;
+  }
+  #peopleList .shinobiCard h4 {
+    font-size: 16px;
+  }
+}
+
+/* Contextual controls occupy the opponent's telegraph slot during a launch. */
+#duelChain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 31px;
+  width: fit-content;
+  max-width: var(--hints);
+  margin: 6px auto;
+  padding: 5px 16px;
+  color: #ffedc8;
+  background: linear-gradient(105deg, #121b22ee, #1d2226ee);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  border-bottom: 1px solid #ffc979aa;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+#duelChain [hidden],
+#duelChain[hidden] {
+  display: none;
+}
+#chainFinish {
+  color: #ffd581;
+  font: italic 900 14px/1.1 system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#duelChain kbd {
+  color: #ffe8b7;
+  font-size: 11px;
+}
+#chainTimer {
+  position: absolute;
+  height: 3px;
+  bottom: 0;
+  inset-inline: 5px;
+  background: linear-gradient(90deg, #df631f, #ffd25f, #fff4bd);
+  transform-origin: left;
+}
+#duelChain[data-stage='ground'] {
+  background: linear-gradient(110deg, #3b2113ed, #8f3114eb);
+}
+#duelChain[data-stage='ground'] em {
+  color: #fff3da;
+}
+@media (max-width: 420px) {
+  #duelChain {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  #chainFinish {
+    font-size: 12px;
+  }
+}
+
+#v4Only {
+  padding: 9px 10px;
+  color: #ffdfa2;
+  background: #261e1b;
+  border: 1px solid #ffdc9069;
+  font: inherit;
+}
+#v4Only[aria-pressed='true'] {
+  background: #ffdb95;
+  color: #201912;
+}
+.shinobiCard[data-v4] .shinobiArt::after {
+  content: 'V4';
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  font: 800 10px/1.3 system-ui;
+  letter-spacing: 0.08em;
+  color: #ffe6bc;
+  background: #8e301e;
+  border: 1px solid #e69454;
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+
+@media (max-width: 640px) {
+  #peopleFilters {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  #peopleSearch {
+    grid-column: 1/-1;
+  }
+  #v4Only {
+    padding: 7px;
+  }
+}
+
+#unseal {
+  position: absolute;
+  top: calc(var(--pad) + 99px);
+  left: var(--pad);
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font:
+    600 13px Georgia,
+    serif;
+  background: linear-gradient(98deg, #0b151ff2, #0e1821cb 73%, #15242b8a);
+  padding: 5px 13px 6px 7px;
+  color: #fff3da;
+  border-left: 2px solid var(--aura);
+  text-shadow: 1px 1px 2px #000b;
+}
+#unseal svg {
+  color: var(--aura);
+}
+#unseal kbd {
+  font: 600 11px system-ui;
+}
+#unseal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--aura);
+  box-shadow: 0 0 6px var(--aura);
+  width: var(--left);
+}
+#unseal[data-phase='waiting'] {
+  color: #d3cbbb;
+}
+#unseal[data-phase='active'] svg {
+  filter: drop-shadow(0 0 4px var(--aura));
+}
+#unseal:hover {
+  color: var(--aura);
+}
+#hud.talking #unseal,
+#hud.portrait #unseal,
+#unseal[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  #unseal {
+    top: 106px;
+    font-size: 12px;
+  }
+}
+
+/* On phones and short windows the actions share a single row below the picture. */
+@media (min-width: 671px) and (max-height: 730px) {
+  #peopleList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 670px), (max-height: 730px) {
+  .shinobiCard {
+    display: grid;
+    grid-template-columns: clamp(100px, 42%, 186px) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  #peopleList .shinobiArt {
+    aspect-ratio: 1;
+    align-self: center;
+    border-bottom: 0;
+  }
+  #peopleList .shinobiBio {
+    padding: 6px 6px 0;
+    align-self: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .shinobiCard .fighterActions {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    margin: 6px;
+  }
+  .shinobiCard .fighterActions .challengeHere {
+    grid-column: auto;
+  }
+}
+@media (min-width: 671px) and (max-height: 580px) {
+  #peoplePane {
+    padding-block: 8px;
+    margin-block: 8px;
+    gap: 7px;
+  }
+  #peopleList {
+    max-height: max(210px, calc(100dvh - 287px));
+  }
+}
+
+/* Illustrated fighter cards */
+#portraitSheet {
+  --frame: min(374px, calc(100vw - 42px), max(180px, 100dvh - 262px));
+  width: var(--frame);
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+  color: var(--white);
+  background: linear-gradient(120deg, #213235, #0d171b);
+  padding: 0;
+  border: 1px solid #dcb273;
+  box-shadow:
+    0 16px 72px #000b,
+    0 0 0 4px #172426,
+    0 0 0 5px #dcb27359;
+  text-align: center;
+  font-size: 14px;
+}
+#portraitSheet::backdrop {
+  background: #050e15be;
+  backdrop-filter: blur(7px);
+}
+.portraitFrame {
+  position: relative;
+  border-bottom: 1px solid #dcb273;
+}
+#portraitImage {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+}
+#portraitIndex,
+#portraitClose {
+  position: absolute;
+  top: 11px;
+  background: #0e171cdb;
+  font-weight: 600;
+  color: var(--white);
+  border: 1px solid #e4c28d8c;
+}
+#portraitIndex {
+  left: 11px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#portraitClose {
+  right: 11px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+#portraitSheet svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  width: 22px;
+  vertical-align: middle;
+}
+.portraitTitle {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px 1fr 44px;
+  margin: 15px 6px 6px;
+  color: var(--gold);
+}
+.portraitTitle button {
+  height: 44px;
+}
+.portraitTitle button:disabled {
+  visibility: hidden;
+}
+#portraitName {
+  margin: 0 0 4px;
+  color: var(--white);
+  font:
+    normal 25px/1.1 Georgia,
+    serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#portraitRole {
+  font:
+    italic 16px Georgia,
+    serif;
+}
+#portraitGear,
+#portraitSpot {
+  margin: 0 14px;
+  text-wrap: balance;
+}
+#portraitGear {
+  color: #bcdee2;
+  font: 13px/1.4 system-ui;
+}
+#portraitSpot {
+  margin-top: 9px;
+  border-top: 1px solid #dfbf8a35;
+  padding-top: 9px;
+}
+.portraitActions {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 6px;
+  margin: 13px;
+}
+.portraitActions button {
+  height: 43px;
+  color: #ffdda9;
+  background: #243539;
+  border: 1px solid #e4c28d66;
+  font-weight: 600;
+}
+#portraitPlay {
+  background: #ab351e;
+  color: white;
+}
+#portraitSheet.chosen #portraitPlay {
+  background: #305e50;
+}
+#portraitDuel {
+  background: #3a2a19;
+}
+#portraitSheet button:is(:hover, :focus-visible) {
+  color: #fff4db;
+  filter: brightness(1.24);
+}
+@media (max-width: 360px), (max-height: 565px) {
+  #portraitSheet {
+    --frame: min(320px, calc(100vw - 30px));
+  }
+  .portraitActions {
+    gap: 4px;
+    margin: 8px;
+    font-size: 13px;
+  }
+  #portraitName {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 590px) and (max-height: 565px) {
+  #portraitSheet[open] {
+    display: grid;
+    grid-template-columns: min(45vw, 100dvh - 40px, 320px) minmax(0, 310px);
+    width: fit-content;
+    align-items: center;
+  }
+  .portraitFrame {
+    grid-row: span 4;
+    border: 0;
+  }
+}
+
+#artInfo .otherName:empty {
+  display: none;
+}
+#noArts {
+  color: #ecdaba;
+  padding: 1.5em 0;
+}
+@media (max-height: 794px) {
+  #scroll {padding: 15px 20px}
+  #scrollTitle {font-size: 27px}
+  #schools {margin-top: 5px}
+  #schools button {padding: 8px}
+  .scrollBody {--panel-height: clamp(335px, 96dvh - 277px, 492px); padding: 10px 0}
+  .previewArt {gap: 8px}
+  #artCanvas {height: clamp(135px, var(--panel-height) - 214px, 245px)}
+  #artInfo p {font-size: 14px}
+  #artSeal {width: 40px}
+  #artStats {margin: 7px 0}
+  #artStats dd {font-size: 15px}
+  .belt {padding: 7px 4px 11px}
+  #slots button {max-width: 42px}
+  #movesList {margin-top: 5px}
+  .practice {padding-top: 6px}
+}
+@media (max-width: 850px) {
+  #schools button {font-size: 13px; padding: 7px}
+  #artList button {font-size: 13px; gap: 7px; padding: 7px}
+  #artList svg {width: 32px}
+  #artSeal {width: 36px}
+  #artInfo h3 {font-size: 19px}
+  #artInfo p {font-size: 13px}
+  #artStats dt {font-size: 10px}
+  #artStats dd {font-size: 13px}
+  #artStats div {padding: 0 7px}
+  #artStats {flex-wrap: wrap; row-gap: 5px}
+  .belt span {max-width: 205px}
+}
+@media (max-width: 630px) {
+  .scrollBody {grid-template-columns: minmax(0,1fr)}
+  .previewArt {min-height: 0; gap: 8px}
+  #artList {max-height: 21vh}
+  #artCanvas {height: clamp(145px, 24vh, 214px)}
+  #scroll {padding: 16px 13px}
+  #scroll .scrollBar {flex-wrap: wrap}
+  #artSearch {order: 3; flex: 1 0 100%}
+  #schools {margin-top: 5px}
+  .belt span {display: block; max-width: none; margin: 2px 0 0}
+  #slots {gap: 2px}
+  #slots button {width: min(8vw, 38px)}
+  #slots button:nth-child(6) {margin-left: 3px}
+}
+
+/* Controller prompts use the same ivory and gold as the keyboard badges. */
+body:not(.usingPad) :is(.padTip, .padGuide),
+.usingPad :is(.keyboardTip, #scroll kbd) {
+  display: none !important;
+}
+.usingPad .padTip {
+  color: #ffda96;
+  text-align: center;
+  font: 600 13px/1.5 'Avenir Next', 'Segoe UI', sans-serif;
+  white-space: pre-wrap;
+}
+.usingPad :is(#padNav, #padArts) {
+  margin-top: 12px;
+}
+.usingPad #padPortrait {
+  margin: 0 8px 12px;
+}
+.usingPad #padSlots {
+  text-align: left;
+}
+.usingPad #helpPane {
+  padding-block: 14px;
+}
+.padGuide dl {
+  margin: 0;
+  line-height: 2.15;
+  column-gap: 8px;
+  font-size: 14px;
+}
+.padGuide dd {
+  font-weight: 600;
+}
+.usingPad :is(#menu, #scroll, #atlas, #portraitSheet) :is(button, select, summary, input):focus {
+  outline: 3px solid #ffc361;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.usingPad :is(#menu, #scroll, #atlas) :is(.shinobiArt, #wardList button, #artList button, .at-entry):focus {
+  outline-offset: -3px;
+  background-color: #dfa45421;
+}
+.usingPad .shinobiCard:has(.shinobiArt:focus) {
+  box-shadow: inset 0 0 0 2px #ffc361;
+}
+.usingPad [data-pad]::before {
+  content: attr(data-pad);
+  display: inline-block;
+  margin-right: 6px;
+  font: 700 13px system-ui, sans-serif;
+}
+.usingPad #hotbar kbd {
+  white-space: nowrap;
+  padding-inline: 5px;
+  font-size: 11px;
+}
+.usingPad #actions {
+  gap: clamp(7px, 1vw, 18px);
+}
+.usingPad #actions kbd {
+  white-space: nowrap;
+}
+@media (max-width: 1150px) {
+  .usingPad #actions button {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 760px) {
+  .usingPad #actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+}
+
+/* The selected portrait leads to a sparring partner with a full gauge. */
+#portraitUlt {
+  grid-column: 1 / -1;
+  background: linear-gradient(104deg, color-mix(in srgb, var(--ink) 32%, #0c202a), #101d24 83%);
+  border: 1px solid color-mix(in srgb, var(--ink) 50%, #ebd5a5);
+  border-left: 4px solid var(--ink);
+  height: auto;
+  min-height: 48px;
+  padding: 8px 11px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 6px;
+  align-items: center;
+}
+#portraitUlt span { font: 800 10px/1.26 system-ui; letter-spacing: .1em; text-transform: uppercase; color: #ffda92 }
+#portraitUlt strong { font: 850 italic 15px/1.22 system-ui; color: #fff; grid-row: 2 }
+#portraitUlt::after { content: '▶'; grid-row: 1/3; grid-column: 2; font-size: 15px; color: #ffda92 }
+.usingPad #portraitUlt::before { display: none }
+.usingPad #portraitUlt::after { content: attr(data-pad) }
+.onQuest #portraitUlt { display: none !important }
+#portraitStyle { margin: 6px 12px; font-size: 13px; line-height: 1.3; color: #fcf0d7 }
+#portraitStyle b { display: block; color: #ffca72; margin-bottom: 2px }
+@media (min-height: 566px) {
+  #portraitSheet { --frame: min(374px, calc(100vw - 42px), max(230px, 100dvh - 366px)) }
+}
+@media (max-width: 400px) and (max-height: 670px) {
+  #portraitSheet { --frame: min(300px, calc(100vw - 30px)) }
+  #portraitSheet .portraitFrame { height: min(235px, 100dvh - 362px); width: 100%; aspect-ratio: auto }
+  #portraitSheet #portraitImage { height: 100%; object-fit: cover; object-position: 50% 33% }
+  #portraitStyle { font-size: 12px }
+  #portraitUlt { padding: 5px 8px; min-height: 42px }
+}
+@media (min-width: 590px) and (max-height: 565px) {
+  #portraitSheet .portraitFrame { grid-row: span 5 }
+  #portraitSheet .portraitTitle { margin-top: 6px }
+  #portraitSheet #portraitSpot { margin-top: 3px; padding-top: 4px }
+  #portraitUlt { padding: 4px 8px; min-height: 40px }
+  #portraitStyle { font-size: 12px }
+}
+
+#tryBlades { margin: 7px 0; color: #ffda92 }
+#tryBlades:disabled, .onQuest #tryBlades { display: none }
+#bladeLesson {
+  position: absolute; bottom: max(4.5vh, 30px); left: 50%; transform: translateX(-50%);
+  font: 800 14px/1 system-ui; color: #fff3da; pointer-events: none;
+  padding: 8px 26px 8px 22px; background: linear-gradient(98deg, #071321f2 70%, #081624ce);
+  clip-path: polygon(3% 0, 100% 0, 96% 100%, 0 100%); border-block: 2px solid #f9b565;
+}
+#bladeLesson > div { display: flex; align-items: center; gap: 4px; padding: 3px 0 }
+#bladeLesson b { min-width: 103px; text-align: left }
+#bladeLesson b::before { content: '◇'; display: inline-block; width: 18px; color: #eab871 }
+#bladeLesson .done b::before { content: '✓'; color: #74ffbf }
+#bladeLesson .done b { color: #74ffbf }
+#bladeLesson .dim:not(.done) { opacity: .6 }
+#hud #bladeLesson kbd {
+  display: inline-grid !important; place-content: center; padding: 0 4px; box-sizing: border-box;
+  min-width: 25px; height: 23px; border-radius: 5px;
+  color: #9deaff; background: #193751; border: 1px solid currentColor;
+  font: 900 13px/1 system-ui; text-shadow: none
+}
+#hud #bladeLesson kbd.Y { background: #4a2d1d; color: #ffca7e }
+#hud #bladeLesson kbd.lit { background: #fff3c9; color: #071321 }
+#hud.bladePractice #fightLesson { display: none !important }
+.touch #hud.bladePractice :is(#hit, #launch)::after {
+  position: absolute; left: 0; width: 100%; top: 8%; line-height: 1;
+  content: '●'; color: #9deaff; font-size: 11px
+}
+.touch #hud.bladePractice #launch::after { content: '◆'; color: #ffca7e }
+.touch #hud.bladePractice #bladeLesson {
+  right: max(8px, var(--safe-right)); left: auto; top: max(calc(var(--safe-top) + 108px), 29%);
+  bottom: auto; transform: none;
+}
+@media (max-height: 365px) {
+  .touch #hud.bladePractice #bladeLesson { top: calc(var(--safe-top) + 100px); font-size: 10px; padding: 2px 12px }
+  .touch #hud.bladePractice #bladeLesson > div { padding: 0 }
+  .touch #hud.bladePractice #bladeLesson kbd { min-width: 16px; height: 15px }
+}
+@media (orientation: portrait) {
+  .touch #hud.bladePractice #bladeLesson { left: 50%; top: calc(var(--safe-top) + 135px); width: fit-content; transform: translateX(-50%) }
+}
+@media (max-width: 1020px), (max-height: 570px) {
+  #bladeLesson { bottom: max(8px, env(safe-area-inset-bottom)); font-size: 11px; padding: 4px 14px }
+  #bladeLesson b { min-width: 79px }
+  #bladeLesson > div { padding: 1px 0 }
+  #hud #bladeLesson kbd { min-width: 18px; height: 17px; font-size: 11px }
+}
+#trialMenu {
+  display: flex; width: fit-content; margin: 4px auto 0; gap: 2px;
+  pointer-events: auto; font: 800 13px/1 system-ui;
+}
+#hud #trialMenu button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #0c1929ef; color: #ffde93; height: 34px; min-width: 36px;
+  padding: 0 12px; cursor: pointer; border: 0; font: inherit;
+}
+#hud #trialMenu button:not(:nth-child(2)) { font-size: 26px; font-weight: 500; padding-bottom: 4px }
+#hud #trialMenu button:first-child { border-radius: 12px 0 0 4px }
+#hud #trialMenu button:last-child { border-radius: 0 4px 12px 0 }
+#hud #trialMenu span { font-variant-numeric: tabular-nums; color: #fff }
+#hud #trialMenu button:is(:hover, :focus-visible) { background: #9c3e1a }
+@media (max-width: 800px), (max-height: 480px) {
+  #trialMenu { font-size: 11px }
+  #hud #trialMenu button { height: 30px; min-width: 30px; padding: 0 8px }
+}
+
+/* The fight itself is visible between the bars. The plate never intercepts
+   a finger, even when the last frame of the cinematic is still fading out. */
+body.inUltimate #hud { opacity: 0; pointer-events: none }
+body.inUltimate #hud * { pointer-events: none !important }
+#ultimateShot {
+  position: fixed; inset: 0; pointer-events: none; isolation: isolate; z-index: 4;
+  opacity: var(--fade, 0); color: #fffdf6;
+  --bar: clamp(20px, 6.7vh, 80px);
+  background: linear-gradient(#06080d var(--bar), transparent var(--bar), transparent calc(100% - var(--bar)), #06080d calc(100% - var(--bar))),
+    radial-gradient(ellipse at 50% 46%, transparent 36%, #02041552 84%, #04030bbf);
+}
+#ultimateShot::before {
+  content: ''; position: absolute; inset: var(--bar) 0;
+  background: radial-gradient(ellipse, transparent 47%, color-mix(in srgb, var(--ink) 55%, transparent) 108%);
+  opacity: var(--glow);
+}
+#ultimateShot::after {
+  content: ''; position: absolute; inset: var(--bar) 0; z-index: -1;
+  background:
+    repeating-conic-gradient(from 6deg, #fff8 0deg .24deg, transparent .32deg 3deg, var(--spark) 3.1deg 3.25deg, transparent 3.35deg 11deg),
+    repeating-conic-gradient(from 19deg, #000b 0deg .44deg, transparent .55deg 7deg, #fff7 7.12deg 7.45deg, transparent 7.51deg 17deg);
+  mask-image: radial-gradient(ellipse, transparent 44%, #0009 76%, #000);
+  opacity: var(--speed, 0);
+}
+#ultimateShot > div {
+  position: absolute; bottom: calc(var(--bar) * .78); left: max(4.5vw, env(safe-area-inset-left));
+  padding: .3em 2.3em .36em .74em; width: fit-content; max-width: 86vw; box-sizing: border-box;
+  font: 900 italic clamp(20px, min(4vw, 5.5vh), 59px)/1.07 system-ui, sans-serif;
+  letter-spacing: -.042em; text-shadow: 0 2px 1px #000b, 0 3px 17px #000;
+  opacity: var(--reveal); transform: translateX(calc((var(--reveal) - 1) * 2em)) rotate(-2.2deg);
+}
+#ultimateShot > div::before, #ultimateShot > div::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(89deg, #030619fa 12%, #040a18dd 71%, transparent);
+  clip-path: polygon(3% 6%, 93% 2%, 74% 10%, 100% 9%, 91% 56%, 97% 54%, 83% 94%, 13% 98%, 0 100%, 2% 68%, 0 72%, 4% 12%);
+}
+#ultimateShot > div::after {
+  background: linear-gradient(96deg, var(--spark), var(--ink) 52%, transparent);
+  clip-path: polygon(4% 15%, 6% 14%, 2% 89%, 59% 90%, 52% 92%, 94% 92%, 19% 98%, 4% 96%, 7% 94%, 0 95%);
+}
+#ultimateShot small {
+  display: block; margin-bottom: .2em; color: color-mix(in srgb, var(--spark) 58%, white);
+  font: 800 .38em/1.3 system-ui; letter-spacing: .18em; text-transform: uppercase;
+}
+#ultimateShot b { display: block; text-wrap: balance; overflow-wrap: anywhere }
+@media (prefers-reduced-motion: reduce) {
+  #ultimateShot > div { transform: none }
+  #ultimateShot { background: none }
+}
+
+/* The controller shortcut replaces the changing combo prompts in a duel. */
+#simplePadSetting {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: #fff3da;
+  font-size: 14px;
+}
+#simplePadSetting span { flex: 1 1 260px }
+#menu #padSimpleToggle {
+  transition: none;
+  padding: 10px 16px;
+  background: #101f28;
+  border: 1px solid #ffdc9880;
+  color: #ffdd9e;
+  font-weight: 700;
+}
+#padSimpleToggle::before { content: '○'; margin-right: 9px }
+#menu #padSimpleToggle[aria-pressed=true] { color: #11242c; background: #ffda92 }
+#padSimpleToggle[aria-pressed=true]::before { content: '✓' }
+#simplePadHUD,
+.padSimple #hud.fighting :is(#skills, #artStatus, #bladeKeys, #bladeLesson, #mobility),
+.touch #simplePadSetting { display: none }
+.padSimple #duel:not(.knockout) #simplePadHUD {
+  display: flex;
+  width: fit-content;
+  margin: 7px auto 0;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2px;
+  font: 650 clamp(11px, 1.12vw, 15px)/1.15 system-ui, sans-serif;
+  color: #fff4dc;
+}
+#simplePadHUD span {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .48em 1.1em;
+  background: #0c1924ea;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+#simplePadHUD kbd {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.62em;
+  height: 1.62em;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  color: #102130;
+  background: #87ceff;
+  font: 850 1em/1 system-ui, sans-serif;
+  text-shadow: none;
+}
+#simplePadHUD [data-key=X] { background: #ff978a }
+#simplePadHUD span:last-child { color: #cbd6da; transition: background .12s, color .12s }
+#simplePadHUD.covered span:last-child { background: #0c514ef5; color: #b6fff1 }
+@media (min-width: 571px) and (max-width: 920px) {
+  .padSimple #duel:not(.knockout) .duelScore { margin-bottom: 49px }
+}
+@media (max-width: 700px) {
+  #simplePadHUD span { padding: .35em .8em; gap: .32em }
+  #simplePadHUD svg { display: none }
+}
+
+/* Only the temporary challenge at Kôri's feet, never an adventure objective. */
+#practiceBanner,
+.padIntro.usingPad #practiceBanner span,
+.padIntro:not(.usingPad, .touch) #saga .sagaPrompt kbd,
+.padIntro:not(.usingPad, .touch) #help kbd,
+.padIntro:not(.touch) #saga :is(.sagaGoal, .sagaMark, .sagaBag),
+.padIntro:not(.touch) #hud :is(#mobility, #skills, #bladeKeys, #artStatus, #openAtlas, #openMap, #sight) {
+  display: none;
+}
+.padIntro:not(.touch) #practiceBanner {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 4px;
+  padding: .8em 1.6em;
+  text-align: center;
+  font: 600 clamp(12px, 1.25vw, 17px)/1.35 system-ui, sans-serif;
+  color: #ffda92;
+  background: #0c1924ea;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+#practiceBanner span { color: #fff3da; font-size: .9em }
+@media (max-width: 860px) {
+  .padIntro:not(.touch) #hud #location { display: none }
+  .padIntro:not(.touch) #practiceBanner { left: 12px; transform: none; max-width: 65vw }
+}
+
+/* The same two face buttons travel from the title to the street and the duel. */
+#padTalkBack { display: none }
+.padSimple .speaking #padTalkBack { display: inline-flex; gap: 5px; align-items: center; margin-left: auto; font-size: 13px }
+.padSimple .speaking .talkKey { margin-left: 9px }
+body:not(.padSimple) :is(#padField, #padHold),
+.padSimple #hud :is(#actions button, #skills, #mobility, #bladeKeys, #artStatus, #challenge, #leaveDuel,
+  #unseal, #adventureButton, #supportCall, #bladeLesson, #elan kbd, #fightTerms:not(.battle) span),
+.padSimple #hud:not(.fighting) #pickFighter,
+.padSimple #hud:is(.talking,.knockout) :is(#padField,#padHold),
+.padSimple #hud.fighting #padField,
+.padSimple.padIntro #hud :is(#padField,#padHold),
+.padSimple #hud.fighting #pickFighter kbd,
+.padSimple #hud #fightLesson { display: none !important }
+.padSimple #hud #actions { display: flex; right: var(--pad) }
+.padSimple #hud.fighting #actions { right: var(--arena-x) }
+#padHold, #padField {
+  display: flex;
+  align-items: center;
+  font: 650 clamp(12px,1.08vw,16px)/1.2 system-ui,sans-serif;
+  color: #fff3da;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 6px #0004);
+}
+#padHold, #padField span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .5em 1.15em;
+  background: #0c1924ea;
+  clip-path: polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);
+}
+#padHold strong { color: #ffda92 }
+#padHold::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  transform-origin: left;
+  transform: scaleX(var(--held,0));
+  background: #ffcb71;
+}
+#padField { position: absolute; bottom: var(--pad); right: var(--pad); gap: 2px }
+#hud #padField kbd, #hud #padHold kbd, #quickMenu kbd {
+  display: inline-grid;
+  place-items: center;
+  height: 1.66em;
+  min-width: 1.66em;
+  padding: 0;
+  font: 850 1em/1 system-ui,sans-serif;
+  color: #102130;
+  background: #87ceff;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+}
+#hud #padField [data-key=X], #hud #padHold [data-key=X], #quickMenu button kbd { background: #ff978a }
+#quickMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%,#04172062,#081119c7);
+  backdrop-filter: blur(5px);
+}
+#quickMenu > div {
+  padding: clamp(18px,3.8vh,38px) clamp(20px,3vw,40px) 18px;
+  width: min(390px,92vw);
+  max-height: 94dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  background: linear-gradient(130deg,#202f36f7,#0d181cf7);
+  outline: 1px solid #ffdc904f;
+  outline-offset: -6px;
+  border-top: 3px solid #ffd585;
+  box-shadow: 0 18px 70px #0008;
+}
+#quickMenu h2 { font-size: clamp(24px,4.6vh,36px); color: #ffdfaa; text-align: center }
+#quickMenu nav { display: grid; overflow: auto; margin: clamp(10px,2.4vh,24px) 0; gap: 4px }
+#quickMenu nav button {
+  text-align: left;
+  padding: clamp(8px,1.7vh,15px) 20px;
+  font: 650 clamp(14px,2.1vh,18px)/1.25 system-ui,sans-serif;
+  background: #ffffff07;
+}
+#quickMenu nav button.more::after { content: '›'; float: right; font-size: 1.25em; line-height: .96 }
+#quickMenu nav button:focus, body:not(.usingPad) #quickMenu nav button:hover {
+  background: linear-gradient(105deg,#ffdfa4,#ffbf5a);
+  color: #192125;
+  outline: none;
+  clip-path: polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+#quickMenu footer { display: flex; justify-content: center; gap: 28px; font: 650 13px system-ui,sans-serif }
+#quickMenu footer kbd { margin-right: 5px }
+#quickMenu footer button { font: inherit }
+.padSimple #portraitSheet [data-pad]:not(:focus)::before { display: none }
+.padSimple #portraitUlt:not(:focus)::after { content: '▶' }
+@media (max-width: 920px) {
+  #padHold, #padField { font-size: 11px }
+  #padField { bottom: max(14px,var(--pad)); right: 12px }
+}
+@media (max-width: 620px) {
+  #hud #padHold { font-size: 10px; padding-inline: 10px }
+  #padField { flex-direction: column; align-items: flex-end }
+}

@@ -1,0 +1,78 @@
+// Sorted parcels for twenty years, stokes the boiler of the baths. Weighs everything by
+// eye, and people first. Cheats at every game, never on a scale. Owes a story if he
+// loses, and would rather not tell it: he stamped those parcels himself.
+export default {
+  vous: true,
+  open: [['Un bon kilo de trac dans chaque poche. Ça va te gêner pour viser. Tant mieux.', 'ruse'], ['Il dort ? Je vois un drap de deux cents grammes, et rien dessous. J’ai pesé vingt ans, moi.', 'doute']],
+  talks: [
+    {
+      text: 'La brouette est graissée. J’ai mis un coussin sur les poignées. Je ne suis pas un monstre.', mood: 'ruse',
+      calme: ['Elle attendra.', 'Elle a l’habitude. La dernière fois, elle a attendu un mariage.', 'ruse'],
+      vexe: ['Vous la pousserez très bien.', 'Moi ? J’ai un dos de soixante ans. C’est le même âge que moi, mais lui, il le dit.', 'colère'],
+      flatte: ['Un coussin ? Vous recevez bien.', 'Cent grammes de plumes. Personne ne le remarque jamais.', 'joie'],
+    },
+    {
+      text: 'Mon gendre regarde. Il ne dit rien. Il croit que je perds exprès. Laisse-le croire.', mood: 'ruse',
+      calme: ['Je ne lui dirai rien.', 'Lui non plus. Vous feriez de belles soirées.', 'joie'],
+      vexe: ['Il a l’air de bien s’amuser.', 'Lui ? C’est sa tête d’enterrement. Enfin, je crois. Il n’en a qu’une.', 'doute'],
+      flatte: ['Il a l’air fier de vous.', 'Fier, ça pèse combien ? Je ne l’ai jamais eu sur la balance.', 'peine'],
+    },
+    {
+      text: 'Tu la veux vraiment, ton histoire ? J’en ai de plus légères. J’en ai une avec un âne.', mood: 'peine',
+      calme: ['Celle-là.', 'Celle-là. Bon. Tu la prendras à deux mains.', 'peine'],
+      vexe: ['Vous avez peur de la raconter.', 'Peur de quoi ? J’ai tamponné, c’est tout. C’était mon métier. Joue !', 'colère'],
+      flatte: ['Elle est à vous. C’est vous qui choisirez.', 'Vingt ans de tri. On ne m’a jamais dit que quelque chose était à moi.', 'peine'],
+    },
+  ],
+  tone: {
+    calme: ['Trois réponses, zéro gramme de colère. Ta balance est en panne.', 'doute'],
+    vexe: ['Trois piques. Vingt grammes chacune. Au même endroit, ça finit par faire lourd.', 'colère'],
+    flatte: ['Trois compliments. Je les ai pesés. Il y en a deux de vrais.', 'ruse'],
+  },
+  recall: {
+    vu: ['Bon œil. Encore trois grammes d’attention, et je t’offre un bain.', 'ruse'],
+    aveugle: ['Rien remarqué, au stand d’avant ? Il y avait pourtant un colis en trop.', 'ruse'],
+    tort: ['Là, tu as mal pesé. Ça arrive. Moi, jamais.', 'colère'],
+    montre: ['Tu as promené {chose} devant tout le monde. Mon gendre a souri. Le premier en onze ans.', 'peine'],
+  },
+  claim: { anneaux: 'La moitié ment. Au relais aussi, sur les étiquettes.', lanternes: 'Souffler ? Je souffle dans une chaudière dix heures par jour.', bras: 'Une blague ? Attention, elle est lourde.' },
+  tease: ['Trop léger.', 'Retour à l’expéditeur.', 'Destinataire inconnu.'],
+  grudge: ['Livré. Bon.', 'Au gramme près. C’est agaçant.', 'La brouette n’aime pas ça.', 'Tu lances avec quoi ? Avec les sourcils ?'],
+  gloat: ['Pesé, emballé.', 'Livraison en main propre !', 'Vingt ans que je lance des colis. Les fragiles aussi.'],
+  excuse: ['Erreur d’étiquette.', 'Il manquait deux grammes.', 'C’est la vapeur. J’en ai plein les coudes.', 'Il est parti dans le casier du nord.'],
+  slipped: ['C’est pour équilibrer. Ne regarde pas.', 'Un petit poids en plus. Rien de grave.'],
+  wrong: [['Là, non ! Mets-moi sur une balance, tu verras !', 'colère'], ['Je triche, d’accord. Mais pas là. Là, je me reposais.', 'peine']],
+  slow: ['Une lettre va plus vite. À pied.', 'Je remets une bûche et je reviens ?'],
+  got: {
+    anneaux: [['C’est pour attraper les colis du haut.', 'ruse'], ['Elle a vingt ans de maison, cette canne. Un peu de respect.', 'colère']],
+    lanternes: [['De la ficelle à paquets. J’en ai toujours sur moi. Ce n’est pas un crime.', 'ruse'], ['Un colis qui vole, ça s’attache. C’est dans le manuel.', 'calme']],
+    bras: [['Deux kilos quatre. Je l’ai choisie moi-même.', 'joie'], ['Elle, au moins, on sait ce qu’elle pèse.', 'peine']],
+  },
+  proof: { montre: ['Pas devant mon gendre. Il va me regarder sans rien dire.', 'peur'], rend: ['Tu la rends, et pas un mot. C’est comme ça que mon gendre est entré dans la famille.', 'doute'], garde: ['Ça finit par peser, ces choses-là, dans une poche.', 'peine'] },
+  quits: ['Je pose tout. J’allais tricher. Tu m’avais rendu {chose} sans un mot. Voilà, c’est à l’équilibre.', 'calme'],
+  filch: ['C’est {chose} ! Au gramme près ! Tu avais ça sur toi !', 'colère'],
+  swap: {
+    offer: ['On échange nos paquets de points ? Le mien est plus lourd. À vue de nez.', 'ruse'],
+    lu: [['Ce panneau n’est pas étalonné.', 'colère'], ['À vue de nez, j’ai dit. Le nez est bon.', 'joie']],
+    cede: [['Affaire conclue. C’est lourd. Tu m’as donné le gros ? Pourquoi tu m’as donné le gros ?', 'doute'], ['Eh ! Doucement ! Il y avait du fragile, dedans !', 'peur']],
+    bluffe: ['Ne me pèse pas. C’est moi qui pèse les gens.', 'peur'],
+  },
+  crow: ['Gagné. Deux stères de bois. Commence par le petit.', 'La brouette chante. Tu l’entends ?'],
+  sore: [['Un stand. Quatre cents grammes, tout mouillé.', 'ruse'], ['Deux. La brouette me regarde drôlement.', 'doute'], ['Trois. Il va falloir que je te la raconte.', 'peine']],
+  poli: ['« Bonne mine, au kilo. »', '« Après toi, ça glisse. »', '« Un bain chaud, tout à l’heure ? »', '« Joli geste. »'],
+  rude: ['« Pousse ta carcasse. »', '« Ça manque de muscle. »', '« Tu vises comme un timbre. »', '« Emballage à revoir. »'],
+  jokes: [
+    { text: 'Un homme vient faire peser son chat. Le chat ne veut pas. Je pèse l’homme. Il repart avec un timbre sur le front.', stay: 'Penser à un poids de dix kilos.', lose: ['Voir le timbre.', 'Se demander où on l’a livré.'] },
+    { text: 'Mon gendre m’a parlé, une fois. Il a dit : « Attention. » J’étais déjà dans la bassine.', stay: 'Penser à de l’eau froide.', lose: ['Entendre le gendre.', 'Voir la bassine.'] },
+    { text: 'J’ai reçu une enclume marquée « fragile ». J’ai mal dormi pour elle.', stay: 'Compter les bûches.', lose: ['Imaginer Benzo la border.', 'Demander des nouvelles de l’enclume.'] },
+  ],
+  laughed: [['Ah ! Tu viens de perdre cent grammes !', 'joie'], ['Encore cent grammes ! Attention, tu vas t’envoler !', 'joie']],
+  straight: [['Rien. C’est mon gendre qui t’a montré ?', 'doute'], ['Rien. On te livre comme ça, ou il manque une pièce ?', 'peine']],
+  cracked: ['Ah ah ah ! Arrête, j’ai de la vapeur plein les yeux !', 'joie'], stony: ['Bien livrée. Un peu légère.', 'calme'],
+  stake: { what: 'l’histoire des cent onze colis', say: ['L’histoire contre la brouette. Des deux, c’est l’histoire la plus lourde.', 'peine'], paid: ['Elle est à toi. On ira s’asseoir. Ça se raconte assis.', 'peine'] },
+  recount: ['Repesez-moi ça.', 'colère'],
+  foot: ['Un kilo trois cents, et tiède. Voilà ce qui manquait sous le drap.', 'joie'],
+  gift: { garde: ['Mon gendre va être content. Il aura quelqu’un avec qui ne pas parler.', 'joie'], partage: ['On coupe la poire en deux. Pas le canard.', 'joie'] },
+  end: { doux: ['Je n’ai pas gagné, et je me sens plus léger. Vérifie. Non. Ne vérifie pas.', 'joie'], dur: ['Tu l’as gagnée, tu la prends. Avec ce qu’il y a dedans.', 'peine'] },
+  gagne: [['La brouette est à toi jusqu’à dimanche. Je t’ai laissé le coussin.', 'joie'], ['Pour l’histoire, reste là. On ne laisse pas partir un client à vide.', 'peine']],
+}

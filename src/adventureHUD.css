@@ -1,0 +1,313 @@
+/* Painted edges sit outside the buttons so their hit areas stay rectangular. */
+#hud :is(#adventureButton, #advTrail, #advClock, #advHonors) {
+  --night: #11192d;
+  --paper: #fff6db;
+  --sun: #ff922b;
+  --wash: linear-gradient(103deg, #0d1327 26%, #182338f2 76%, #171a2fdd);
+  --stroke: linear-gradient(105deg, #ea3b23 12%, var(--sun) 60%, #ffcf65);
+  isolation: isolate;
+  position: absolute;
+  color: var(--paper);
+  text-align: left;
+  text-shadow: 0 1px 3px #070d21bf;
+  filter: drop-shadow(0 3px 4px #0e132468);
+  font: 600 14px/1.16 var(--adv-text, system-ui);
+  font-variant-numeric: tabular-nums;
+}
+#hud :is(#adventureButton, #advTrail, #advClock, #advHonors)::before,
+#hud :is(#adventureButton, #advTrail, #advClock, #advHonors)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: var(--adv-brush);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+#hud :is(#adventureButton, #advTrail, #advClock, #advHonors)::before {
+  background: var(--stroke);
+  inset: auto -1% -4% -4%;
+  height: 24%;
+  transform: rotate(-1.5deg);
+}
+#hud :is(#adventureButton, #advTrail, #advClock, #advHonors)::after {
+  inset: -5% -5.5%;
+  background: radial-gradient(circle, #ffeed00c .9px, transparent 1.1px) 0 0/4px 4px, var(--wash);
+}
+#hud :is(#adventureButton b, #advTrail strong), #hud #advClock, #hud #advHonors {
+  font: 400 21px/1 var(--adv-display, Impact, sans-serif);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+#hud :is(#adventureButton, #advTrail) {
+  width: max-content;
+  align-items: center;
+  transition: filter .16s ease, scale .16s ease;
+}
+@media (hover: hover) {
+  #hud :is(#adventureButton, #advTrail):hover {
+    filter: brightness(1.15) drop-shadow(0 3px 4px #080f1ad6);
+    scale: 1.03;
+  }
+}
+#hud :is(#adventureButton, #advTrail):focus-visible {
+  outline: 2px solid #ffdc7f;
+  outline-offset: 4px;
+}
+#hud :is(#adventureButton, #advTrail):active { scale: .97 }
+#hud #adventureButton {
+  display: flex;
+  top: calc(var(--pad) + 48px);
+  right: var(--pad);
+  gap: 12px;
+  min-height: 57px;
+  padding: 8px 18px 9px;
+}
+#hud #adventureButton svg {
+  color: #ffb242;
+  flex: none;
+  width: 31px;
+  transform: rotate(-12deg);
+}
+#adventureButton small {
+  display: block;
+  margin: 3px 0 0;
+  max-width: 17vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: .01em;
+  color: #ffce8b;
+}
+#adventureButton kbd {
+  background: #fff3d4;
+  color: #11192d;
+  border: none;
+  border-radius: 2px;
+  text-shadow: none;
+  font: 800 11px/21px var(--adv-text, system-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transform: skew(-6deg);
+}
+body:not(.onQuest) #hud #adventureButton {
+  --wash: linear-gradient(105deg, #ff8024, #ffbb46 55%, #ff922b);
+  --stroke: linear-gradient(105deg, #151931 24%, #bf3124 65%, #ef4422);
+  color: var(--night);
+  text-shadow: none;
+}
+body:not(.onQuest) #hud #adventureButton :is(svg,small) { color: inherit }
+body:not(.onQuest) #adventureButton kbd { color: #fff2cc; background: #11192d }
+#advMenu { font-weight: bold; color: #ffcc77 }
+#hud #advTrail {
+  top: calc(clamp(12px, 1.35vw, 25px) + clamp(44px, 3.65vw, 61px) + 23px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 13px;
+  row-gap: 3px;
+  min-width: min(226px, 34vw);
+  max-width: min(36vw, 430px);
+  padding: 10px 24px 12px;
+}
+#hud #advTrail > span:first-child {
+  position: relative;
+  grid-row: 1 / 3;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #ffbc50aa;
+  border-radius: 50%;
+  background: #050d21ad;
+  color: transparent;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 3px #f4ba5610;
+}
+#advTrail > span:first-child::before {
+  content: '';
+  position: absolute;
+  inset: 14% 20% 20%;
+  background: linear-gradient(90deg, #ffd068 50%, #ff8523 50%);
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+}
+#advTrail > span:last-child {
+  color: #ffda92;
+  font-size: 13px;
+}
+#advTrail > span:first-child[hidden] ~ * { grid-column: 1 / -1; text-align: center }
+#hud #advClock {
+  top: var(--row, 112px);
+  left: var(--arena-x, var(--pad));
+  font-size: clamp(16px, 1.7vw, 24px);
+  padding: 8px 20px 10px;
+  color: #ffd490;
+  max-width: 27vw;
+  text-wrap: balance;
+}
+#hud.knockout #advClock { display:none !important }
+#hud:has(#advTrail:not([hidden])) :is(#bladeKeys, #course) { display:none !important }
+#hud:is(.fighting,.talking) :is(#adventureButton,#advTrail),
+#hud.portrait #advTrail,
+.onQuest :is(#portraitPlay, .playAs) { display:none !important }
+#hud:has(#advTrail:not([hidden])) #train { visibility: hidden }
+#hud:has(#advTrail:not([hidden])) #pickFighter { max-width: 26vw }
+.onQuest #pickFighter span:first-of-type {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body:not(.touch) #hud:has(#advTrail:not([hidden])) #toast {
+  top: auto;
+  bottom: max(22%, 150px);
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  width: max-content;
+  max-width: min(70vw, 650px);
+  background: linear-gradient(90deg, transparent, #11192dee 9% 91%, transparent);
+  font: 600 16px/1.28 var(--adv-text, system-ui);
+  padding: 9px 5%;
+}
+@media (max-width: 1000px), (max-height: 540px) {
+  #hud #adventureButton { gap: 8px; padding: 6px 12px 7px; min-height: 40px }
+  #hud #adventureButton small { display: none }
+  #hud #adventureButton svg { width: 23px }
+  #hud :is(#adventureButton b, #advTrail strong) { font-size: 18px }
+  #hud #advTrail { max-width: 39vw; padding: 8px 16px 9px; column-gap: 9px }
+  #advTrail > span:last-child { font-size: 12px }
+}
+@media (max-width: 760px) {
+  body:not(.touch) #hud #adventureButton { top: 168px }
+  body:not(.touch) #hud #advTrail { top: 125px; max-width: 51vw }
+  body:not(.touch) #hud:has(#advTrail:not([hidden])) #adventureButton { display: none }
+  #hud #advClock { padding: 6px 11px 8px }
+}
+.touch #hud #adventureButton {
+  top: calc(var(--safe-top) + 42px);
+  left: 47%;
+  right: auto;
+  transform: translateX(-50%);
+  min-height: 36px;
+  padding: 4px 10px 6px;
+  gap: 5px;
+}
+.touch #hud #adventureButton small,
+.touch #hud:has(#advTrail:not([hidden])) #adventureButton { display: none }
+.touch #hud #adventureButton svg { width: 20px }
+.touch #hud :is(#adventureButton b, #advTrail strong) { font-size: 17px }
+.touch #hud #advTrail {
+  top: calc(var(--safe-top) + 42px);
+  padding: 6px 15px 8px;
+  max-width: 40vw;
+  min-width: 0;
+  gap: 2px 9px;
+}
+.touch #hud #advTrail > span:first-child { width: 26px; height: 26px }
+.touch #advTrail > span:last-child { font-size: 11.5px }
+.touch #hud #advClock { padding: 6px 12px 8px; font-size: 15px }
+@media (orientation: landscape) {
+  .touch #hud:has(#course:not([hidden])) #adventureButton { top: calc(var(--safe-top) + 82px) }
+}
+@media (orientation: portrait) {
+  .touch #hud:has(#advTrail:not([hidden])) #pickFighter { max-width: 42vw }
+  .touch #hud #adventureButton {
+    top: calc(var(--safe-top) + 126px);
+    left: auto;
+    right: var(--safe-right);
+    transform: none;
+  }
+  .touch #hud #advTrail { top: calc(var(--safe-top) + 171px); max-width: 87vw }
+}
+@media (max-width: 570px) {
+  #hud #advClock { max-width: calc(100vw - 172px); font-size: 14px }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .touch #hud #advTrail { padding: 4px 10px 6px; gap: 1px 6px }
+  .touch #hud #advTrail strong { font-size: 15px }
+  .touch #advTrail > span:last-child { font-size: 11px }
+}
+
+#advHonors { display: none }
+.inauguration #hud #advHonors {
+  --wash: linear-gradient(102deg,#0d1327 17%,#151c31f2 64%,#101930c9 82%,#10193000);
+  display: block;
+  top: 59%;
+  left: 52%;
+  width: min(44vw, 580px);
+  padding: .8em 1.24em .99em;
+  transform: translateY(-42%) rotate(-3.2deg);
+  font-size: clamp(24px, 2.85vw, 42px);
+  color: #ffae45;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #070e20;
+}
+.inauguration #hud #advHonors::before {
+  height: 97%;
+  inset: 5% 1% auto -5%;
+  transform: rotate(-3deg);
+  background: linear-gradient(109deg,#c82b1d 6%, #fa5c23 12%, #ffb442 57%, #ff822300 84%);
+}
+.inauguration #hud #advHonors::after {
+  inset: -3% -4%;
+  background: radial-gradient(circle, #ffd28812 1px, transparent 1.2px) 0 0/5px 5px, var(--wash);
+}
+#advHonors small {
+  display: block;
+  margin: 0;
+  color: #ffe8bc;
+  font: 700 clamp(10px, .96vw, 14px)/1.2 var(--adv-text, system-ui);
+  letter-spacing: .18em;
+}
+#advHero {
+  display: block;
+  position: relative;
+  margin: .045em 0 .11em;
+  color: #fff8df;
+  font-size: 2em;
+  line-height: .96;
+  text-shadow: -2px 3px 0 #131623, -4px 5px 0 #be3823;
+  overflow-wrap: anywhere;
+}
+.inauguration #hud :is(#location,#chakra,#mobility,#skills,#artStatus,#sight,#bladeKeys,#meetStrip,#actions #help,#adventureButton,#toast) {
+  display: none !important;
+}
+.inauguration #hud #actions #togglePortrait {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  font: 600 14px/1.15 var(--adv-text, system-ui);
+  color: #fff3dc;
+  background: #11192dcb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inauguration #advHonors { animation: advHonorsReveal .44s cubic-bezier(.15,.83,.33,1) both }
+  .inauguration #advHero { animation: advInkStamp .28s .18s ease-out both; transform-origin: 28% 50% }
+  @keyframes advHonorsReveal {
+    from { opacity: 0; translate: 7% 0; clip-path: inset(-15% 100% -15% -15%) }
+    to { opacity: 1; translate: 0; clip-path: inset(-15%) }
+  }
+  @keyframes advInkStamp {
+    from { opacity: 0; scale: 1.27 }
+    65% { opacity: 1; scale: .91 }
+  }
+}
+@media (orientation: portrait) {
+  .inauguration #hud #advHonors {
+    top: auto;
+    bottom: max(5%, var(--safe-bottom, 10px));
+    left: 10%;
+    width: 84%;
+    transform: rotate(-3deg);
+    font-size: clamp(21px,5vw,36px);
+    padding: .71em 1em;
+  }
+}
+@media (max-height: 430px) {
+  .inauguration #hud #advHonors { font-size: clamp(18px, 3vw, 24px); padding: .65em .92em .85em }
+  #advHonors small { font-size: 9px; letter-spacing: .12em }
+}
+@media (max-width: 660px) and (orientation: landscape) {
+  .inauguration:not(.touch) #hud #actions { right: auto; left: var(--pad) }
+}

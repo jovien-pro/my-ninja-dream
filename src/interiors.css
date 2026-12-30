@@ -1,0 +1,518 @@
+#hud.indoors > :not(#roomHud, #touchControls),
+#hud.indoors #touchControls button:not(#centerView),
+#hud:not(.indoors) #roomHud { display: none }
+body:has(#menu:not([hidden]), dialog[open]) #enterRoom {
+  display: none;
+}
+#enterRoom,
+#roomActions,
+#roomLocation {
+  position: absolute;
+  color: #fff5df;
+  font: 700 16px/1.18 var(--adv-text);
+  filter: drop-shadow(0 3px 6px #0e132468);
+}
+#enterRoom,
+#roomLocation {
+  isolation: isolate;
+  width: max-content;
+}
+#enterRoom::before,
+#roomLocation::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -6% -5%;
+  background: linear-gradient(105deg, #121c30 9%, #182338f2 79%, #171a2fdd);
+  mask: var(--adv-brush) center/100% 100% no-repeat;
+}
+#hud #enterRoom {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  left: 50%;
+  translate: -50% 0;
+  bottom: clamp(72px, 12vh, 123px);
+  padding: 10px 24px;
+  max-width: 62vw;
+  min-height: 48px;
+}
+#enterRoom b {
+  font: 400 23px/1 var(--adv-display);
+  text-transform: uppercase;
+  color: #ffc465;
+}
+#enterRoom span {
+  text-align: left;
+  min-width: 0;
+  border-left: 1px solid #ffc46566;
+  padding-left: 11px;
+}
+#hud:has(#enterRoom:not([hidden])) :is(#toast, #artStatus, #bladeKeys) {
+  display: none;
+}
+#hud #enterRoom:hover,
+#roomActions button:hover {
+  filter: brightness(1.22);
+}
+#hud #enterRoom kbd,
+#roomActions kbd {
+  background: #ffeed0;
+  color: #162033;
+  padding: 3px 7px;
+  font: 700 13px/1.2 var(--adv-text);
+  border-radius: 2px;
+  border: none;
+  text-shadow: none;
+  white-space: nowrap;
+}
+#roomLocation,
+#roomActions {
+  top: max(22px, env(safe-area-inset-top));
+}
+#roomLocation {
+  left: max(var(--pad), env(safe-area-inset-left));
+  padding: 9px 26px 13px;
+  max-width: 44vw;
+}
+#roomLocation small {
+  display: block;
+  color: #ffd48e;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+#roomLocation strong {
+  display: block;
+  font:
+    400 28px/1.03 Georgia,
+    serif;
+}
+#roomActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  right: max(var(--pad), env(safe-area-inset-right));
+}
+#roomActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 3px;
+  background: #101927dc;
+  border-bottom: 2px solid #dfb373;
+}
+#roomActions #exitRoom {
+  background: #9c381e;
+  border-color: #ffb64a;
+}
+.touch #hud.indoors #centerView {
+  top: auto;
+  right: var(--safe-right);
+  bottom: calc(26px + var(--safe-bottom));
+}
+.touch #hud.indoors #stick {
+  translate: none;
+}
+.touch #roomActions button {
+  min-height: 42px;
+}
+.touch #hud #enterRoom {
+  bottom: calc(var(--safe-bottom) + 99px);
+  max-width: 42vw;
+}
+@media (max-width: 950px), (max-height: 560px) {
+  #roomLocation {
+    padding: 7px 14px 9px;
+    max-width: 39vw;
+  }
+  #roomLocation strong {
+    font-size: 20px;
+  }
+  #roomLocation small {
+    font-size: 9px;
+  }
+  #hud #roomActions button {
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+  #roomActions,
+  #roomLocation {
+    top: max(12px, env(safe-area-inset-top));
+  }
+  #hud #enterRoom {
+    padding: 8px 14px;
+    min-height: 42px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  #enterRoom b {
+    font-size: 19px;
+  }
+}
+@media (max-width: 720px) {
+  #roomActions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  #roomLocation {
+    max-width: 49vw;
+  }
+  #hud #roomActions button {
+    min-height: 36px;
+  }
+}
+@media (orientation: portrait) {
+  .touch #hud #enterRoom {
+    max-width: 85vw;
+    bottom: calc(var(--safe-bottom) + 295px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view {
+    animation: none;
+  }
+}
+#roomPrompts {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 68vw;
+  color: #fff5df;
+  font: 600 16px/1.26 var(--adv-text);
+  filter: drop-shadow(0 3px 6px #0e132468);
+}
+#roomUse,
+#roomChoices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#roomUse button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 15px;
+  border-radius: 3px;
+  background: #101927f2;
+  border-bottom: 2px solid #e6b461;
+  font: inherit;
+}
+#hud #roomUse button:hover {
+  filter: brightness(1.24);
+}
+#roomUse #roomMeal {
+  background: #9a361e;
+  border-color: #ffbe55;
+}
+#roomUse #roomNext {
+  font-size: 14px;
+  color: #ffdc91;
+}
+#roomUse kbd {
+  font: 700 13px var(--adv-text);
+  padding: 3px 6px;
+  background: #fff1cf;
+  color: #182138;
+  border: none;
+  text-shadow: none;
+  border-radius: 2px;
+}
+#roomNotice {
+  width: fit-content;
+  max-width: min(100%, 480px);
+  min-width: 222px;
+  padding: 12px 21px;
+  border-block: 1px solid #ffc669;
+  background: linear-gradient(115deg, #101927fa, #23263bee);
+  text-align: center;
+}
+#roomNotice strong {
+  font:
+    22px/1.1 Georgia,
+    serif;
+  color: #ffcd7a;
+}
+#roomNotice span:not(:empty) {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#roomNotice div {
+  margin-top: 9px;
+  height: 3px;
+  background: #ffeaca40;
+}
+#roomNotice i {
+  display: block;
+  height: 100%;
+  background: #ffbf59;
+  transform-origin: left;
+}
+#hud #roomTalk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(590px, 85vw);
+  width: max-content;
+  min-height: 48px;
+  padding: 10px 19px;
+  color: #fff2d6;
+  text-align: left;
+  border-block: 1px solid #ffc669;
+  font: 500 17px/1.26 var(--adv-text);
+  background: #101927f0;
+}
+#roomTalk strong {
+  font:
+    22px/1 Georgia,
+    serif;
+  color: #ffcb78;
+}
+#roomTalk span:empty {
+  display: none;
+}
+#roomTalk b {
+  font-size: 15px;
+}
+#roomUse:not([hidden]) + #roomTalk strong {
+  display: none;
+}
+#roomUse:not([hidden]) + #roomTalk {
+  padding: 9px 14px;
+  min-height: 46px;
+  border-radius: 3px;
+  border-top: 0;
+  border-bottom-width: 2px;
+}
+.touch #roomPrompts {
+  bottom: max(var(--safe-bottom), 5vh);
+  max-width: 62vw;
+}
+.touch #hud #roomTalk {
+  max-width: 53vw;
+  font-size: 15px;
+}
+@media (orientation: portrait), (max-width: 590px) {
+  #hud #roomTalk {
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .touch #roomPrompts {
+    bottom: max(155px, calc(var(--safe-bottom) + 145px));
+    max-width: 92vw;
+  }
+  .touch #hud #roomTalk {
+    max-width: 88vw;
+  }
+  #roomTalk span {
+    order: 1;
+    width: 100%;
+  }
+  #roomTalk kbd {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 940px), (max-height: 540px) {
+  #roomPrompts {
+    font-size: 14px;
+    bottom: 15px;
+  }
+  #roomNotice {
+    padding: 8px 13px;
+  }
+  #roomNotice strong {
+    font-size: 18px;
+  }
+  #hud #roomChoices button {
+    padding: 8px 11px;
+    min-height: 42px;
+    gap: 6px;
+  }
+  #roomUse,
+  #roomChoices {
+    gap: 4px;
+  }
+}
+#roomHud:has(#roomUse:not([hidden])) #questCompass {
+  bottom: 118px;
+}
+#roomHud:has(#roomNotice:not([hidden])) #questCompass {
+  visibility: hidden;
+}
+#roomPlan {
+  position: absolute;
+  left: max(var(--pad), env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: clamp(124px, 13vw, 188px);
+  color: #ffedc8;
+  font: 700 14px/1.1 var(--adv-text);
+  filter: drop-shadow(0 2px 6px #1117279c);
+}
+#roomPlan svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.3;
+}
+#roomPlan div {
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #101927dd;
+  border-bottom: 2px solid #dfb373;
+}
+#roomPlan[aria-expanded='false'] .planLabels {
+  display: none;
+}
+#roomPlan .planLabels {
+  font: 700 0.88px var(--adv-text);
+}
+.touch #roomPlan {
+  width: clamp(90px, 16vh, 142px);
+  bottom: auto;
+  top: max(88px, calc(env(safe-area-inset-top) + 77px));
+}
+.touch #roomPlan div {
+  display: none;
+}
+#roomPlan[aria-expanded='true'] {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  translate: -50% -50%;
+  width: min(92vw, 89dvh, 580px);
+  padding: 10px;
+  background: #101927ee;
+  border-block: 2px solid #dfb373;
+  z-index: 4;
+}
+#roomPlan[aria-expanded='true'] div {
+  display: inline-flex;
+  background: none;
+  border: none;
+}
+@media (max-height: 360px) {
+  .touch #roomPlan[aria-expanded='false'] svg {
+    display: none;
+  }
+  .touch #roomPlan[aria-expanded='false'] div {
+    display: inline-flex;
+  }
+}
+
+/* The two-button layout keeps the conversation and the floor plan visible.
+   Object prompts share one line instead of showing the full control scheme. */
+.padSimple #roomActions,
+.padSimple #roomUse,
+.padSimple #hud #roomTalk:has(span:empty),
+.padSimple #roomTalk :is(kbd, b),
+.padSimple #roomPlan[aria-expanded='false'] div,
+.padSimple #roomChoices:has(#roomTalk[hidden], #roomTalk span:empty) {
+  display: none;
+}
+.padSimple #roomHud #questCompass {
+  bottom: max(106px, 16vh);
+}
+.padSimple #roomHud:has(#roomPadList:not([hidden]), #roomTalk:not([hidden]) span:not(:empty)) #questCompass {
+  visibility: hidden;
+}
+#roomPad {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  max-width: 100%;
+}
+#roomPadList {
+  position: relative;
+  justify-self: stretch;
+  min-width: min(247px, 66vw);
+  max-height: 48dvh;
+  overflow: auto;
+  padding: 5px;
+  background: #101927f5;
+  border-block: 1px solid #ffc669;
+  scrollbar-color: #e6b461 #101927;
+  scrollbar-width: thin;
+}
+#roomPadList > div {
+  padding: .44em 1.2em;
+}
+#roomPadList [aria-selected=true] {
+  background: #ffda92;
+  color: #11242c;
+  text-shadow: none;
+}
+#roomPadHints {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .42em 1.25em;
+  padding: .58em 1.12em;
+  border-bottom: 2px solid #e6b461;
+  background: #101927f2;
+  border-radius: 3px;
+  font: 650 clamp(13px, 1.18vw, 16px)/1.18 system-ui, sans-serif;
+}
+#roomPadHints span {
+  display: flex;
+  gap: .5em;
+  align-items: center;
+}
+#roomPadHints span:first-child {
+  order: 1;
+  color: #ffda92;
+  font-size: .94em;
+}
+#roomPadHints span:first-child:empty { display: none }
+#roomPadHints span:last-child { order: 2 }
+#roomPadHints kbd,
+.padSimple #roomPlan kbd {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.62em;
+  height: 1.62em;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: #102130;
+  background: #87ceff;
+  font: 850 1em/1 system-ui, sans-serif;
+  text-shadow: none;
+}
+#roomPadHints span:last-child kbd,
+.padSimple #roomPlan kbd { background: #ff978a }
+/* Leave the gold marker and the player's hands in view while choosing. */
+@media (min-width: 760px) {
+  .padSimple #roomPrompts:has(#roomPadList:not([hidden])) {
+    left: auto;
+    right: max(var(--pad), env(safe-area-inset-right));
+    translate: none;
+  }
+}
+@media (max-width: 850px) {
+  .padSimple #roomPrompts { max-width: 92vw }
+  .padSimple #roomPlan[aria-expanded=false] {
+    top: max(14px, env(safe-area-inset-top));
+    right: max(var(--pad), env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    width: clamp(87px, 18vw, 135px);
+  }
+  #roomPadHints { column-gap: .85em }
+}

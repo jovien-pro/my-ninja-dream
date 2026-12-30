@@ -1,0 +1,494 @@
+/* Each trial uses the journal's type and pigment. The two paint layers are
+   kept behind the controls so focus rings and touch targets stay intact. */
+.advPuzzle {
+  --ap-paper: #fff7df;
+  --ap-ink: #162039;
+  --ap-red: #b22f19;
+  --ap-orange: #ff922b;
+  --ap-blue: #1b5396;
+  --ap-text: var(--adv-text, system-ui, sans-serif);
+  --ap-display: var(--adv-display, Impact, 'Arial Narrow', sans-serif);
+  --ap-gap: clamp(7px, 1.65dvh, 13px);
+  --ap-dots: radial-gradient(circle at 2px 2px, #6379b444 1px, transparent 1.15px) 0 0 / 5px 5px;
+  --ap-rip: polygon(3% 3%, 81% 0, 76% 3%, 100% 1%, 97% 47%, 99% 39%, 96% 97%, 26% 100%, 32% 97%, 0 100%, 3% 54%, 1% 64%);
+  container-type: inline-size;
+  color: var(--ap-ink);
+  font: 500 15px/1.32 var(--ap-text);
+  letter-spacing: normal;
+  text-shadow: none;
+  text-align: left;
+}
+.advPuzzle button {
+  position: relative;
+  min-height: 41px;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  text-transform: none;
+  text-align: center;
+  transition: transform .12s, filter .12s;
+  touch-action: manipulation;
+}
+.advPuzzle svg { display: block; pointer-events: none }
+.advPuzzle button:disabled { cursor: auto }
+.advPuzzle button:focus-visible { outline: 3px solid var(--ap-red); outline-offset: 1px; z-index: 1 }
+.advPuzzle .apRead {
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-bottom: var(--ap-gap);
+}
+.advPuzzle .apRead span { flex: 1 1 190px; text-wrap: pretty }
+.advPuzzle :is(strong, .apTools button, .apSequence > div, .apSigns button, .apTeams b, .apPosts b,
+     .apPosts em, .apWave b, .apWave span, .apBells button, .apEntry, .apSlots span) {
+  font: 19px/1.06 var(--ap-display);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.advPuzzle strong, .advPuzzle .apTools button, .advPuzzle .apSequence,
+.advPuzzle .apTeams button, .advPuzzle .apSigns button, .advPuzzle .apWaves {
+  position: relative;
+  isolation: isolate;
+}
+.advPuzzle strong { display: inline-block; font-size: 22px; padding: 5px 17px 7px; color: var(--ap-paper) }
+.advPuzzle strong::before,
+.advPuzzle .apTools button::before,
+.advPuzzle .apSequence::before,
+.advPuzzle .apWaves::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ap-ink);
+  mask-image: var(--adv-brush, none);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  clip-path: var(--ap-rip);
+}
+.advPuzzle strong::before { background: linear-gradient(90deg, #911f16, #d33f1e); transform: rotate(-1.5deg) }
+.advPuzzle .apTools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--ap-gap);
+}
+.advPuzzle .apTools button {
+  display: inline-flex;
+  gap: .3em;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 18px;
+  color: var(--ap-paper);
+  padding: 8px 20px;
+}
+.advPuzzle .apTools svg { width: 1.09em; flex-shrink: 0 }
+.advPuzzle .apTools button::before { transform: skewX(-5deg) }
+.advPuzzle .apTools .apPrimary { color: var(--ap-ink); padding-inline: 25px; font-size: 20px }
+.advPuzzle .apTools .apPrimary::before {
+  background: linear-gradient(167deg, #ffca43, var(--ap-orange) 60%, #fa7626 61%);
+}
+.advPuzzle .apPrimary:disabled { filter: grayscale(1); opacity: .58 }
+.advPuzzle .apTools .apHint { color: var(--ap-ink); padding-inline: 14px }
+.advPuzzle .apTools .apHint::before { background: #d3b58565 }
+.advPuzzle .apTools .apHint svg { width: 1.27em }
+.advPuzzle .apStatus {
+  text-align: center;
+  min-height: 1.42em;
+  margin-top: 6px;
+  font-weight: 720;
+  font-size: 13px;
+  color: #962911;
+}
+.advPuzzle button.apClue { outline: 3px solid var(--ap-red); outline-offset: 0; z-index: 1 }
+@media (hover: hover) {
+  .advPuzzle button:enabled:hover { transform: translateY(-2px); filter: brightness(1.09) drop-shadow(0 2px 0 #15203940) }
+}
+.advPuzzle button:enabled:active { transform: translateY(1px) scale(.97) }
+
+/* Seals called by the teacher and four elemental answer keys. */
+.advPuzzle :is(.apSequence, .apSigns, .apTeams) { display: flex; justify-content: center; gap: clamp(3px, 1cqw, 8px) }
+.advPuzzle .apSequence { padding: 17px 6%; margin-bottom: var(--ap-gap); gap: clamp(5px, 3cqw, 28px) }
+.advPuzzle .apSequence::before, .advPuzzle .apWaves::before {
+  clip-path: polygon(0 3%, 16% 2%, 15% 1%, 99.8% 0, 99% 39%, 100% 33%, 98% 97%, 60% 100%, 63% 98%, 0 99%, 1% 70%, 0 75%);
+  background: var(--ap-dots), linear-gradient(118deg, #101931, #203b63 52%, #101931);
+}
+.advPuzzle .apSequence::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8% 3%;
+  background: radial-gradient(ellipse, #1d3354 22%, transparent 85%),
+    repeating-conic-gradient(from 6deg, #fff4 0deg .45deg, transparent .5deg 4.5deg);
+  opacity: .52;
+}
+.advPuzzle .apSequence > div,
+.advPuzzle .apSigns button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  flex: 0 1 clamp(48px, 15cqw, 94px);
+  padding: 3px 0;
+  font-size: clamp(15px, 3.2cqw, 21px);
+}
+.advPuzzle .apSequence > div {
+  position: relative;
+  min-width: 0;
+  height: clamp(60px, 15cqw, 88px);
+  color: #ffdd90;
+}
+.advPuzzle .apSequence > div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -14%;
+  top: 44%;
+  width: 12%;
+  aspect-ratio: 1;
+  background: var(--ap-orange);
+  clip-path: polygon(0 0,100% 50%,0 100%,29% 50%);
+}
+.advPuzzle .apSequence > div:not(:has(svg))::before {
+  content: '';
+  position: absolute;
+  width: min(60%, 46px);
+  aspect-ratio: 1;
+  border: 2px dashed #ffedc477;
+  border-radius: 50%;
+}
+.advPuzzle .apSequence > div.apNext:not(:has(svg))::before { border: 3px solid #ffbd3c; box-shadow: 0 0 12px #ff922b80 }
+.advPuzzle .apSequence .apGood { color: #93e8ff }
+.advPuzzle .apSequence .apSinging { color: white; filter: drop-shadow(0 0 7px #ffbd35) }
+.advPuzzle :is(.apSequence, .apSigns) svg {
+  color: #101935;
+  width: clamp(30px, 10.3cqw, 56px);
+  height: auto;
+  filter: drop-shadow(0 1px 0 #fff8);
+}
+.advPuzzle .apSequence svg { filter: drop-shadow(0 0 1.5px #fff5d5) }
+.advPuzzle .apSigns button, .advPuzzle .apTeams button {
+  padding: 8px 1px;
+  flex-basis: clamp(54px, 20cqw, 104px);
+}
+.advPuzzle :is(.apSigns,.apTeams) button::before, .advPuzzle :is(.apSigns,.apTeams) button::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ap-ink);
+  clip-path: polygon(4% 2%,100% 0,97% 91%,92% 98%,0 100%);
+}
+.advPuzzle :is(.apSigns,.apTeams) button::after {
+  inset: 2px 3px 4px 2px;
+  background: linear-gradient(150deg, #fffbee 55%, #efdbb7);
+}
+.advPuzzle .apSigns button:disabled { opacity: .61; filter: saturate(.75) }
+.advPuzzle .apSigns button.apClue::after, .advPuzzle .apTeams button[aria-pressed=true]::after {
+  background: linear-gradient(155deg, #ffd962, var(--ap-orange) 72%, #ea6b1c 73%);
+}
+
+/* Broken water seal. One warm core, cold sparks only in powered channels. */
+.advPuzzle .apNetwork { display: flex; align-items: center; justify-content: center; gap: clamp(15px, 5cqw, 38px) }
+.advPuzzle .apBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(57%, clamp(192px, 43dvh, 314px));
+  flex-shrink: 0;
+  padding: 7px;
+  gap: 2px;
+  background: #0e162a;
+  border: 3px double #f89b32;
+  box-shadow: 3px 4px 0 var(--ap-ink), -2px -2px 0 var(--ap-ink);
+}
+.advPuzzle .apBoard button {
+  aspect-ratio: 1;
+  background: linear-gradient(143deg,#303e5a,#19233c);
+  color: #8d99aa;
+}
+.advPuzzle .apBoard button.apLit {
+  background: radial-gradient(#28588b, #133b6f);
+  color: #79e7ff;
+}
+.advPuzzle .apBoard button.apLit svg { filter: drop-shadow(0 0 4px #14adff9c) }
+.advPuzzle .apBoard button:focus-visible { outline-color: #ffe797; outline-offset: -3px }
+.advPuzzle .apBoard button.apClue { background: #bb361f; color: var(--ap-paper) }
+.advPuzzle .apBoard svg { width: 100%; height: auto }
+.advPuzzle .apBrief { max-width: 255px }
+.advPuzzle .apBrief span { display: block }
+.advPuzzle .apBrief .apTools { justify-content: start }
+.advPuzzle .apBrief .apStatus { text-align: inherit }
+.advPuzzle .apSeals { display: flex; gap: 2px; margin: 12px 6px 15px; transform: skew(-18deg) }
+.advPuzzle .apSeals i { width: 19px; height: 7px; background: #16203933 }
+.advPuzzle .apSeals .apPowered { background: var(--ap-blue) }
+
+/* Rescue orders. The team crest remains visible as assignments change. */
+.advPuzzle .apTeams button { flex: 1; padding-block: 6px 9px }
+.advPuzzle .apTeams b { vertical-align: middle; font-size: clamp(16px, 3.3cqw, 21px) }
+.advPuzzle .apTeams svg { display: inline-block; width: 31px; vertical-align: middle; margin-right: 5px; color: var(--ap-blue) }
+.advPuzzle .apTeams button[aria-pressed=true] svg { color: var(--ap-ink) }
+.advPuzzle .apTeams button.apUsed svg { color: var(--ap-red) }
+.advPuzzle .apTeams span { display: block; font-size: 13px; font-weight: 500; margin-top: 2px }
+.advPuzzle .apPosts { display: grid; gap: 4px; margin-top: var(--ap-gap) }
+.advPuzzle .apPosts button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 4px 9px;
+  background: linear-gradient(95deg, #b27b3818, #fffaf060);
+  border-bottom: 1px solid #16203933;
+  font-size: 14px;
+}
+.advPuzzle .apPosts b { display: inline-block; min-width: 63px; font-size: 17px; color: var(--ap-red) }
+.advPuzzle .apPosts em {
+  text-align: center;
+  width: 88px;
+  flex-shrink: 0;
+  padding-block: 7px;
+  font-size: 16px;
+  color: var(--ap-blue);
+  background: #2464a61c;
+  clip-path: var(--ap-rip);
+}
+.advPuzzle .apPosts .apSent em { background: var(--ap-blue); color: var(--ap-paper) }
+.advPuzzle .apPosts .apClue em { background: var(--ap-orange); color: var(--ap-ink) }
+
+/* Lighthouse receiver. Signal and response use different line styles as well as colours. */
+.advPuzzle .apWaves { padding: 12px 6% }
+.advPuzzle .apWaves::after {
+  content: '';
+  position: absolute;
+  inset: 5% 4%;
+  z-index: -1;
+  background: var(--ap-dots), linear-gradient(118deg, #101931, #203b63 52%, #101931);
+  clip-path: polygon(0 1%, 100% 0, 100% 99%, 0 100%);
+}
+.advPuzzle .apWave {
+  display: grid;
+  grid-template-columns: 90px 1fr 42px 25px 42px;
+  align-items: center;
+  gap: 6px;
+  color: var(--ap-paper);
+  padding-block: 9px;
+}
+.advPuzzle .apWave + .apWave { border-top: 1px solid #fff3d436 }
+.advPuzzle .apWave button {
+  font: 800 24px/1 var(--ap-text);
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+  clip-path: var(--ap-rip);
+}
+.advPuzzle .apWave button:focus-visible { background: var(--ap-orange) }
+.advPuzzle .apWave span { font-size: 24px; font-variant-numeric: tabular-nums; text-align: center }
+.advPuzzle .apWave svg { display: block; width: 100%; height: 50px; color: #80c4ff }
+.advPuzzle .apWave.apGood, .advPuzzle .apWave.apGood svg { color: #7dffe3 }
+.advPuzzle .apWave.apPlaying { background-color: #f7ce7f22 }
+.advPuzzle .apWave.apPlaying b { color: #ffc968 }
+
+/* The secret chimes, the reply from the forest and a ruled page for guesses. */
+.advPuzzle .apCipher { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--ap-gap) }
+.advPuzzle :is(.apBells, .apSlots) { display: flex; justify-content: center; align-items: center; gap: 5px }
+.advPuzzle .apSlots { margin-block: 0 var(--ap-gap); gap: 10px }
+.advPuzzle .apSlots span {
+  width: 44px;
+  text-align: center;
+  font-size: 25px;
+  line-height: 42px;
+  border-radius: 50%;
+  color: #ffcc78;
+  background: var(--ap-ink);
+  outline: 1px dashed #ffcc7888;
+  outline-offset: -4px;
+}
+.advPuzzle .apSlots .apChosen { background: var(--ap-red); color: var(--ap-paper); outline-style: solid }
+.advPuzzle .apBells { border-top: 4px solid var(--ap-ink); padding-inline: 4px }
+.advPuzzle .apBells button {
+  flex: 1;
+  padding: 7px 3px;
+  max-width: 62px;
+  background: #b07f401b;
+  clip-path: polygon(0 0,100% 0,96% 97%,47% 91%,0 100%);
+}
+.advPuzzle .apBells button[aria-pressed=true] { background: var(--ap-blue); color: var(--ap-paper) }
+.advPuzzle .apBells button:is(:focus-visible,.apClue) { background: var(--ap-orange); color: var(--ap-ink) }
+.advPuzzle .apBells svg { width: 100%; max-height: 48px; color: var(--ap-ink); margin-bottom: 4px }
+.advPuzzle .apSheet { background: linear-gradient(#b1793613, #fff6dd59); border-bottom: 2px solid #ae83544a }
+.advPuzzle .apEntry {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, 1.1fr);
+  text-align: center;
+  align-items: center;
+  padding: 7px 2px;
+  border-bottom: 1px solid #16203922;
+}
+.advPuzzle .apLog span:nth-child(2) { color: var(--ap-blue) }
+.advPuzzle .apLog span:nth-child(3) { color: var(--ap-red) }
+.advPuzzle .apSheet > .apEntry { font-size: 15px; color: var(--ap-paper); background: var(--ap-ink); clip-path: var(--ap-rip) }
+.advPuzzle .apLegend { padding: 12px; font-size: 13px; text-wrap: pretty }
+.advPuzzle .apLog { max-height: 170px; overflow-y: auto }
+
+@media (prefers-reduced-motion: no-preference) {
+  .advPuzzle .apBells button[aria-pressed=true] svg { animation: apSwing .38s ease-out; transform-origin: 50% 10% }
+  .advPuzzle .apBoard .apLit { animation: apAwake .35s ease-out }
+  .advPuzzle .apSinging svg, .advPuzzle .apWave.apPlaying svg { animation: apBeat .64s ease-out }
+  @keyframes apSwing {
+    25% { transform: rotate(20deg) }
+    60% { transform: rotate(-12deg) }
+    85% { transform: rotate(5deg) }
+  }
+  @keyframes apAwake { from { filter: brightness(1.7) } }
+  @keyframes apBeat { 30% { filter: drop-shadow(0 0 5px #ffc565) } }
+}
+
+@container (max-width: 535px) {
+  .advPuzzle .apCipher { grid-template-columns: 1fr; gap: 2px }
+  .advPuzzle .apLog { max-height: 104px }
+  .advPuzzle .apTeams svg { display: block; width: 25px; margin: 0 auto 2px }
+  .advPuzzle .apTeams span { max-width: 8ch; margin-inline: auto; line-height: 1.25; font-size: 11px }
+  .advPuzzle .apTools button, .advPuzzle .apTools button:is(.apPrimary,.apHint) { font-size: 16px; padding-inline: 12px; gap: 3px }
+  .advPuzzle .apWave { grid-template-columns: 72px 1fr 39px 18px 39px; gap: 4px; font-size: 12px }
+  .advPuzzle .apWave svg { height: 38px }
+  .advPuzzle .apWave b { font-size: 16px }
+}
+@container (max-width: 465px) {
+  .advPuzzle .apNetwork { flex-direction: column-reverse; gap: 6px }
+  .advPuzzle .apBrief { max-width: unset; text-align: center; font-size: 13px }
+  .advPuzzle .apBrief .apTools, .advPuzzle .apSeals { justify-content: center }
+  .advPuzzle .apSeals { margin-block: 7px }
+  .advPuzzle .apBoard { width: min(97%, 238px) }
+  .advPuzzle .apPosts b { display: block; min-width: auto }
+  .advPuzzle .apPosts button { line-height: 1.25; padding: 5px 6px; gap: 4px }
+  .advPuzzle .apPosts em { width: 66px; font-size: 14px }
+  .advPuzzle .apRead span { flex-basis: 210px; font-size: 14px }
+  .advPuzzle .apTools { gap: 4px }
+  .advPuzzle .apTools button, .advPuzzle .apTools button:is(.apPrimary,.apHint) { padding-inline: 9px }
+  .advPuzzle .apWave { grid-template-columns: minmax(0,1fr) 39px 18px 39px; padding-block: 6px }
+  .advPuzzle .apWave b { grid-column: 1; position: absolute; transform: translateY(-18px); font-size: 14px }
+  .advPuzzle .apWave svg { height: 30px; margin-top: 18px }
+  .advPuzzle .apWaves { padding-inline: 7% }
+}
+@media (max-height: 480px) {
+  .advPuzzle .apSequence { padding-block: 8px }
+  .advPuzzle .apSequence > div { height: 59px }
+  .advPuzzle :is(.apSequence, .apSigns) svg { width: 30px }
+  .advPuzzle .apWave { padding-block: 3px }
+  .advPuzzle .apWave svg { height: 37px }
+  .advPuzzle .apPosts button { min-height: 36px }
+  .advPuzzle .apStatus:empty { display: none }
+  .advPuzzle .apWaves { padding-block: 9px }
+  .advPuzzle .apTeams button { padding-block: 4px 7px }
+}
+
+/* Written exam. Four columns copied from the gate ledger face four separate
+   hand rolls. The selected column gets a blue wash, the discarded paper a slash. */
+.advPuzzle .apRecon {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+  gap: 12px;
+}
+.advPuzzle .apRoutes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 3px double var(--ap-ink);
+  background: #d3ac6240;
+}
+.advPuzzle .apRoutes button {
+  display: grid;
+  grid-template-rows: 1.9fr repeat(4,1fr);
+  border-inline-end: 1px solid #a87d462e;
+  min-height: 225px;
+}
+.advPuzzle .apRoutes b {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font: 20px/1 var(--ap-display);
+  text-transform: uppercase;
+  color: var(--ap-ink);
+  gap: 1px;
+  padding: 3px 0 6px;
+}
+.advPuzzle .apRoutes b svg { width: 40px; color: var(--ap-ink) }
+.advPuzzle .apRoutes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  border-top: 1px dashed #5e451a50;
+}
+.advPuzzle .apRoutes span svg { width: 18px; color: var(--ap-blue) }
+.advPuzzle .apRoutes span:last-child svg { fill: currentColor }
+.advPuzzle .apRoutes span.apRedFlag svg { color: var(--ap-red) }
+.advPuzzle .apRoutes button[aria-pressed=true] {
+  background: var(--ap-blue);
+  color: var(--ap-paper);
+}
+.advPuzzle .apRoutes [aria-pressed=true] b, .advPuzzle .apRoutes button.apClue b { background: var(--ap-orange) }
+.advPuzzle .apRoutes [aria-pressed=true] span { border-color: #fff4 }
+.advPuzzle .apRoutes [aria-pressed=true] span svg { color: #b6e3ff }
+.advPuzzle .apRoutes [aria-pressed=true] span.apRedFlag svg { color: #ff977e }
+.advPuzzle .apReports { display: grid; gap: 6px; grid-template-rows: repeat(4, minmax(43px, 1fr)) }
+.advPuzzle .apReports button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  padding: 6px 18px;
+  font: 500 14px/1.18 var(--ap-text);
+  background: linear-gradient(90deg, #a77126, #f8d694 5%, #fff9e6 12%, #ffedc7 89%, #d89c42 98%, #b67a23)
+    center / calc(100% - 12px) 91% no-repeat;
+  filter: drop-shadow(0 2px 0 #aa774846);
+}
+.advPuzzle .apReports button::before, .advPuzzle .apReports button::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 9px;
+  background: linear-gradient(0deg,#182035 7%, #f9b950 7% 11%, transparent 11% 89%, #f9b950 89% 93%,#182035 93%),
+    linear-gradient(90deg,#1c233a, #55566a 40%, #111931);
+  border-radius: 2px;
+}
+.advPuzzle .apReports button::before { left: 3px }
+.advPuzzle .apReports button::after { right: 3px }
+.advPuzzle .apReports b {
+  flex: 0 0 24px;
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+  font: 17px/24px var(--ap-display);
+  text-align: center;
+  border-radius: 50%;
+}
+.advPuzzle .apReports button[aria-pressed=true] b { background: var(--ap-red) }
+.advPuzzle .apReports button[aria-pressed=true] span {
+  color: #821f0d;
+  text-decoration: line-through 2px var(--ap-red);
+}
+@container (max-width: 555px) {
+  .advPuzzle .apRecon { gap: 8px }
+  .advPuzzle .apRoutes button { min-height: 162px }
+  .advPuzzle .apRoutes b { font-size: 17px }
+  .advPuzzle .apRoutes b svg { width: 30px }
+  .advPuzzle .apRoutes span { font-size: 12px; gap: 1px }
+  .advPuzzle .apRoutes span svg { width: 15px }
+  .advPuzzle .apReports { gap: 4px }
+  .advPuzzle .apReports button { font-size: 13px; padding-block: 4px }
+}
+@container (max-width: 475px) {
+  .advPuzzle .apRecon { grid-template-columns: 1fr; gap: 10px }
+}
+@media (max-height: 480px) {
+  .advPuzzle .apRoutes button { min-height: 180px }
+  .advPuzzle .apRoutes b svg { width: 31px }
+}

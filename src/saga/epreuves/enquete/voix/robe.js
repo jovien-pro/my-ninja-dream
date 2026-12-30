@@ -1,0 +1,77 @@
+// feuille.a-robe. A wedding dress ordered by nobody.
+//   Rokuro  wants the talk to stay on mules. Will not say the word « fille ».
+//   Hatsue  wants somebody to stay until the tea is cold. Will not say she guessed who took the thistles.
+//   Heita   wants to be asked for a report. Will not say he looked away out of kindness.
+export default {
+  id: 'robe', piece: 'robe',
+  testimony: [
+    'Cette nuit-là, {n} prenait les mesures d’une mule. Il lui a demandé de rentrer le ventre.',
+    'Après, devant les chardons, il a répété un compliment. J’ai balayé le brouillon. Neuf fois « ma fille », et pas un seul verbe.',
+  ],
+  people: {
+    rokuro: {
+      temper: 'bavard', title: '« le blanc, c’est salissant »', gist: 'Que le blanc, ça se salit à la descente d’une charrette.',
+      look: ['{n} a répondu à côté, deux fois, avec une mule dedans. Laissé seul, il irait jusqu’où ?'],
+      hush: ['Patience boite un peu. De la gauche. C’est l’âge.', 'Une selle blanche, ça se fait. Dans le nord. Loin.', 'Vous avez des enfants ? Je demande pour la mule.', 'Elle ne tire plus la même charge, quand on part fâché.', 'Bon. Ne tirez pas sur la bride. J’avance.'],
+      broken: ['J’allais dire une bêtise. Merci. Patience vous remercie.'],
+      tea: { good: ['Merci. Patience le prend plus sucré.'], modest: ['Vous vous servez après la bête. Ça se voit, les gens qui ont de la route.'], low: ['Même une mule demanderait la suite.'], greedy: ['Vous, vous ne partagez pas l’auge.'], spill: ['Ho. Là. Doucement. Je parle à la théière.'] },
+      slap: { chatty: ['C’est comme ça qu’on perd un chargement.', 'Je regardais le ciel. Il va faire sec. Ou pas.', 'J’ai vu des mules négocier mieux que ça.'], miss: ['Jamais de face. De face, une bête rue.'], shut: ['On ne tape pas. Ni les bêtes, ni les tables. Bonsoir.'] },
+      gives: ['Bon. Celle-là, je vous la livre.', 'Patience l’a vu avant moi.'],
+      facts: {
+        lieu: ['Du côté de « {l} », Patience a flairé quelque chose, {h}. Elle a du nez, elle.'],
+        heure: ['{n}, dehors, à la {v} veille. Mes bêtes ont levé la tête. Elles ne la lèvent que pour les gens qui se cachent.'],
+        ordre: ['« {i} », j’ai roulé dessus à la {v} veille. Un essieu, ça n’invente rien.'],
+        alibi: ['{n} a dormi dans ma charrette, toute la nuit. Je n’ai pas fait payer. C’était de la paille d’hier.'],
+      },
+      bored: 'Prenez votre temps. À l’arrêt, une mule, ça mange quand même.',
+      quote: ['Une robe ? Je n’y connais ', ['rien', 'presque rien', 'pas grand-chose', 'que l’ourlet'], '.'],
+      lies: { sangle: ['Le harnais, par terre ? Il attend ', ['une boucle', 'une couture', 'une retouche', 'son ourlet'], '. Comme tous les harnais.'] },
+      calm: [['J’ai donné l’avoine à ', ['trois mules', 'trois mules, à peu près', 'deux mules et demie', 'celles qui voulaient'], '.'], ['Ciel clair, ', ['pas un nuage', 'un nuage', 'un nuage ou deux', 'une averse, mais sèche'], '.'], ['J’ai dormi ', ['dans la paille', 'sur la paille', 'à côté de la paille', 'avec une idée de paille'], '.']],
+      second: ['À la {v} veille, ', ['je dormais entre mes mules', 'je dormais contre une mule', 'la mule dormait contre moi', 'la mule, elle, dormait'], '. Demandez-leur.'],
+      after: [['D’accord, je suis ressorti ', ['une minute', 'cinq minutes', 'le temps d’une mesure', 'le temps de trois mesures'], '.'], ['La craie, c’est pour ', ['marquer les sacs', 'marquer les bêtes', 'compter', 'passer le temps'], '.'], ['Et j’ai parlé à ', ['ma mule', 'une mule', 'quelqu’un de calme', 'quelqu’un qui écoute'], '.']],
+      wrong: ['Ça ? Je vous le transporte où vous voulez. Six ryôs.', 'Vous avez chargé du mauvais côté. Ça va verser.', 'Mauvaise route. Demi-tour, et doucement, vous allez accrocher.'],
+      water: 'Voilà, j’ai bu comme une bête. Je n’ai plus rien. Hic. C’est l’eau qui remonte.',
+      eaten: 'Un peu sèche. Comme l’avoine de mars.',
+      over: ['Bon. Je mesurais. La nuit, parce que le jour, on m’aurait demandé pour qui.'],
+      torn: { plier: 'Vous ne la lisez pas ? Je vous dois un transport. Même loin.', lire: 'Devant toute la rue. Il fallait que ça tombe sur toute la rue.', balai: 'Au balai. Très bien. Elle n’était pas bien écrite.', window: 'À la fenêtre, c’était {n}. On s’est vus. J’ai fait semblant de parler à une mule.' },
+      confession: 'C’est le pas, hein ? Vingt ans que je marche à côté d’une mule. On finit par se mettre au sien.',
+    },
+    hatsue: {
+      temper: 'craintif', title: '« une fille en colère »', gist: 'Que pour une fille en colère, il faut des chardons.',
+      look: ['{n} cherche le bord de la table, les doigts tout bleus. Elle a froid, et elle ne le dira pas.'],
+      hush: ['Le basilic n’aime pas qu’on se taise.', 'Cette année-là, ou une autre, il a gelé en avril.', 'Qui a gelé ? Pas moi. Les pois.', 'Vous poussez lentement, vous.'],
+      broken: ['Ah, ça sort de terre. Où en étais-je ? Les pois.'],
+      tea: { good: ['Trois minutes d’infusion. Le reste du monde se trompe d’une minute.'], modest: ['Vous avez gardé la petite. On vous a semé au bon endroit.'], low: ['Un cactus demanderait la suite.'], greedy: ['Trop d’eau. C’est comme ça qu’on noie les jeunes plants.'], spill: ['Arrosez, arrosez. Je vais peut-être fleurir.'] },
+      slap: { fear: ['Oh. Moi, au bruit, je me referme. Comme les mimosas.'] },
+      gives: ['Penchez-vous. Pas sur les graines.', 'Je ne sais plus le jour, mais je sais la saison.'],
+      facts: {
+        lieu: ['« {l} » ? Regardez {h}. Ça ne pousse pas là tout seul, « {i} ».'],
+        heure: ['J’ai vu {n} à la {v} veille. La belle-de-nuit était ouverte. Elle ne se trompe pas d’heure, elle.'],
+        ordre: ['« {i} », c’était déjà planté là à la {v} veille. Les chats avaient fait le tour.'],
+        alibi: ['{n} ? Dans ma serre toute la nuit, à tenir la lampe des semis. Pas un mot. Un vrai tuteur.'],
+      },
+      interrupts: 'Vous me balayez les graines. Allez donc là où rien ne pousse.',
+      bored: 'Vous réfléchissez ? Le radis, lui, sort en quatre jours.',
+      hurt: 'Je vous aurais donné des graines. Je vous en donne quand même. Des mauvaises.',
+    },
+    heita: {
+      temper: 'fier', title: '« mule très coquette »', gist: 'Qu’une mule se faisait prendre les mesures, à l’aube.',
+      look: ['{n} est au garde-à-vous. Il fixe un point au-dessus de toi et attend qu’on lui donne un ordre. Un vrai.'],
+      hush: ['Je peux attendre. J’ai tenu neuf heures devant un pont.', 'Il n’est passé personne. Sur le pont. Ni ailleurs.', 'Vous avez cligné. Je note.', 'Fin de garde. Repos.'],
+      broken: ['Ah, vous donnez le mot de passe. Ce n’était pas ça.'],
+      tea: { proud: ['Pas en service. Même si ça sent bon. Surtout si ça sent bon.'] },
+      slap: { hit: ['Présent ! Pardon. C’est un réflexe.', 'À vos ordres ! Lesquels ?', 'J’ai noté l’heure du coup.'], miss: ['Je vous ai vu lever la main. Je suis sentinelle.'], shut: ['C’est la table de la commune. Je vais devoir faire un rapport.'] },
+      gives: ['Extrait du carnet.', 'Je vous lis la page. Pas les dessins.'],
+      facts: {
+        lieu: ['« {l} », {h} : objet non déclaré. Je n’ai pas touché, je n’avais pas le formulaire.'],
+        heure: ['{n}, à la {v} veille. J’ai écrit « démarche suspecte ». Puis j’ai rayé. Je connais, vous comprenez.'],
+        ordre: ['À la {v} veille, « {i} » était déjà par terre. J’ai fait un croquis. Il est raté, mais il est daté.'],
+        alibi: ['{n} a passé la nuit à ma guérite. On a joué à « qui va là ». J’ai perdu.'],
+      },
+      quiz: { ask: 'Moi aussi, je prends des notes. On compare ? {a}, ça vous a dit quoi ?', good: ['C’est ce que j’ai. À une faute près. La mienne.'], bad: ['Je n’ai pas ça. Et moi, je l’ai écrit deux fois.'] },
+      bored: 'Je relis mes notes. Page un : « rien ». Page deux : « toujours rien ».',
+      hurt: 'Je dois m’arrêter moi-même, alors ? Je n’ai qu’une paire de cordes. Tenez-moi ça.',
+    },
+    sakichi: { hurt: 'Attendez, je recompte. Neuf. Neuf doigts. Vous voyez bien que je n’ai pas la place pour ça.' },
+  },
+}

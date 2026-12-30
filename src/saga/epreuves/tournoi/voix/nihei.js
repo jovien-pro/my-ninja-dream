@@ -1,0 +1,81 @@
+// The younger of two boatmen who have not spoken for nine years. The hero plays for
+// the elder. Officially wants the right of way at the narrows. Really wants his brother
+// to have it, so he cheats to be caught, and nobody ever notices enough. Answers what
+// his brother said yesterday, on the other bank.
+export default {
+  vous: true,
+  open: [['Tu joues pour mon frère ? Dis-lui que non. Il m’a demandé si j’avais mangé. C’était hier.', 'doute'], ['Je vais tricher. Je ne le dis à personne. Je le dis, au cas où quelqu’un écouterait.', 'ruse']],
+  talks: [
+    {
+      text: 'La priorité au goulet, moi, ça ne m’intéresse pas. C’est pour ça que je suis venu en avance.', mood: 'doute',
+      calme: ['On joue, et on verra.', 'On verra. C’est ce que je dis toujours, et après, c’est mercredi.', 'calme'],
+      vexe: ['Pour une moitié de barque, ça suffit bien.', 'C’est la moitié arrière ! C’est la plus longue ! On a mesuré, il a dit que non.', 'colère'],
+      flatte: ['On dit que vous ne ratez jamais.', 'Qui dit ça ? C’est lui ? Il l’a dit de face, ou de dos ?', 'joie'],
+    },
+    {
+      text: 'Il faudra raconter ce stand à mon frère. Pas moi. Nous, on ne se parle pas.', mood: 'ruse',
+      calme: ['Je le lui dirai.', 'Dis-lui aussi que son linge est sec. Mais comme si ça venait de toi.', 'doute'],
+      vexe: ['Vous lui faites signe depuis tout à l’heure.', 'Je chasse une mouche. Elle est à la hauteur de mon frère, c’est tout.', 'colère'],
+      flatte: ['Il aurait aimé voir ça.', 'Il voit d’ici, s’il monte sur le seau. Il ne montera pas. Il est monté ?', 'joie'],
+    },
+    {
+      text: 'Sur le quai, il y a un banc à deux places. On y va chacun son jour. C’est très bien organisé.', mood: 'peine',
+      calme: ['Et le vendredi ?', 'Le vendredi, personne. C’est triste, un banc, le vendredi.', 'peine'],
+      vexe: ['C’est surtout idiot.', 'C’est le père qui l’a fait. Le banc. Pas l’organisation.', 'peine'],
+      flatte: ['Vous lui laissez le bon côté ?', 'À gauche, il y a le soleil. Je m’assois à droite. Il ne l’a jamais remarqué.', 'joie'],
+    },
+  ],
+  tone: {
+    calme: ['Tu ne t’énerves pas. Mon frère non plus. Il claque les volets, mais calmement.', 'calme'],
+    vexe: ['Tu me parles comme lui. Il me manque… Il me manque une rame. Voilà ce qui me manque.', 'peine'],
+    flatte: ['Trois choses gentilles. C’est pour moi, ou c’est pour faire passer sur l’autre rive ?', 'doute'],
+  },
+  recall: {
+    vu: ['Tu m’as vu. Ah ! Il était temps. Enfin, zut.', 'joie'],
+    aveugle: ['J’ai triché à deux mètres de toi. Il faut que je mette un chapeau ?', 'colère'],
+    tort: ['Là, je ne trichais pas. C’était avant. Ou après. Regarde mieux.', 'peine'],
+    montre: ['Tu as montré {chose} à tout le quai. Mon frère a vu ? Il a ri ? Il riait ?', 'joie'],
+  },
+  claim: { anneaux: 'La moitié ment ? Quelle moitié ? Chez nous, c’est toujours une affaire de moitié.', lanternes: 'Souffler sur l’autre ? Je ne pourrais pas. Enfin, un peu.', bras: 'Une blague chacun. Après toi. Non ? Bon, moi.' },
+  tease: [['Ne rate pas ! Enfin, si. Enfin, vise mieux.', 'peur'], ['Mon frère rate pareil. De la même main.', 'joie'], ['Recommence. On dira que le quai a bougé.', 'ruse']],
+  grudge: [['Bien ! Je veux dire, quel dommage.', 'joie'], ['Voilà ! Non, pas voilà. Zut.', 'joie'], ['Celui-là, il faudra le lui raconter.', 'calme'], ['N’en fais pas trop. Il va me plaindre.', 'doute']],
+  gloat: [['Zut.', 'peine'], ['J’ai réussi ? Qui a mis ça là ?', 'peur'], ['Je n’ai pas fait exprès. Vraiment pas.', 'peine']],
+  excuse: [['Raté. Quel malheur. Au suivant.', 'joie'], ['Je pousse depuis l’arrière, moi. Je ne vois jamais où ça va.', 'peine'], ['Il avait dit qu’il pleuvrait. Il l’avait dit lundi.', 'doute'], ['J’ai encore la rame dans le poignet.', 'calme']],
+  slipped: [['Personne ? J’ai triché, là. Personne ?', 'doute'], ['Bon. La prochaine fois, je ferai plus gros.', 'peine']],
+  wrong: [['Non, là, c’était propre. Attends la prochaine.', 'peine'], ['Pas celle-là. Celle d’après.', 'ruse']],
+  slow: [['Après toi. Non, vraiment. Après toi.', 'calme'], ['On peut attendre jeudi. Jeudi, c’est son jour, ça m’arrange.', 'calme']],
+  chose: { lanternes: 'mon amarre' },
+  kept: { lanternes: 'une amarre' },
+  got: {
+    anneaux: [['Enfin ! Une canne de deux mètres ! J’ai failli mettre un drapeau.', 'joie'], ['Encore vu ! Mon frère choisit bien son monde.', 'joie']],
+    lanternes: [['C’est une amarre. La plus grosse que j’avais. On la voit du quai.', 'joie'], ['C’est un nœud de batelier. Il fait le même. On ne le montre à personne.', 'peine']],
+    bras: [['Une brique. Elle vient du mur entre chez lui et chez moi. Ça laisse un trou.', 'doute'], ['Encore une. Le trou grandit. On se voit presque.', 'joie']],
+  },
+  proof: { montre: ['Plus haut, tant que tu y es. Il ne voit pas, de l’autre rive.', 'peine'], rend: ['Tu ne cries pas ? Il fallait crier ! Merci. Mais il fallait crier.', 'doute'], garde: ['Garde. Tu diras que c’est à lui. Ça lui fera un souvenir.', 'peine'] },
+  quits: ['Attends. J’allais tricher. Mais tu m’avais rendu {chose} tout doucement. Ça m’en a gâché l’envie.', 'peine'],
+  filch: ['C’est {chose} ! Tu triches pour mon frère ? Oh, c’est gentil.', 'joie'],
+  swap: {
+    offer: ['Je mène. On échange ? Comme ça, il aura mes points. Je veux dire, toi. Toi, tu auras mes points.', 'ruse'],
+    lu: [['Tu mènes déjà ? Alors ne touche à rien. Que personne ne touche à rien.', 'joie'], ['Voilà. Je mène. Ça ne peut plus durer.', 'peine']],
+    cede: [['Non ! C’est toi qui avais le plus ! Il ne me le pardonnera pas ! Il va me saluer de loin !', 'peur'], ['Ouf. Tiens. Ils seront mieux chez toi.', 'joie']],
+    bluffe: ['Je mène, je le jure. Ne penche pas la tête. Lui aussi, il penche la tête.', 'peur'],
+  },
+  crow: [['J’ai gagné ? Mais j’ai tout fait pour… Rejouez. Rejouez !', 'peur'], ['Encore ! Et qui va le lui annoncer ?', 'peine']],
+  sore: [['Perdu ! Quel malheur. Quelqu’un peut courir le dire sur l’autre rive ?', 'joie'], ['Deux. J’ai l’air triste, là ? Et là ?', 'joie'], ['Encore perdu. Il va passer devant.', 'calme']],
+  poli: ['« Après toi. »', '« Passe devant. »', '« Tu as mangé, au moins ? »', '« Couvre-toi, il y a de l’air. »'],
+  rude: ['« Rame plus vite. »', '« Ça, c’est mon côté. »', '« Ton nœud est laid. »', '« Tu bouches le passage. »'],
+  jokes: [
+    { text: 'Deux bateliers se croisent dans le goulet. « Après toi. » « Non, après toi. » Leurs petits-enfants leur apportent à manger.', stay: 'Penser à un poisson froid.', lose: ['Refaire les deux voix.', 'Imaginer les petits-enfants.'] },
+    { text: 'Une demi-barque entre au port. Le gardien dit : « Et le reste ? » On lui répond : « Il arrive jeudi. »', stay: 'Réciter les marées.', lose: ['Plaindre le gardien.', 'Voir l’autre moitié arriver.'] },
+    { text: 'J’ai demandé l’heure à mon frère. Il a fini par répondre. C’était mardi.', stay: 'Regarder l’eau.', lose: ['Compter les jours.', 'Se demander quelle heure il était.'] },
+  ],
+  laughed: [['Tu as ri ! Lui, il la trouve trop longue.', 'joie'], ['Encore ! Attends, refais-le vers l’autre rive.', 'joie']],
+  straight: [['Rien ? C’est ce qu’il a fait aussi.', 'peine'], ['Elle marche mieux à deux.', 'peine']],
+  cracked: ['Ah non ! Celle-là, c’est lui qui me l’a… ah ah ah !', 'joie'], stony: ['Elle est à mon frère, celle-là. Dis-lui que je n’ai pas ri.', 'peine'],
+  stake: { what: 'la priorité au goulet, un an', say: ['Un an de priorité au goulet. Qui gagne passe devant. Je le dis bien fort.', 'colère'], paid: ['Un an qu’il va passer devant, avec la lanterne. Moi, derrière, je verrai enfin où on va.', 'joie'] },
+  recount: ['Recomptez. Qu’on soit bien sûrs que j’ai perdu.', 'joie'],
+  foot: ['Il s’est assis sans demander après qui. C’est possible, ça ?', 'doute'],
+  gift: { garde: ['Un canard, ça passe d’une rive à l’autre. Il ferait les commissions.', 'joie'], partage: ['Un jour sur deux ? Ah non. On a déjà essayé, avec un banc.', 'peine'] },
+  end: { doux: ['Dis-lui que tu as gagné. Dis-le de face, que je voie sa tête d’ici.', 'joie'], dur: ['C’est pour lui que j’ai perdu, pas pour toi. Ne le répète pas. Enfin, pas trop vite.', 'peine'] },
+  gagne: [['J’ai gagné. Contre lui. Il va falloir que je le laisse passer quand même.', 'peur'], ['Je me mettrai devant le goulet, et je lui ferai signe. Il comprendra. Il met deux jours.', 'peine']],
+}

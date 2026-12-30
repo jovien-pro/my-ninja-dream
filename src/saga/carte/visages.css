@@ -1,0 +1,81 @@
+/* The notebook of encounters: the page 'Rencontres' and the village plans while a story runs. */
+.inSaga :is(#openSilhouettes, #v4Only, #peopleTotal, #padPeople, .playAs, .challengeHere, #portraitPlay, #portraitDuel) { display: none }
+
+/* How far the notebook is, between the title and the hour. */
+.faceHead { flex: 1 1 250px; min-width: 0; display: grid; gap: 4px; font: 13px/1.3 system-ui }
+.faceHead strong { font-size: 15px; font-weight: 650; color: var(--white) }
+.faceHead span { color: #bfe0d5 }
+.faceHead progress { appearance: none; display: block; width: min(300px, 100%); height: 5px; border: 0; border-radius: 3px; overflow: hidden; background: #0c181d }
+.faceHead progress::-webkit-progress-bar { background: #0c181d }
+.faceHead progress::-webkit-progress-value { background: #8fd6c0 }
+.faceHead progress::-moz-progress-bar { background: #8fd6c0 }
+
+.inSaga #peopleFilters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto }
+.faceFilter { display: flex; gap: 5px }
+.faceFilter button { flex: 1 0 auto; min-height: 38px; padding: 6px 10px; font-size: 14px; color: #ffdfa2; background: #261e1b; border: 1px solid #ffdc9069 }
+#peopleFilters .faceFilter button[aria-pressed='true'] { background: #ffdb95; color: #201912; font-weight: 600 }
+
+/* Somebody not met yet. The blur does not move with anything, so the browser
+   draws it once, not at each step of the scroll. */
+.shinobiCard[data-face='unknown'] { --hero: #8fd6c0 }
+.shinobiCard[data-face='unknown'] .shinobiArt img { filter: grayscale(1) blur(18px) brightness(.55); transform: scale(1.2) }
+.inSaga .shinobiCard .shinobiArt::after { content: none }
+.inSaga .shinobiCard[data-face='unknown'] .shinobiArt::after,
+#portraitSheet[data-face='unknown'] .portraitFrame::after {
+  content: '?'; position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; pointer-events: none;
+  font: italic 62px/1 Georgia, serif; letter-spacing: 0; color: #bfe8dab0; background: radial-gradient(#175a5059, #0d171bd1);
+}
+.shinobiCard[data-face='unknown'] h4 { font-style: italic; color: #bfe0d5; padding-bottom: 7px }
+
+/* Somebody met: a seal on the picture, and what the duels gave. */
+.faceStamp {
+  position: absolute; top: 9px; left: 8px; padding: 3px 7px 4px; rotate: -5deg; border: 1px solid #ffd9a5; border-radius: 2px;
+  font: 700 12px/1.2 system-ui; color: #fff4dc; background: #a52e1ae8; box-shadow: 0 1px 5px #0007; pointer-events: none;
+}
+.portraitFrame .faceStamp { top: auto; bottom: 14px; left: 13px; font-size: 15px }
+.faceDuel { display: block; padding-bottom: 7px; font: 600 13px/1.3 system-ui; color: #ffd98c; text-wrap: balance }
+#portraitGear .faceDuel { padding: 3px 0 0; font-size: 14px }
+
+.inSaga .shinobiCard .fighterActions, .inSaga .portraitActions { grid-template-columns: 1fr }
+.inSaga .shinobiCard .fighterActions button { min-height: 42px; padding-block: 7px; font-size: 14px }
+.inSaga .shinobiCard.sought { border-color: var(--glow) }
+.inSaga .shinobiCard.sought .fighterActions button { background: #305e50; color: #fff4db }
+
+#portraitSheet[data-face='unknown'] .portraitFrame { overflow: hidden }
+#portraitSheet[data-face='unknown'] #portraitImage { filter: grayscale(1) blur(27px) brightness(.55); transform: scale(1.2) }
+#portraitSheet[data-face='unknown'] .portraitFrame::after { font-size: 120px }
+#portraitSheet[data-face='unknown'] :is(#portraitIndex, #portraitClose) { z-index: 1 }
+
+/* The village plans: how many faces are left behind a number, and who was met. */
+.faceCount {
+  position: absolute; top: -9px; right: -11px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 9px;
+  font: 700 11px/1 system-ui; color: #fff0c1; background: #175a50; box-shadow: 0 0 0 1.5px #fff0c1, 0 2px 4px #0008; pointer-events: none;
+}
+:is(#wardList, #places) .faceNote {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0 0; white-space: normal;
+  font: 500 12px/1.3 system-ui; letter-spacing: 0; text-transform: none; color: #a9dccb;
+}
+.inSaga #wardList button > span { min-width: 0 }
+.inSaga #places button { flex-wrap: wrap; row-gap: 0 }
+#places .faceNote { flex: 0 0 100%; padding-left: 25px }
+/* The pins of a small plan shrink, and their badge with them. */
+@container (max-width: 364px) {
+  #pins .faceCount { top: -8px; right: -9px; min-width: 14px; height: 14px; padding: 0 3px; font-size: 10px; box-shadow: 0 0 0 1px #fff0c1 }
+}
+
+@media (max-width: 800px) {
+  .inSaga #peopleFilters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .inSaga #peopleSearch { grid-column: auto }
+  .faceFilter { grid-column: 1 / -1 }
+}
+@media (max-width: 475px) {
+  .faceHead { flex-basis: 100% }
+  .faceHead progress { width: 100% }
+  .faceFilter button { padding-inline: 5px; font-size: 13px }
+}
+/* A phone on its side: a whole card fits in the height of the list. */
+@media (max-height: 580px) {
+  .inSaga .shinobiCard { grid-template-columns: 124px minmax(0, 1fr) }
+  .faceHead { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 14px }
+  .faceHead progress { grid-column: 1 / -1; width: 100% }
+}

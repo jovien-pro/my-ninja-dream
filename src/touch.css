@@ -1,0 +1,390 @@
+#turnPhone {
+  margin: auto;
+  padding: 18px;
+  width: min(100%, 400px);
+  max-width: 100%;
+  max-height: 100dvh;
+  color: var(--white);
+  text-align: center;
+  background: transparent;
+  border: none;
+}
+#turnPhone::backdrop {
+  background: radial-gradient(ellipse at 50% 40%, #23383e, #101c21 75%);
+}
+#turnPhone svg { width: min(50vw, 29dvh, 185px); margin-bottom: 20px }
+#turnPhone .handset { transform-origin: 100px 100px; transform: rotate(var(--angle, 0deg)) }
+#turnPhone .gameLogo { width: min(56vw, 25dvh, 204px); margin: 0 auto 16px }
+#turnPhone.vertical .gameLogo { width: min(94px, 40dvh); margin-bottom: 6px }
+#turnPhone h2 { font-size: clamp(24px, 7.6vw, 32px) }
+#turnPhone p { margin: 12px auto 26px; max-width: 29ch; color: #eadfcf; font: 16px/1.45 system-ui }
+#turnPhone button {
+  min-height: 46px;
+  padding: 9px 22px;
+  color: #26150a;
+  background: linear-gradient(#ffc45c, #f2992b);
+  border: 1px solid #ffe0a3;
+  border-radius: 6px;
+  font: 700 16px system-ui;
+}
+#turnPhone button:active { background: #972e20; color: white }
+/* Shown over everything when the village cannot open. Old phones do not know inset, nor closed dialogs. */
+dialog:not([open]) { display: none }
+#trouble {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow: auto;
+  padding: 18px max(20px, env(safe-area-inset-left));
+  color: var(--white);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #23383e, #101c21 75%);
+}
+#trouble[hidden], #trouble .outside:empty, #trouble [hidden] { display: none }
+#trouble .gameLogo { width: min(52vw, 190px); margin-bottom: 16px }
+#trouble h2 { font-size: clamp(22px, 6.6vw, 30px) }
+#trouble p { margin: 12px 0 0; max-width: 36ch; color: #eadfcf; font: 16px/1.45 system-ui }
+#trouble div:not(.gameLogo) { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px }
+#trouble button {
+  min-height: 46px;
+  padding: 9px 20px;
+  color: var(--gold);
+  border: 1px solid #e9cea18c;
+  border-radius: 6px;
+  font: 600 15px system-ui;
+}
+#trouble .retry { color: #26150a; background: linear-gradient(#ffc45c, #f2992b); border-color: #ffe0a3 }
+#trouble small { max-width: 90vw; color: #9fb0b3; font-size: 12px; letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text }
+#turnPhone.vertical[open] {
+  --angle: 90deg;
+  display: flex;
+  width: min(92vw, 560px);
+  gap: 5vw;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+#turnPhone.vertical svg { width: min(25vw, 60dvh); margin: 0 }
+#turnPhone.vertical h2 { font-size: 24px }
+#turnPhone.vertical p { font-size: 14px; margin: 8px auto 14px }
+@media (prefers-reduced-motion: no-preference) {
+  #turnPhone[open] .handset { animation: turn 1s ease-in-out both }
+  @keyframes turn { from { transform: rotate(calc(var(--angle, 0deg) - 90deg)) } }
+}
+body:not(.touch) :is(#touchControls, .touchGuide),
+.touch :is(.keyboardTip, #hud kbd, .skillBar b, #scroll kbd, #attackHint, #bladeKeys > kbd) {
+  display: none !important;
+}
+body.touch {
+  --edge: clamp(10px, 2.7vmin, 20px);
+  --safe-left: max(var(--edge), env(safe-area-inset-left));
+  --safe-right: max(var(--edge), env(safe-area-inset-right));
+  --safe-top: max(7px, env(safe-area-inset-top));
+  --safe-bottom: max(var(--edge), env(safe-area-inset-bottom));
+  --button: clamp(48px, 13.5vmin, 72px);
+  --stick: clamp(105px, 28vmin, 155px);
+  --glass: #0e2028cc;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+.touch button { touch-action: manipulation }
+.touch #hud { touch-action: none; height: 100dvh }
+.touch #hud button { touch-action: none; text-shadow: 0 1px 3px #000 }
+.touch :is(#actions button, #train, #drawWeapon, #centerView, #overhead, .skillBar button) {
+  font: 600 12px system-ui, sans-serif;
+  background: var(--glass);
+  color: #ffebc5;
+  border: 1px solid #f6db9959;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+}
+.touch #hud button:is(.held,:active) { background-color: #9c381e; color: white }
+.touch #location {
+  top: var(--safe-top);
+  left: var(--safe-left);
+  gap: 7px;
+}
+.touch #location svg { width: 35px }
+.touch #location .gameLogo { width: min(86px, 26vw) }
+.touch #location :is(h1, h1.long) {
+  font-size: 19px;
+  max-width: 25vw;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.touch #district {
+  margin-top: 3px;
+  font-size: 8px;
+  max-width: 26vw;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.touch #hud #actions {
+  flex-direction: row; transform: none;
+  display: flex;
+  top: var(--safe-top);
+  right: var(--safe-right);
+  gap: 5px;
+}
+.touch #actions button { font-size: 12px }
+.touch #actions #help { background: #972e20 }
+.touch #pickFighter, .touch #hud #unseal {
+  left: var(--safe-left);
+  top: calc(var(--safe-top) + 42px);
+  bottom: auto;
+  font-size: 13px;
+  min-height: 35px;
+  max-width: 29vw;
+  text-align: left;
+}
+.touch #hud #unseal { top: calc(var(--safe-top) + 82px); font-size: 12px; width: max-content }
+.touch #chakra {
+  top: var(--safe-top);
+  bottom: auto;
+  left: 47%;
+  transform: translateX(-50%);
+}
+.touch #chakra svg { width: 38px }
+.touch .gauge { width: clamp(112px, 16vw, 165px) }
+.touch .label { font-size: 10px; padding-bottom: 4px }
+.touch #course { top: calc(var(--safe-top) + 43px); font-size: 12px; min-height: 34px }
+.touch #train, .touch #centerView, .touch #bladeKeys {
+  position: absolute;
+  top: calc(var(--safe-top) + 42px);
+  right: var(--safe-right);
+}
+.touch #centerView { display: grid; place-items: center; padding: 4px; width: 38px }
+.touch #train { right: calc(var(--safe-right) + 43px) }
+.touch #hud #bladeKeys {
+  display: block;
+  background: none;
+  font-size: 0;
+  top: calc(var(--safe-top) + 42px);
+  left: auto;
+  right: calc(var(--safe-right) + 102px);
+  bottom: auto;
+  padding: 0;
+}
+.touch #hud #drawWeapon { font: 600 12px system-ui; margin: 0; pointer-events: auto }
+.touch #hud.meeting :is(#train,#bladeKeys),
+.touch #hud.fighting #train,
+.touch #hud:not(.fighting) #launch,
+.touch #hud.talking #touchControls,
+.touch #hud.portrait #touchControls { display: none }
+.touch #stick {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  left: calc(var(--safe-left) + 12px);
+  bottom: calc(var(--safe-bottom) + 9px);
+  width: var(--stick);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #0c212890 0 33%, #0c212860 34% 55%, #0c21289c 56%);
+  border: 2px solid #ffedcbaa;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0005, inset 0 0 0 5px #11212755;
+  display: grid;
+  place-items: center;
+}
+.touch #stick i {
+  width: 43%;
+  aspect-ratio: 1;
+  background: #f6e2b9c9;
+  border: 2px solid #fff3d4;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 3px 7px #0008, inset 0 0 0 3px #5941233b;
+}
+.touch #stick.running { border-color: #ffc061; box-shadow: 0 0 12px #fbad45 }
+.touch #stick.running i { background: #ffc061 }
+.touch :is(#hit,#jump,#launch) {
+  position: absolute;
+  width: var(--button);
+  height: var(--button);
+  border-radius: 50%;
+  background: var(--glass);
+  color: #fff1ca;
+  border: 2px solid #ffebbc;
+  box-shadow: 0 2px 6px #0008, inset 0 0 0 3px #111f23af;
+  font: bold clamp(12px, 3.2vmin, 16px) Georgia, serif;
+  right: calc(var(--safe-right) + 4px);
+  bottom: var(--safe-bottom);
+}
+.touch #hit {
+  width: calc(1.21 * var(--button));
+  height: calc(1.21 * var(--button));
+  right: calc(var(--safe-right) + 0.93 * var(--button));
+  background: #9c2c19e6;
+  bottom: calc(var(--safe-bottom) + 0.16 * var(--button));
+}
+.touch #jump { bottom: calc(var(--safe-bottom) + 1.07 * var(--button)) }
+.touch #launch { bottom: calc(var(--safe-bottom) + 2.19 * var(--button)); font-size: clamp(10px, 2.8vmin, 13px) }
+.touch #hud #mobility {
+  display: flex;
+  left: auto;
+  top: auto;
+  right: calc(var(--safe-right) + 1.2 * var(--button));
+  bottom: calc(var(--safe-bottom) + 1.49 * var(--button));
+  transform: none;
+  gap: 6px;
+}
+.touch #mobility button { width: var(--button) }
+.touch #hud.talking #mobility { display: none }
+.touch #skills {
+  align-items: center;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--safe-bottom);
+  gap: 4px;
+}
+.touch #hotbar { gap: clamp(4px, 1vw, 10px) }
+.touch #hotbar button { width: clamp(39px, 6vw, 58px) }
+.touch .skillBar { gap: 5px; padding: 0; justify-content: center }
+.touch .skillBar button {
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0;
+  padding: 4px 8px;
+  text-align: center;
+}
+.touch #repeatArt { max-width: 23vw }
+.touch #activeArt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.touch #combo { font-size: 14px; padding: 0 }
+.touch #combo strong { font-size: 20px }
+.touch #artStatus, .touch #hud #toast {
+  left: 50%;
+  transform: translateX(-50%);
+  top: auto;
+  bottom: calc(var(--safe-bottom) + 103px);
+  margin: 0;
+  width: max-content;
+  max-width: 43vw;
+  text-align: center;
+  font-size: 13px;
+  padding: 4px 9px;
+  white-space: normal;
+  background: #0a161cbb;
+  border-radius: 4px;
+}
+.touch #hud:has(#toast:not([hidden]), #encounter:not([hidden]), #combo:not([hidden])) #artStatus { display: none }
+.touch #meetStrip { bottom: var(--safe-bottom); max-width: 48vw; gap: 5px; padding: 4px 9px }
+.touch #hud.talking #meetStrip { max-width: min(94vw, 670px) }
+.touch #speaker { font-size: 16px }
+.touch #speakerRole { display: none }
+.touch #challenge { min-height: 36px }
+.touch #hud.meeting #skills { bottom: calc(var(--safe-bottom) + 56px) }
+.touch #hud.meeting #toast { display: none }
+.touch #hud.fighting {
+  --arena-x: max(var(--safe-left), var(--safe-right));
+  --arena-y: var(--safe-top);
+  --face: clamp(48px, 12vmin, 75px);
+  --row: calc(var(--arena-y) + var(--face) + 4px);
+}
+.touch #hud.fighting #actions { top: var(--row); right: var(--arena-x) }
+.touch #hud.fighting #help {
+  color: #fff3da;
+  background: #972e20;
+}
+.touch #hud.fighting #unseal {
+  top: var(--row);
+  left: var(--arena-x);
+  max-width: 22vw;
+  min-height: 36px;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.touch #hud.fighting #leaveDuel {
+  right: 64px;
+  min-height: 38px;
+}
+.touch #hud.fighting #centerView {
+  right: calc(var(--arena-x) + 132px);
+  top: var(--row);
+}
+.touch #hud.fighting #pickFighter {
+  min-height: 0;
+}
+.touch #menu { padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); place-content: normal }
+.touch :is(#menu, #scroll, #atlas) input[type=search] { font-size: 16px }
+.touch #menu article { padding: 16px 21px }
+.touch #menu header, .touch #menu nav, .touch #menu footer { gap: 12px; flex-wrap: wrap }
+.touch #menu nav button, .touch #menu footer button { min-height: 36px }
+.touch #menu nav { font-size: 14px }
+.touch #menu #helpPane { padding: 8px 0; margin: 6px 0 12px; gap: 18px }
+.touch #helpPane p { font-size: 13px; line-height: 1.45 }
+.touch #overhead { background: #344647 }
+.touch #menu #resume { min-width: 36px }
+@media (max-height: 350px) {
+  .touch #hud #unseal { top: calc(var(--safe-top) + 80px) }
+  .touch #hud #skills { gap: 1px }
+  .touch #hud #hotbar button { width: 40px }
+  .touch #artStatus, .touch #hud #toast { bottom: calc(var(--safe-bottom) + 82px) }
+}
+@media (max-width: 735px) {
+  .touch #hud:not(.portrait) #actions #togglePortrait { display: none }
+  .touch #hud #actions button { padding: 4px 7px }
+  .touch #hud #unseal { font-size: 11px; padding-inline: 5px }
+  .touch .speakerLine svg { display: none }
+  .touch #speaker { font-size: 14px }
+  .touch #stick { left: var(--safe-left) }
+}
+@media (orientation: landscape) {
+  /* Keep the left thumb below the character controls, even with browser bars open. */
+  body.touch {
+    --stick: min(clamp(105px, 28vmin, 155px), max(82px, 100dvh - var(--safe-top) - var(--safe-bottom) - 134px));
+  }
+  .touch #hud #unseal span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+  .touch #hud.fighting { --hints: 34vw }
+  .touch #duel .duelScore { margin-bottom: 0 }
+  .touch #hud:not(.talking) #meetStrip { bottom: var(--safe-bottom) }
+}
+@media (orientation: landscape) and (max-height: 280px) {
+  body.touch { --button: 44px }
+  .touch #hit { right: calc(var(--safe-right) + 1.15 * var(--button)) }
+  .touch #launch { bottom: var(--safe-bottom) }
+  .touch #hud:not(.fighting) #unseal { top: calc(var(--safe-top) + 76px) }
+  .touch #pickFighter { top: calc(var(--safe-top) + 38px) }
+}
+@media (orientation: portrait) {
+  .touch #hud #actions { top: var(--safe-top); flex-wrap: wrap; max-width: 55vw; justify-content: flex-end }
+  .touch #hud:not(.portrait,.fighting) #actions #togglePortrait { display: flex }
+  .touch #hud #actions #openMap { display: none }
+  .touch #hud #actions button { font-size: 11px; padding: 4px 6px }
+  .touch #hud #location svg { display: none }
+  .touch #hud #location :is(h1,#district) { max-width: 35vw }
+  .touch #pickFighter, .touch #hud #unseal { max-width: 42vw }
+  .touch #hud #bladeKeys { top: calc(var(--safe-top) + 82px); right: var(--safe-right) }
+  .touch #chakra { top: calc(var(--safe-top) + 128px); left: var(--safe-left); transform: none }
+  .touch #course { top: calc(var(--safe-top) + 175px) }
+  .touch #hotbar button { width: clamp(44px, 13vw, 60px) }
+  .touch #hud #skills { bottom: var(--safe-bottom) }
+  /* The name of who is near stands higher up here: the techniques stay under the buttons. */
+  .touch #hud.meeting #skills { bottom: var(--safe-bottom) }
+  .touch #repeatArt { max-width: 52vw }
+  .touch #stick, .touch #touchControls, .touch #hud #mobility { --lift: 112px }
+  .touch #stick, .touch :is(#jump,#hit,#launch), .touch #hud #mobility { translate: 0 calc(-1 * var(--lift)) }
+  .touch #hud:not(.talking) #meetStrip { max-width: 94vw; bottom: calc(var(--safe-bottom) + 297px) }
+  .touch #hud #toast, .touch #hud #artStatus { bottom: calc(var(--safe-bottom) + 292px); max-width: 90vw }
+  .touch #hud.fighting #unseal { max-width: 42vw }
+  .touch #hud.fighting #centerView {
+    top: calc(var(--row) + 44px);
+    right: var(--arena-x);
+  }
+  .touch #menu #helpPane { grid-template-columns: 1fr }
+}
+@media (max-width: 355px) {
+  .touch #hud:not(.portrait) #actions #togglePortrait { display: none }
+  .touch #pickFighter, .touch #hud #unseal { font-size: 11px }
+}

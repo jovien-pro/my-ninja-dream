@@ -1,0 +1,195 @@
+import { make } from './fabrique.js'
+
+// Everybody the story names, in a few words each. The workshop does the rest,
+// and always the same way: see `make` in fabrique.js for what can be said.
+//   key: [sex, age, trade, more]
+const f = (age, trade, more) => ['f', age, trade, more], h = (age, trade, more) => ['h', age, trade, more]
+const hair = (cut, color, fringe, more) => ({ cut, color, ...(fringe && { fringe }), ...more })
+
+const people = {
+  // Konoha.
+  sakichi: h(58, 'charpentier', { bulk: 'costaud', tones: 'mousse', skin: 3, eyes: 'brun', hair: hair('court', 'gris', 'balayee', { beard: 'barbe' }), hat: 'bandeau', motif: null, tall: 0.98 }),
+  tama: f(10, 'enfant', { tones: 'ocre', skin: 1, eyes: 'vert', hair: hair('couettes', 'roux', 'droite'), extras: ['sacoche'], freckles: true, motif: 'check', wear: { sleeve: 'mi' } }),
+  heita: h(21, 'garde', { bulk: 'mince', tones: 'indigo', skin: 1, eyes: 'bleu', hair: hair('epis', 'miel', 'epis'), motif: null }),
+  hatsue: f(81, 'herboriste', { bulk: 'frêle', tones: 'mousse', skin: 1, eyes: 'gris', hair: hair('bas', 'blanc', 'balayee'), motif: 'leaf', tall: 0.93 }),
+  kuzuri: h(52, 'lettré', { bulk: 'normal', tones: 'nuit', skin: 1, eyes: 'gris', hair: hair('haut', 'cendre', null, { beard: 'bouc', recede: 0.5 }), motif: null, tall: 1.02, extras: ['manteau'] }),
+  gorobei: h(49, 'cuisinier', { bulk: 'rond', tones: 'indigo', skin: 2, eyes: 'brun', hair: hair('court', 'noir', 'balayee', { beard: 'moustache' }), hat: 'bandeau', motif: 'arc' }),
+  otsuru: f(44, 'tisserand', { bulk: 'mince', tones: 'pétrole', skin: 0, eyes: 'sarcelle', hair: hair('chignon', 'encre', 'rideau'), motif: 'blossom', glasses: false }),
+  wasuke: h(33, 'garde', { bulk: 'rond', tones: 'grenat', skin: 2, eyes: 'brun', hair: hair('court', 'châtain', 'droite'), motif: null }),
+  shige: f(47, 'fleuriste', { bulk: 'costaud', tones: 'lagune', skin: 2, eyes: 'ambre', hair: hair('queue', 'roux', 'epis'), wear: { sleeve: 'courte' }, hat: 'fichu', motif: 'dot' }),
+  tokubei: h(66, 'porteur', { bulk: 'mince', tones: 'ardoise', skin: 1, eyes: 'bleu', hair: hair('couronne', 'gris', null, { beard: 'moustache' }), hat: 'calot', motif: null }),
+  otoki: f(63, 'soigneur', { bulk: 'rond', tones: 'lin', skin: 1, eyes: 'brun', hair: hair('chignon', 'gris', 'rideau'), motif: 'leaf' }),
+  kichibei: h(41, 'lettré', { bulk: 'mince', tones: 'pétrole', skin: 0, eyes: 'vert', hair: hair('queue', 'châtain', 'rideau'), glasses: true, motif: 'cross', wear: { legs: 'droit', feet: 'tabi' } }),
+  omitsu: f(55, 'hôte', { bulk: 'rond', tones: 'grenat', skin: 2, eyes: 'ambre', hair: hair('chignon', 'prune', 'balayee'), motif: 'arc' }),
+  zenroku: h(60, 'paysan', { bulk: 'sportif', tones: 'châtaigne', skin: 3, eyes: 'gris', hair: hair('court', 'cendre', 'epis', { beard: 'barbe' }), motif: null }),
+  komaki: f(8, 'enfant', { tones: 'grenat', skin: 2, eyes: 'ambre', hair: hair('macarons', 'noir', 'epis'), motif: 'stripe' }),
+  hyoe: h(64, 'garde', { bulk: 'costaud', tones: 'indigo', skin: 2, eyes: 'bleu', hair: hair('haut', 'gris', null, { beard: 'longue', recede: 0.4 }), scar: [36, 62, 1.2, 30], motif: null }),
+  hanae: f(27, 'forgeron', { bulk: 'sportif', tones: 'ardoise', skin: 2, eyes: 'ambre', hair: hair('queue', 'roux', 'epis'), freckles: true, motif: null }),
+  gonroku: h(54, 'élégante', { bulk: 'rond', tones: 'iris', skin: 1, eyes: 'violet', hair: hair('chignon', 'noir', 'aucune', { beard: 'bouc' }), wear: { extras: ['manteau', 'bourse'] }, motif: 'arc' }),
+  tomekichi: h(62, 'ancien', { bulk: 'mince', tones: 'châtaigne', skin: 1, eyes: 'brun', hair: hair('couronne', 'gris', null), glasses: true, motif: 'check' }),
+  oriku: f(29, 'soigneur', { bulk: 'sportif', tones: 'lagune', skin: 2, eyes: 'vert', hair: hair('natte', 'châtain', 'epis'), motif: null, wear: { sleeve: 'courte' } }),
+  ofuku: f(68, 'marchand', { bulk: 'frêle', tones: 'mousse', skin: 1, eyes: 'brun', hair: hair('bas', 'gris', 'rideau'), motif: 'leaf', tall: 0.92 }),
+  fumi: f(36, 'lettré', { bulk: 'mince', tones: 'iris', skin: 0, eyes: 'gris', hair: hair('carre', 'encre', 'droite'), glasses: true, motif: null }),
+  rokuro: h(46, 'voyageur', { bulk: 'costaud', tones: 'mousse', skin: 3, eyes: 'ambre', hair: hair('long', 'brun', 'rideau', { beard: 'barbe' }), motif: null }),
+  isao: h(56, 'maître', { bulk: 'sportif', tones: 'pétrole', skin: 2, eyes: 'brun', hair: hair('queue', 'gris', 'balayee', { beard: 'bouc' }), glasses: true, motif: null, extras: ['écharpe'] }),
+  genjiro: h(68, 'garde', { bulk: 'costaud', tones: 'mousse', skin: 3, eyes: 'gris', hair: hair('chignon', 'blanc', 'aucune', { beard: 'longue', recede: 0.5 }), scar: [30, 104, 1.4, 26], motif: null }),
+  mio: f(9, 'enfant', { tones: 'rose', skin: 0, eyes: 'violet', hair: hair('carre', 'brun', 'droite'), motif: 'dot', extras: ['tablier'], wear: { sleeve: 'mi' } }),
+  yorie: f(84, 'ancien', { bulk: 'frêle', tones: 'iris', skin: 0, eyes: 'gris', hair: hair('chignon', 'blanc', 'aucune'), extras: ['châle'], motif: 'leaf', tall: 0.95 }),
+  ikue: f(58, 'ancien', { bulk: 'mince', tones: 'nuit', skin: 0, eyes: 'ambre', hair: hair('natte', 'blanc', 'rideau'), motif: null, extras: ['poignets'] }),
+  kiyose: f(42, 'soldat', { bulk: 'sportif', tones: 'grenat', skin: 2, eyes: 'vert', hair: hair('natte', 'noir', 'rideau'), hat: 'bandeau', motif: null }),
+  oren: h(17, 'candidat', { bulk: 'mince', tones: 'iris', skin: 3, eyes: 'violet', hair: hair('epis', 'cendre', 'balayee'), motif: null, extras: ['écharpe'] }),
+  'coeur.banri': h(45, 'charpentier', { bulk: 'normal', tones: 'ardoise', skin: 2, eyes: 'gris', hair: hair('ras', 'noir', null, { beard: 'barbe' }), motif: null }),
+  'coeur.tomoyo': f(50, 'hôte', { bulk: 'mince', tones: 'pétrole', skin: 1, eyes: 'brun', hair: hair('bas', 'châtain', 'droite'), extras: ['serviette'], motif: 'stripe' }),
+  'coeur.shiori': f(34, 'tisserand', { bulk: 'mince', tones: 'châtaigne', skin: 0, eyes: 'sarcelle', hair: hair('long', 'miel', 'balayee'), extras: ['pinceaux'], motif: null }),
+  'coeur.asagi': f(39, 'ninja', { bulk: 'sportif', tones: 'mousse', skin: 2, eyes: 'vert', hair: hair('queue', 'châtain', 'balayee'), scar: [38, 58, 0.9, 28] }),
+  'coeur.benkichi': h(40, 'ninja', { bulk: 'rond', tones: 'mousse', skin: 2, eyes: 'brun', hair: hair('boucles', 'noir', null, { beard: 'barbe' }), extras: ['écharpe'] }),
+  'coeur.ushimatsu': h(48, 'porteur', { bulk: 'costaud', tones: 'nuit', skin: 2, eyes: 'gris', hair: hair('court', 'brun', 'rideau'), stubble: true, motif: null, hat: 'calot' }),
+  'coeur.brule-papier': h(44, 'voyageur', { bulk: 'mince', tones: 'nuit', skin: 0, eyes: 'gris', hair: hair('long', 'cendre', 'rideau'), extras: ['poignets'], motif: null, tall: 1.04 }),
+  'coeur.ito': f(17, 'soigneur', { bulk: 'mince', tones: 'lagune', skin: 1, eyes: 'bleu', hair: hair('couettes', 'miel', 'epis'), motif: null, wear: { sleeve: 'courte' } }),
+  // Back from the ridge, three days on foot, in clothes that have been mended.
+  'coeur.tomoe': f(21, 'candidat', {
+    bulk: 'sportif', tones: { main: 0x5b897e, band: 0x2b3f45, under: 0xf0e0bd, sash: 0xa5482c, legs: 0x4d403c }, skin: 2, eyes: 'vert', hair: hair('inegal', 0xa06c3a, 'balayee', { seed: 6 }), freckles: true, motif: null, tall: 1.02,
+    wear: { legs: 'bouffant', extras: ['retroussées', 'poignets', 'brique', 'pieces', 'chaussettes'] }, face: { brow: { arch: 2.4, thick: 4.3, tilt: 2.4 }, mouth: { w: 16.4, curl: 3.6 } },
+  }),
+  'coeur.ryota': h(21, 'voyageur', {
+    bulk: 'costaud', tones: { main: 0x5d7690, band: 0x323d55, under: 0xf0e2c4, sash: 0x7a5238, legs: 0x4a4038 }, skin: 1, eyes: 'brun', hair: hair('court', 'châtain', 'balayee', { beard: null, seed: 5, wild: 0.7 }), stubble: false, freckles: false, motif: null, tall: 1.12,
+    wear: { sleeve: 'longue', extras: ['sacoche', 'courte', 'brassard', 'pieces'] }, build: { shoulder: 171, hip: 104, neck: 49, chest: 1.44, waist: 1.5, hips: 1.26, arm: 1.33, leg: 1.27, belly: 0.55, back: 0.6 },
+    poise: { forward: 0.11, width: 0.135 }, stance: { left: { at: [0.3, -0.07, -0.05], pole: [0.6, 0, 0.8] }, right: { at: [0.035, 0.3, -0.225], pole: [0.95, -0.3, 0.1], palm: [1.57, 0, -1.4] } }, look: { lashes: 0.42 },
+    face: { width: 1.05, cheek: 4.4, jaw: 1.16, brow: { tilt: -3.2, arch: 5.4, thick: 6.4 }, eye: { up: 12.2, w: 35 }, mouth: { curl: 1.4 } },
+  }),
+  'coeur.benzo': h(57, 'forgeron', { bulk: 'rond', tones: 'châtaigne', skin: 2, eyes: 'ambre', hair: hair('chauve', 'gris', null, { beard: 'barbe' }), motif: null }),
+  'coeur.tane': f(37, 'garde', { bulk: 'normal', tones: 'ardoise', skin: 0, eyes: 'bleu', hair: hair('carre', 'châtain', 'epis'), extras: ['écharpe'], motif: null }),
+
+  // Suna: sun on the skin, linen, spice colours.
+  neri: f(17, 'forgeron', { bulk: 'mince', tones: 'lin', skin: 4, eyes: 'ambre', hair: hair('chignon', 'miel', 'epis'), hat: 'bandeau', motif: null, wear: { sleeve: 'courte' } }),
+  tobio: h(11, 'enfant', { tones: 'lin', skin: 4, eyes: 'ambre', hair: hair('epis', 'miel', 'epis'), extras: ['serviette'], motif: 'cross' }),
+  kanbei: h(36, 'lettré', { bulk: 'mince', tones: 'lagune', skin: 3, eyes: 'sarcelle', hair: hair('haut', 'gris', null, { recede: 0.25 }), look: { age: 0.55 }, motif: null, extras: ['manteau'], tall: 1.04 }),
+  mayu: f(38, 'forgeron', { bulk: 'sportif', tones: 'grenat', skin: 4, eyes: 'vert', hair: hair('boucles', 'roux'), motif: null, hat: null }),
+  shigeto: h(43, 'élégante', { bulk: 'normal', tones: 'lagune', skin: 3, eyes: 'vert', hair: hair('queue', 'noir', 'balayee', { beard: 'bouc' }), wear: { extras: ['manteau'] }, motif: 'leaf' }),
+  gonza: h(40, 'soldat', { bulk: 'costaud', tones: 'grenat', skin: 4, eyes: 'brun', hair: hair('ras', 'noir', null, { beard: 'barbe' }), motif: null, tall: 1.09 }),
+  ririka: f(14, 'marchand', { tones: 'pétrole', skin: 4, eyes: 'bleu', hair: hair('nattes', 'brun', 'droite'), motif: 'dot' }),
+  masae: f(50, 'cuisinier', { bulk: 'costaud', tones: 'lin', skin: 4, eyes: 'brun', hair: hair('chignon', 'noir', 'balayee'), hat: null, motif: 'stripe' }),
+  zenkichi: h(59, 'voyageur', { bulk: 'mince', tones: 'châtaigne', skin: 5, eyes: 'ambre', hair: hair('court', 'gris', 'balayee', { beard: 'longue' }), hat: 'calot', motif: null }),
+  heikichi: h(40, 'porteur', { bulk: 'mince', tones: 'lin', skin: 3, eyes: 'gris', hair: hair('court', 'châtain', 'epis'), stubble: true, wear: { extras: ['serviette', 'outils'] }, motif: null }),
+  sawa: f(41, 'soigneur', { bulk: 'mince', tones: 'lin', skin: 5, eyes: 'vert', hair: hair('bas', 'noir', 'aucune'), glasses: true, motif: null }),
+  shirabe: h(73, 'musicien', { bulk: 'frêle', tones: 'ocre', skin: 3, eyes: 'bleu', hair: hair('long', 'blanc', 'rideau', { beard: 'longue' }), motif: null }),
+  monpei: h(51, 'élégante', { bulk: 'rond', tones: 'grenat', skin: 3, eyes: 'violet', hair: hair('boucles', 'prune', null, { beard: 'moustache' }), wear: { extras: ['écharpe'] }, motif: 'blossom' }),
+  fusa: f(56, 'élégante', { bulk: 'mince', tones: 'iris', skin: 3, eyes: 'gris', hair: hair('chignon', 'gris', 'aucune'), motif: 'arc', extras: ['châle'] }),
+  kichi: f(53, 'élégante', { bulk: 'rond', tones: 'ocre', skin: 4, eyes: 'ambre', hair: hair('bas', 'roux', 'rideau'), motif: 'check', extras: ['châle'] }),
+  okume: f(80, 'ancien', { bulk: 'frêle', tones: 'châtaigne', skin: 3, eyes: 'brun', hair: hair('chignon', 'blanc', 'rideau'), glasses: true, motif: null, tall: 0.94 }),
+  hokusen: h(77, 'forgeron', { bulk: 'mince', tones: 'nuit', skin: 4, eyes: 'gris', hair: hair('couronne', 'blanc', null, { beard: 'longue' }), hat: null, motif: null }),
+  seki: h(18, 'lettré', { bulk: 'mince', tones: 'lin', skin: 3, eyes: 'sarcelle', hair: hair('carre', 'encre', 'droite'), wear: { legs: 'droit' }, glasses: true, motif: null }),
+  genta: h(35, 'porteur', { bulk: 'costaud', tones: 'ocre', skin: 5, eyes: 'brun', hair: hair('boucles', 'noir'), wear: { extras: ['serviette', 'outils'] }, stubble: true, motif: null }),
+
+  // Iwa: stone, wool and leather.
+  dogo: h(45, 'forgeron', { bulk: 'costaud', tones: 'ardoise', skin: 3, eyes: 'gris', hair: hair('queue', 'brun', 'rideau', { beard: 'barbe' }), hat: null, motif: null, tall: 1.03 }),
+  gora: f(50, 'charpentier', { bulk: 'costaud', tones: 'grenat', skin: 3, eyes: 'ambre', hair: hair('natte', 'roux', 'epis'), motif: null, tall: 1.14, extras: ['poignets'], freckles: true }),
+  mitsu: f(11, 'enfant', { tones: 'lagune', skin: 1, eyes: 'vert', hair: hair('nattes', 'encre', 'epis'), motif: 'cross', wear: { sleeve: 'mi' } }),
+  kota: h(10, 'enfant', { tones: 'châtaigne', skin: 3, eyes: 'brun', hair: hair('court', 'châtain', 'droite'), motif: null, extras: ['serviette'] }),
+  rokuta: h(17, 'charpentier', { bulk: 'mince', tones: 'ocre', skin: 2, eyes: 'bleu', hair: hair('epis', 'noir', 'epis'), hat: 'bandeau', motif: null }),
+  enju: h(38, 'lettré', { bulk: 'mince', tones: 'mousse', skin: 1, eyes: 'brun', hair: hair('queue', 'châtain', 'balayee', { beard: 'bouc' }), glasses: true, motif: null }),
+  isuzu: f(70, 'ancien', { bulk: 'costaud', tones: 'grenat', skin: 2, eyes: 'gris', hair: hair('bas', 'gris', 'balayee'), motif: 'arc' }),
+  sayo: f(40, 'tisserand', { bulk: 'normal', tones: 'châtaigne', skin: 2, eyes: 'brun', hair: hair('queue', 'brun', 'rideau'), motif: null, hat: 'bandeau' }),
+  hachiro: h(47, 'soldat', { bulk: 'mince', tones: 'ardoise', skin: 1, eyes: 'gris', hair: hair('court', 'cendre', 'rideau', { beard: 'moustache' }), hat: null, motif: null }),
+  chisa: f(26, 'lettré', { bulk: 'mince', tones: 'rose', skin: 0, eyes: 'bleu', hair: hair('long', 'miel', 'droite'), motif: 'blossom', wear: { legs: 'ample', sleeve: 'mi' } }),
+  // Chisa's pupils, in the wool of their parents' looms, and the smallest of the wrestlers.
+  'iwa.eleve-1': f(8, 'enfant', { tones: 'ocre', skin: 3, eyes: 'brun', hair: hair('couettes', 'noir', 'epis'), motif: 'stripe', extras: ['écharpe'], wear: { sleeve: 'mi' } }),
+  'iwa.eleve-2': h(9, 'enfant', { tones: 'grenat', skin: 0, eyes: 'bleu', hair: hair('epis', 'roux', 'epis'), motif: null, extras: ['sacoche'], freckles: true, wear: { sleeve: 'mi', legs: 'droit', feet: 'tabi' } }),
+  'iwa.eleve-3': f(11, 'enfant', { tones: 'mousse', skin: 2, eyes: 'ambre', hair: hair('natte', 'châtain', 'balayee'), motif: 'leaf', glasses: true, wear: { sleeve: 'longue', legs: 'ample', feet: 'tabi' } }),
+  'iwa.eleve-4': h(7, 'enfant', { tones: 'indigo', skin: 4, eyes: 'vert', hair: hair('boucles', 'brun'), motif: null, extras: ['pieces', 'chaussettes'] }),
+  'iwa.eleve-5': f(10, 'enfant', { tones: 'rose', skin: 1, eyes: 'brun', hair: hair('queue', 'miel', 'droite'), motif: 'dot', extras: ['noeud'], wear: { top: 'robe', sleeve: 'mi', legs: 'nu', feet: 'tabi' } }),
+  'iwa.eleve-6': h(11, 'enfant', { bulk: 'rond', tones: 'ardoise', skin: 2, eyes: 'sarcelle', hair: hair('ras', 'encre'), motif: null, extras: ['harnais'], hat: 'bandeau', wear: { sleeve: 'mi', legs: 'bouffant', feet: 'tabi' } }),
+  'iwa.petite': f(6, 'enfant', { tones: 'lagune', skin: 3, eyes: 'ambre', hair: hair('chignon', 'châtain', 'epis'), motif: null, extras: ['poignets', 'lacet'], wear: { top: 'gilet', sleeve: 'aucune', legs: 'court', feet: 'tabi' } }),
+  mokichi: h(82, 'ancien', { bulk: 'frêle', tones: 'lin', skin: 1, eyes: 'bleu', hair: hair('couronne', 'blanc', null, { beard: 'longue' }), motif: null, tall: 0.95 }),
+  tetsuma: h(29, 'batelier', { bulk: 'costaud', tones: 'grenat', skin: 3, eyes: 'vert', hair: hair('boucles', 'brun', null, { beard: 'moustache' }), wear: { extras: ['poignets'] }, hat: null, motif: null, tall: 1.12 }),
+  kinu: f(61, 'herboriste', { bulk: 'rond', tones: 'iris', skin: 2, eyes: 'violet', hair: hair('boucles', 'gris'), extras: ['perles'], motif: 'dot' }),
+  yone: f(48, 'forgeron', { bulk: 'costaud', tones: 'nuit', skin: 3, eyes: 'ambre', hair: hair('chignon', 'noir', 'aucune'), motif: null }),
+  wataru: h(37, 'marchand', { bulk: 'rond', tones: 'ocre', skin: 1, eyes: 'vert', hair: hair('court', 'miel', 'balayee'), motif: 'check' }),
+  teppei: h(20, 'garde', { bulk: 'mince', tones: 'nuit', skin: 1, eyes: 'violet', hair: hair('court', 'prune', 'droite'), motif: null }),
+
+  // Kumo: high collars, storm colours.
+  sena: f(19, 'élégante', { bulk: 'mince', tones: 'iris', skin: 0, eyes: 'violet', hair: hair('long', 'cendre', 'rideau'), motif: 'blossom', extras: ['écharpe'], wear: { sleeve: 'mi' } }),
+  // The swallow of her name: a blue back, a rust throat, a forked tail.
+  tsubame: f(24, 'ninja', { bulk: 'sportif', tones: { main: 0x2f3c6e, band: 0x1f2747, under: 0xf6efe0, sash: 0xb8532f, legs: 0x20253c }, skin: 3, eyes: 'bleu', hair: hair('couettes', 'encre', 'rideau'), extras: ['écharpe'], scar: [32, 100, 1.35, 30] }),
+  'kumo.masae': f(52, 'lettré', { bulk: 'mince', tones: 'nuit', skin: 1, eyes: 'gris', hair: hair('chignon', 'cendre', 'aucune'), motif: null }),
+  'kumo.bunzo': h(45, 'cuisinier', { bulk: 'rond', tones: 'pétrole', skin: 3, eyes: 'ambre', hair: hair('ras', 'noir', null, { beard: 'bouc' }), hat: 'calot', motif: 'stripe' }),
+  'kumo.mume': f(66, 'cuisinier', { bulk: 'frêle', tones: 'indigo', skin: 4, eyes: 'brun', hair: hair('bas', 'blanc', 'aucune'), hat: 'fichu', motif: null }),
+  'kumo.kiku': f(31, 'lettré', { bulk: 'normal', tones: 'ardoise', skin: 1, eyes: 'vert', hair: hair('bas', 'châtain', 'balayee'), motif: null, wear: { legs: 'ample', sleeve: 'mi' } }),
+  'kumo.okinu': f(78, 'tisserand', { bulk: 'frêle', tones: 'rose', skin: 1, eyes: 'bleu', hair: hair('chignon', 'blanc', 'rideau'), glasses: true, motif: 'dot' }),
+  'kumo.gin': h(55, 'paysan', { bulk: 'mince', tones: 'lin', skin: 3, eyes: 'gris', hair: hair('long', 'gris', 'rideau', { beard: 'longue' }), motif: null }),
+  'kumo.yasuke': h(42, 'porteur', { bulk: 'costaud', tones: 'mousse', skin: 4, eyes: 'brun', hair: hair('queue', 'noir', 'aucune', { beard: 'barbe' }), wear: { extras: ['harnais', 'poignets'] }, motif: null, tall: 1.05 }),
+  'kumo.riku': h(10, 'enfant', { tones: 'iris', skin: 4, eyes: 'ambre', hair: hair('boucles', 'noir'), motif: 'cross' }),
+  'kumo.densuke': h(50, 'élégante', { bulk: 'normal', tones: 'grenat', skin: 2, eyes: 'brun', hair: hair('court', 'noir', 'aucune', { beard: 'moustache' }), wear: { extras: ['manteau'] }, motif: 'arc' }),
+  'kumo.omatsu': f(46, 'fleuriste', { bulk: 'costaud', tones: 'lin', skin: 3, eyes: 'vert', hair: hair('queue', 'prune', 'epis'), motif: null }),
+  'kumo.kinji': h(53, 'garde', { bulk: 'mince', tones: 'ocre', skin: 2, eyes: 'bleu', hair: hair('epis', 'blanc', 'epis'), motif: null }),
+  'kumo.tokuji': h(28, 'candidat', { bulk: 'sportif', tones: 'grenat', skin: 3, eyes: 'brun', hair: hair('haut', 'brun'), hat: 'bandeau', motif: null, stubble: true }),
+  'kumo.nobu': h(26, 'musicien', { bulk: 'mince', tones: 'iris', skin: 1, eyes: 'sarcelle', hair: hair('long', 'encre', 'balayee'), motif: 'leaf' }),
+  'kumo.asa': f(25, 'passant', { bulk: 'normal', tones: 'ocre', skin: 3, eyes: 'ambre', hair: hair('carre', 'noir', 'droite'), motif: 'check' }),
+  'kumo.tetsuji': h(43, 'lettré', { bulk: 'rond', tones: 'ardoise', skin: 1, eyes: 'brun', hair: hair('couronne', 'brun', null), glasses: true, motif: null }),
+  'kumo.magoroku': h(44, 'cuisinier', { bulk: 'mince', tones: 'lin', skin: 1, eyes: 'bleu', hair: hair('epis', 'cendre', 'epis', { beard: 'moustache' }), hat: null, extras: ['écharpe'], motif: null, stubble: true, look: { blush: 0xd8483c }, tall: 0.97 }),
+
+  // Kiri: salt, oilskin and wool.
+  passeur: h(47, 'pêcheur', { bulk: 'mince', tones: 'ardoise', skin: 0, eyes: 'gris', hair: hair('long', 'cendre', 'rideau'), extras: ['cape'], motif: null, tall: 1.05 }),
+  tsugumi: f(33, 'batelier', { bulk: 'sportif', tones: 'pétrole', skin: 3, eyes: 'sarcelle', hair: hair('queue', 'encre', 'epis'), motif: null, extras: ['harnais'] }),
+  'kiri.osen': f(48, 'marchand', { bulk: 'costaud', tones: 'grenat', skin: 1, eyes: 'bleu', hair: hair('boucles', 'roux'), extras: ['châle'], motif: null }),
+  'kiri.tamae': f(39, 'porteur', { bulk: 'mince', tones: 'ocre', skin: 1, eyes: 'brun', hair: hair('bas', 'brun', 'rideau'), wear: { extras: ['écharpe', 'bourse'] }, motif: null }),
+  'kiri.gennai': h(51, 'garde', { bulk: 'costaud', tones: 'indigo', skin: 2, eyes: 'bleu', hair: hair('court', 'cendre', 'aucune', { beard: 'barbe' }), extras: ['manteau'], motif: null }),
+  'kiri.compas': f(54, 'voyageur', { bulk: 'sportif', tones: 'pétrole', skin: 4, eyes: 'gris', hair: hair('nattes', 'gris', 'balayee'), motif: null }),
+  'kiri.cuisine': h(39, 'cuisinier', { bulk: 'rond', tones: 'pétrole', skin: 2, eyes: 'bleu', hair: hair('court', 'miel', 'rideau', { beard: 'barbe' }), motif: 'stripe' }),
+  'kiri.mousse': f(11, 'enfant', { tones: 'indigo', skin: 4, eyes: 'sarcelle', hair: hair('carre', 'miel', 'epis'), motif: 'stripe', hat: 'bandeau', freckles: true }),
+  'kiri.kansuke': h(34, 'batelier', { bulk: 'costaud', tones: 'pétrole', skin: 3, eyes: 'brun', hair: hair('ras', 'brun'), stubble: true, motif: null }),
+  'kiri.mankichi': h(45, 'pêcheur', { bulk: 'rond', tones: 'lagune', skin: 2, eyes: 'vert', hair: hair('court', 'noir', 'epis', { beard: 'moustache' }), hat: 'bandeau', extras: ['bavette'], motif: 'arc' }),
+  'kiri.orin': f(36, 'cuisinier', { bulk: 'rond', tones: 'lin', skin: 0, eyes: 'bleu', hair: hair('chignon', 'miel', 'epis'), hat: 'fichu', motif: null }),
+  'kiri.nobue': f(43, 'herboriste', { bulk: 'mince', tones: 'iris', skin: 0, eyes: 'violet', hair: hair('long', 'noir', 'rideau'), motif: null }),
+  'kiri.tasuke': h(58, 'charpentier', { bulk: 'mince', tones: 'châtaigne', skin: 2, eyes: 'brun', hair: hair('couronne', 'gris', null, { beard: 'moustache' }), glasses: true, extras: ['cuir'], motif: null }),
+  'kiri.ofuji': f(57, 'tisserand', { bulk: 'mince', tones: 'nuit', skin: 1, eyes: 'gris', hair: hair('chignon', 'gris', 'droite'), motif: 'cross' }),
+  'kiri.ichibei': h(49, 'batelier', { bulk: 'sportif', tones: 'indigo', skin: 3, eyes: 'bleu', hair: hair('court', 'roux', 'balayee', { beard: 'barbe' }), motif: null }),
+  'kiri.nihei': h(44, 'batelier', { bulk: 'mince', tones: 'lagune', skin: 3, eyes: 'bleu', hair: hair('queue', 'roux', 'balayee'), stubble: true, motif: null }),
+  'kiri.umeko': f(60, 'lettré', { bulk: 'normal', tones: 'ardoise', skin: 0, eyes: 'sarcelle', hair: hair('carre', 'blanc', 'droite'), glasses: true, extras: ['écharpe'], motif: null }),
+  'kiri.oshima': f(79, 'marchand', { bulk: 'rond', tones: 'indigo', skin: 2, eyes: 'brun', hair: hair('bas', 'blanc', 'aucune'), hat: 'fichu', motif: 'dot', tall: 0.94 }),
+
+  // Ame: rain, copper and umbrellas.
+  hisa: f(28, 'charpentier', { bulk: 'mince', tones: 'lagune', skin: 0, eyes: 'sarcelle', hair: hair('carre', 'encre', 'balayee'), motif: null, extras: ['harnais'] }),
+  accordeur: h(67, 'maître', { bulk: 'mince', tones: 'nuit', skin: 0, eyes: 'ambre', hair: hair('long', 'blanc', 'rideau'), extras: ['manteau'], motif: null, tall: 1.05 }),
+  'ame.kosei': h(54, 'tisserand', { bulk: 'normal', tones: 'ardoise', skin: 1, eyes: 'brun', hair: hair('court', 'gris', 'rideau', { beard: 'barbe' }), motif: null }),
+  'ame.sanae': f(45, 'lettré', { bulk: 'mince', tones: 'pétrole', skin: 0, eyes: 'bleu', hair: hair('bas', 'noir', 'rideau'), glasses: true, motif: null }),
+  'ame.mugi': f(6, 'enfant', { tones: 'ocre', skin: 1, eyes: 'brun', hair: hair('couettes', 'châtain', 'droite'), motif: 'dot' }),
+  'ame.otama': f(49, 'marchand', { bulk: 'rond', tones: 'rose', skin: 1, eyes: 'violet', hair: hair('chignon', 'prune', 'epis'), motif: 'blossom' }),
+  'ame.shizu': f(59, 'maître', { bulk: 'mince', tones: 'nuit', skin: 0, eyes: 'gris', hair: hair('chignon', 'gris', 'aucune'), extras: ['manteau'], motif: null, tall: 1.05 }),
+  'ame.bunta': h(63, 'forgeron', { bulk: 'costaud', tones: 'ocre', skin: 2, eyes: 'brun', hair: hair('chauve', 'gris', null, { beard: 'moustache' }), motif: null }),
+  'ame.daigen': h(38, 'porteur', { bulk: 'costaud', tones: 'indigo', skin: 3, eyes: 'vert', hair: hair('court', 'brun', 'epis'), wear: { extras: ['serviette'] }, motif: null, tall: 1.12 }),
+  'ame.yae': f(32, 'herboriste', { bulk: 'mince', tones: 'ardoise', skin: 0, eyes: 'violet', hair: hair('long', 'cendre', 'epis'), motif: null }),
+  'ame.tetsu': h(41, 'garde', { bulk: 'normal', tones: 'ardoise', skin: 1, eyes: 'bleu', hair: hair('court', 'noir', 'droite'), hat: 'paille', motif: null }),
+  'ame.nagi': f(22, 'batelier', { bulk: 'sportif', tones: 'grenat', skin: 3, eyes: 'ambre', hair: hair('haut', 'roux'), motif: null }),
+  'ame.hibari': f(35, 'hôte', { bulk: 'normal', tones: 'lagune', skin: 1, eyes: 'vert', hair: hair('chignon', 'châtain', 'rideau'), wear: { extras: ['noeud', 'pinceaux'] }, motif: 'leaf' }),
+  'ame.kinta': h(23, 'voyageur', { bulk: 'mince', tones: 'châtaigne', skin: 2, eyes: 'vert', hair: hair('epis', 'miel', 'balayee'), motif: 'check' }),
+
+  // On the roads.
+  'liens.sakuzo': h(71, 'garde', { bulk: 'mince', tones: 'mousse', skin: 2, eyes: 'brun', hair: hair('chauve', 'blanc', null, { beard: 'longue' }), motif: null, face: { brow: { thick: 7.4 } } }),
+  'liens.wakana': f(46, 'forgeron', { bulk: 'costaud', tones: 'châtaigne', skin: 3, eyes: 'brun', hair: hair('queue', 'cendre', 'aucune'), motif: null }),
+  'liens.orie': f(33, 'élégante', { bulk: 'mince', tones: 'rose', skin: 0, eyes: 'brun', hair: hair('bas', 'châtain', 'droite'), motif: 'dot' }),
+
+  // The people behind the counters.
+  'marchands.fusae': f(57, 'tisserand', { bulk: 'rond', tones: 'iris', skin: 1, eyes: 'gris', hair: hair('chignon', 'cendre', 'rideau'), glasses: true, motif: 'blossom' }),
+  'marchands.tobei': h(50, 'cuisinier', { bulk: 'rond', tones: 'lin', skin: 2, eyes: 'brun', hair: hair('court', 'noir', 'aucune'), stubble: true, motif: null }),
+  'marchands.zahir': h(53, 'forgeron', { bulk: 'mince', tones: 'ocre', skin: 5, eyes: 'ambre', hair: hair('queue', 'noir', 'aucune', { beard: 'bouc' }), scar: true, motif: null }),
+  'marchands.yamina': f(38, 'herboriste', { bulk: 'normal', tones: 'grenat', skin: 5, eyes: 'ambre', hair: hair('long', 'noir', 'rideau'), motif: null }),
+  'marchands.hagane': f(42, 'forgeron', { bulk: 'sportif', tones: 'grenat', skin: 2, eyes: 'vert', hair: hair('natte', 'roux', 'balayee'), freckles: true, motif: null }),
+  'marchands.hagane-frere': h(44, 'forgeron', { bulk: 'costaud', tones: 'ardoise', skin: 2, eyes: 'vert', hair: hair('court', 'roux', 'rideau', { beard: 'barbe' }), motif: null }),
+  'marchands.ganzo': h(76, 'paysan', { bulk: 'rond', tones: 'mousse', skin: 2, eyes: 'brun', hair: hair('couronne', 'blanc', null, { beard: 'longue' }), motif: null, tall: 0.95 }),
+  'marchands.tsumugi': f(24, 'voyageur', { bulk: 'mince', tones: 'lagune', skin: 0, eyes: 'sarcelle', hair: hair('couettes', 'prune', 'epis'), motif: 'dot', wear: { extras: ['sacoche', 'écharpe'] } }),
+  'marchands.raiden': h(54, 'cuisinier', { bulk: 'costaud', tones: 'ocre', skin: 4, eyes: 'ambre', hair: hair('epis', 'brun', 'epis', { beard: 'barbe' }), motif: 'arc', tall: 1.04 }),
+  'marchands.mebari': h(62, 'pêcheur', { bulk: 'rond', tones: 'indigo', skin: 2, eyes: 'bleu', hair: hair('court', 'gris', 'aucune', { beard: 'barbe' }), hat: 'calot', extras: ['manteau'], motif: null }),
+  'marchands.asari': f(68, 'hôte', { bulk: 'rond', tones: 'pétrole', skin: 1, eyes: 'bleu', hair: hair('chignon', 'gris', 'aucune'), motif: 'stripe', tall: 0.95 }),
+  'marchands.tsuyu': f(46, 'charpentier', { bulk: 'mince', tones: 'ardoise', skin: 0, eyes: 'gris', hair: hair('carre', 'prune', 'droite'), glasses: true, motif: null }),
+  'marchands.parapluie': f(48, 'cuisinier', { bulk: 'mince', tones: 'ardoise', skin: 1, eyes: 'gris', hair: hair('bas', 'brun', 'rideau'), hat: 'fichu', motif: 'dot' }),
+}
+const spec = (id, [sex, age, trade, more]) => ({ id, sex, age, trade, ...more })
+export const everybody = Object.entries(people).map(([id, words]) => spec(id, words))
+// Nobody is cut before somebody walks up to them.
+// The book calls some of them by the end of their key only.
+export const gens = Object.fromEntries(everybody.flatMap((words) => {
+  const build = Object.defineProperty((parent, mat, options) => make(words)(parent, mat, options), 'person', { get: () => make(words).person }), short = words.id.split('.').at(-1)
+  build.ready = (range) => make(words).ready(range)
+  return [[words.id, build], ...(['kosei', 'sanae', 'mugi'].includes(short) ? [[short, build]] : [])]
+}))

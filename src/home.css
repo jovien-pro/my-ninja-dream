@@ -1,0 +1,219 @@
+#home {
+  --column: min(39vw, 68dvh, 760px);
+  --cream: #fff3d4;
+  --amber: #ffba4b;
+  isolation: isolate;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0c1022;
+  color: var(--cream);
+  font: 500 16px/1 var(--adv-text);
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+#home::backdrop { background: #0c1022 }
+.homeArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(98deg, #080a1cc9, #0d102752 33%, transparent 58%),
+    radial-gradient(ellipse 52% 64% at 15% 76%, #070b21ea, #090e2166 58%, transparent 84%),
+    var(--adv-sky) 54% 37% / cover no-repeat;
+}
+.homeColumn {
+  width: var(--column);
+  margin-left: max(5.5vw, env(safe-area-inset-left));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--column) / 25);
+}
+#home .gameLogo {
+  margin: 0 0 1.65em;
+  width: 108%;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 .3em .32em #04081988);
+}
+.homeList {
+  display: grid;
+  width: 93%;
+  gap: .38em;
+  transform: rotate(-2deg);
+}
+#home button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#home button:focus-visible { outline: none }
+.homeList button {
+  position: relative;
+  padding: 0 12% 0 11%;
+  height: 2.26em;
+  display: flex;
+  align-items: center;
+  gap: .64em;
+  font: 1.53em/1 var(--adv-display);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color .14s, transform .14s;
+}
+.homeList button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--swipe, linear-gradient(96deg, #27304a, #15192d 40%, #0c1024f7 85%, #17162dbe));
+  mask: var(--adv-brush) center / 100% 100% no-repeat;
+}
+#home button svg {
+  flex: none;
+  width: .96em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.15;
+}
+#homeModes svg { color: var(--accent, var(--amber)) }
+#homeModes button::after {
+  content: '';
+  position: absolute;
+  right: 10%;
+  width: .32em;
+  height: .32em;
+  border: solid var(--accent, var(--amber));
+  border-width: .105em .105em 0 0;
+  transform: rotate(45deg);
+}
+#homeContinue:disabled {
+  color: #b2b4c3;
+  cursor: default;
+}
+#homeContinue:disabled svg { color: inherit }
+#homeContinue:disabled::after { display: none }
+#homeSave, #homeBattle small {
+  flex: 1;
+  font: 500 max(10px, .46em)/1.2 var(--adv-text);
+  letter-spacing: .01em;
+  text-transform: none;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#homeContinue:enabled small, #homeBattle small { margin-right: 5% }
+:where(body:not(.padSimple)) #homeModes:not(:has(button:enabled:is(:hover, :focus-visible))) #homeFree,
+:where(body:not(.padSimple)) .homeList button:enabled:is(:hover, :focus-visible),
+body.usingPad #home .homeList button:focus,
+:where(body:not(.padSimple)) #homeBack {
+  --accent: currentColor;
+  --swipe: linear-gradient(173deg, #ffdb77, #ffb13e 56%, #f47620 87%);
+  color: #19152a;
+}
+:where(body:not(.padSimple)) .homeList button:enabled:is(:hover, :focus-visible),
+body.usingPad #home .homeList button:focus { transform: translateX(3%) scale(1.025) }
+#homeOptions { gap: .15em }
+#optionsTitle {
+  margin: 0 0 .24em;
+  font: 1.58em/1 var(--adv-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+#homeOptions button { font-size: 1.18em }
+#homeOptions b {
+  margin-left: auto;
+  font: 700 .83em/1 var(--adv-text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#homeOptions b::after { content: '  ›'; white-space: pre }
+#homeBack { justify-content: center; margin-top: .2em }
+#quickLanguage {
+  position: absolute;
+  top: max(3.4dvh, env(safe-area-inset-top));
+  right: max(2.6vw, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: .54em;
+  padding: .6em 1em;
+  border-radius: 2em;
+  font: 700 clamp(14px, 1.17vw, 22px)/1 var(--adv-text);
+  background: #10152de6;
+  box-shadow: inset 0 0 0 1px #ffcf886e, 0 2px 6px #0e0b2538;
+}
+#home #quickLanguage svg { color: var(--amber); width: 1.25em }
+:where(body:not(.padSimple)) #home #quickLanguage:is(:hover, :focus-visible), .usingPad #home #quickLanguage:focus {
+  outline: 2px solid var(--amber);
+  color: var(--amber);
+}
+.homePad { display: none }
+.padSimple .homePad {
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  right: max(2.6vw, env(safe-area-inset-right));
+  bottom: max(3.4dvh, env(safe-area-inset-bottom));
+  padding: .68em 1.15em;
+  color: var(--cream);
+  border-radius: 2em;
+  background: #10152df2;
+  box-shadow: inset 0 0 0 1px #ffcf886e;
+  font: 700 clamp(12px, 1.1vw, 22px)/1 var(--adv-text);
+  white-space: pre;
+}
+#menu footer { flex-wrap: wrap; gap: 12px 20px }
+
+@media (max-aspect-ratio: 5/4) {
+  #home { --column: min(48vw, 65dvh) }
+  .homeColumn { margin-left: 4vw }
+  .homeArt { background-position: center, center, 74% 40% }
+}
+@media (max-aspect-ratio: 9/10) {
+  #home { --column: min(91vw, 46dvh) }
+  .homeArt {
+    background:
+      linear-gradient(0deg, #0c1022 30%, #0c102230 61%, transparent 80%),
+      var(--adv-sky) 91% top / auto 70% no-repeat;
+  }
+  .homeColumn {
+    justify-content: flex-end;
+    margin: auto;
+    padding-bottom: max(5dvh, env(safe-area-inset-bottom));
+  }
+  #home .gameLogo { width: 100%; margin-bottom: 1.15em }
+  .homeList { width: 100% }
+  #quickLanguage { left: max(4vw, env(safe-area-inset-left)); right: auto }
+  .padSimple #home .homeColumn { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)) }
+  .padSimple .homePad {
+    right: 50%;
+    bottom: calc(.6rem + env(safe-area-inset-bottom));
+    transform: translateX(50%);
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #home { --column: min(44vw, 77dvh) }
+  #home .gameLogo { width: 84%; margin-bottom: .6em }
+  .homeList { width: 100%; gap: .12em }
+  .homeList button { height: 2.34em }
+  #homeOptions { gap: 0 }
+  #quickLanguage { font-size: 12px }
+  #optionsTitle { display: none }
+  #homeOptions button { font-size: 1.23em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home[open] .homeColumn { animation: home-arrival .36s ease-out }
+  @keyframes home-arrival {
+    from { opacity: 0; transform: translateY(1.5dvh) }
+  }
+}
